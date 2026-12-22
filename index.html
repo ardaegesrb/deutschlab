@@ -763,6 +763,97 @@ main {
   color: #FDE68A;
 }
 
+
+/* DeutschLab UI refresh — visual-only overrides, learning logic preserved */
+:root{
+  --dl-bg:#0b1018;--dl-panel:#121a25;--dl-panel-2:#172230;
+  --dl-line:#263546;--dl-text:#e8eef5;--dl-muted:#91a2b6;
+  --dl-accent:#55d6b0;--dl-accent-soft:rgba(85,214,176,.12);
+}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(32,89,87,.16),transparent 38%),var(--dl-bg)!important;color:var(--dl-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
+body::selection{background:#55d6b0;color:#071510}
+header{background:rgba(11,16,24,.88)!important;border-color:var(--dl-line)!important;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header .max-w-7xl{min-height:68px}
+header button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--dl-accent)!important;outline-offset:3px}
+main{max-width:1160px!important;padding-top:24px!important}
+section[id^="view-"]{animation:dlFade .22s ease both}
+@keyframes dlFade{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dl-home-layout{gap:18px!important}
+main .rounded-2xl,main .rounded-3xl{border-radius:18px!important}
+main .border{border-color:var(--dl-line)}
+main .shadow-xl,main .shadow-lg{box-shadow:0 10px 30px rgba(0,0,0,.16)!important}
+main .p-4,main .p-5{padding:18px!important}
+main h1,main h2,main h3{letter-spacing:-.025em}
+main h1{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2}
+main h2{font-size:1.15rem!important;line-height:1.35}
+main h3{font-size:1rem!important}
+main .text-gray-400,main .text-gray-500{color:var(--dl-muted)!important}
+main button:not(.de-kbd-key){transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+main button:not(.de-kbd-key):active{transform:scale(.985)}
+main button.bg-\[\#22C55E\],main button.bg-green-500,main button.bg-emerald-500{background:var(--dl-accent)!important;color:#082019!important;border-color:#2cae8d!important}
+main button.bg-\[\#22C55E\]:hover,main button.bg-green-500:hover{filter:brightness(1.06)}
+main button.border,main a.border{border-color:var(--dl-line)!important}
+main input,main select,main textarea{background:#0d1520!important;border:1px solid #2a3a4d!important;border-radius:11px!important;padding:10px 12px!important;color:var(--dl-text)!important}
+main input::placeholder,main textarea::placeholder{color:#71849a}
+main input:focus,main select:focus,main textarea:focus{border-color:var(--dl-accent)!important;box-shadow:0 0 0 3px var(--dl-accent-soft)}
+main .bg-\[\#161921\],main .bg-\[\#161922\],main .bg-\[\#161A22\]{background:var(--dl-panel)!important}
+main .bg-\[\#242934\],main .bg-\[\#2A303D\],main .bg-\[\#2C323F\]{background:var(--dl-panel-2)!important}
+main .border-\[\#262B36\],main .border-\[\#2A303D\],main .border-\[\#2C3340\]{border-color:var(--dl-line)!important}
+main .dl-home-layout .text-\[\#4ADE80\]{color:var(--dl-accent)!important}
+main .dl-home-layout .rounded-xl{border-radius:14px!important}
+main .dl-home-layout .grid{gap:12px!important}
+main .dl-home-layout [class*="hover\\:border"]{transition:border-color .18s ease,transform .18s ease}
+main .dl-home-layout [class*="hover\\:border"]:hover{transform:translateY(-2px)}
+/* Learning module cards */
+main .dl-home-layout button[class*="border"]{text-align:left}
+main .dl-home-layout button[class*="border"] .text-xs{line-height:1.5}
+main .dl-home-layout .uppercase{letter-spacing:.08em}
+main .overflow-y-auto{scrollbar-width:thin;scrollbar-color:#34465b transparent}
+#de-kbd-float{background:#111b28!important;border:1px solid #2c4054!important;border-radius:14px!important;box-shadow:0 12px 34px #0008!important}
+.de-kbd-key{border-radius:8px!important;background:#1c2b3b!important;border:1px solid #34495f!important;padding:6px 9px!important}
+nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;border-color:var(--dl-line)!important;backdrop-filter:blur(16px)}
+/* Dialogs and overlays */
+.fixed.inset-0{backdrop-filter:blur(5px)}
+.fixed.inset-0>div{border-color:var(--dl-line)!important;border-radius:20px!important;box-shadow:0 24px 70px rgba(0,0,0,.45)!important}
+@media(min-width:760px){
+  main{padding-left:22px!important;padding-right:22px!important}
+  .dl-home-layout{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)!important}
+}
+@media(max-width:640px){
+  header .max-w-7xl{height:60px!important;min-height:60px}
+  main{padding:14px 12px 100px!important}
+  main .p-4,main .p-5{padding:14px!important}
+  main .dl-home-layout{display:flex!important;flex-direction:column!important}
+  main .dl-home-layout>*{width:100%;min-width:0}
+  main button{min-height:38px}
+  main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main .text-xs{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Preserve 3-column centered desktop layout while keeping UI refresh styling */
+@media (min-width: 1120px) {
+  main {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .dl-home-layout {
+    grid-template-columns: 1fr minmax(580px, 760px) 1fr !important;
+    justify-items: center !important;
+    gap: 0 !important;
+    align-items: start !important;
+  }
+  .dl-center-col { width: 100% !important; }
+  .dl-side-left, .dl-side-right {
+    position: sticky;
+    top: 5.2rem;
+    width: min(305px, calc(100% - 2rem)) !important;
+  }
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
