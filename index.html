@@ -624,6 +624,145 @@ main {
   border: 1px solid #243046;
 }
 
+
+/* ===== v6: Cleaner Compact UI + DE Umlaut Keyboard + Roleplay + Adaptive Study ===== */
+.dl-center-col { gap: 0.65rem !important; }
+.mode-card { padding: 0.8rem 0.9rem !important; border-radius: 0.95rem !important; }
+.surface-card { border-radius: 1.05rem !important; }
+
+.de-kbd-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+.de-kbd-key {
+  min-width: 1.95rem;
+  height: 1.85rem;
+  padding: 0 0.45rem;
+  border-radius: 0.55rem;
+  background: #141B29;
+  border: 1px solid #2C3E57;
+  border-bottom: 2px solid #0B1220;
+  color: #E2E8F0;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.de-kbd-key:hover { background: #1E293B; border-color: #38BDF8; }
+.de-kbd-key:active { transform: translateY(1px); }
+
+/* Floating helper bar for any focused German input (quiz / schreiben / listening) */
+#de-kbd-float {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4.55rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid #334155;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+}
+#de-kbd-float.hidden { display: none !important; }
+
+/* Adaptive Study Banner */
+.adaptive-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.72rem 0.88rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #132238 0%, #172033 100%);
+  border: 1px solid #2B4366;
+  flex-wrap: wrap;
+}
+.adaptive-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #0F172A;
+  border: 1px solid #334155;
+  color: #FCA5A5;
+}
+
+/* Roleplay Simulation Chat */
+.rp-scen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.55rem;
+}
+.rp-scen-btn {
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.9rem;
+  background: #111827;
+  border: 1px solid #273449;
+  color: #F1F5F9;
+  font-weight: 800;
+  font-size: 12px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.rp-scen-btn:hover { border-color: #38BDF8; background: #162033; }
+.rp-scen-btn.active { border-color: #38BDF8; background: #0E2336; }
+.rp-chat-box {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border-radius: 0.95rem;
+  background: #0B1018;
+  border: 1px solid #222F44;
+}
+.rp-msg-npc {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.95rem 0.95rem 0.95rem 0.2rem;
+  background: #182334;
+  border: 1px solid #2C3E57;
+  color: #F1F5F9;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rp-msg-user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.95rem 0.95rem 0.2rem 0.95rem;
+  background: #0E3A5C;
+  border: 1px solid #1D6FA5;
+  color: #F8FAFC;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rp-msg-fb {
+  align-self: stretch;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.75rem;
+  background: #10241A;
+  border: 1px solid #1E563B;
+  color: #D1FAE5;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.rp-msg-fb.warn {
+  background: #2A1B12;
+  border-color: #7C441B;
+  color: #FDE68A;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -808,10 +947,29 @@ main {
     <button type="button" onclick="tryHomeTrExample('Du hast das Buch gekauft')" class="htr-chip">Düzenli</button>
     <button type="button" onclick="clearHomeTranslator()" id="home-tr-clear-btn" class="hidden htr-chip text-red-300">Temizle</button>
   </div>
+  <div class="de-kbd-bar" aria-label="Almanca özel harfler">
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ä')">ä</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ö')">ö</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ü')">ü</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ß')">ß</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ä')">Ä</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ö')">Ö</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ü')">Ü</button>
+  </div>
   <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
 </div>
 
-    <div class="dl-quick-grid">
+    <!-- AKILLI ADAPTİF ÇALIŞMA PLANI (Eksiğe Göre Soru Ağırlığı) -->
+<div id="home-adaptive-strip" class="adaptive-strip">
+  <div class="min-w-0 space-y-1">
+    <div class="text-xs font-black text-sky-200">🎯 Kişisel Zayıf Konu Odaklı Çalışma</div>
+    <div id="home-adaptive-chips" class="flex items-center gap-1.5 flex-wrap">
+      <span class="text-[11px] font-bold text-gray-400">Eksiğin olan konular otomatik daha sık sorulur.</span>
+    </div>
+  </div>
+  <button type="button" onclick="startAdaptiveQuiz()" class="px-3.5 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0 hover:brightness-110">Eksiklerime Göre Başla</button>
+</div>
+<div class="dl-quick-grid">
   <button type="button" onclick="startQuiz('mixed')" class="dl-cta-card dl-cta-mixed">
     <div class="dl-cta-top">
       <span class="dl-cta-eyebrow" style="color:#7DD3FC;">10 Soru</span>
@@ -912,6 +1070,13 @@ main {
           <div class="mode-sub">Kelimeye basıp dinle, çevir &amp; çöz</div>
         </div>
         <span class="mode-icon">📚</span>
+      </button>
+      <button onclick="showView('roleplay')" class="mode-card mode-indigo sm:col-span-2">
+        <div class="min-w-0">
+          <div class="mode-title">Konuşma Simülasyonu (Roleplay)</div>
+          <div class="mode-sub">Restoran, alışveriş, doktor, otel, iş görüşmesi &amp; anlık düzeltme</div>
+        </div>
+        <span class="mode-icon">💬</span>
       </button>
       <button onclick="showView('words')" class="mode-card mode-slate sm:col-span-2">
         <div class="min-w-0">
@@ -1512,6 +1677,56 @@ Ana Sayfa
 </button>
 </div>
 </section>
+
+<!-- KONUŞMA SİMÜLASYONU (ROLEPLAY) EKRANI -->
+<section id="view-roleplay" class="hidden max-w-2xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <h2 class="text-xl font-black text-gray-100">💬 Almanca Konuşma Simülasyonu</h2>
+      <p class="text-xs font-bold text-gray-400">Senaryo seç, Almanca yaz veya konuş; sistem cümleni kontrol edip yanıt versin.</p>
+    </div>
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1E2534] border border-[#334155] text-xs font-black text-gray-200">← Ana Sayfa</button>
+  </div>
+
+  <div id="rp-scenarios" class="rp-scen-grid"></div>
+
+  <div class="surface-card p-4 space-y-3 bg-[#121826] border border-[#28354B]">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div>
+        <div id="rp-active-title" class="text-sm font-black text-sky-200">Im Restaurant</div>
+        <div id="rp-active-sub" class="text-[11px] font-bold text-gray-400">Restoranda sipariş ver</div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="toggleRpHint()" id="rp-hint-btn" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2C3E57] text-amber-300">💡 İpucu</button>
+        <button type="button" onclick="resetRoleplay()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2C3E57] text-gray-300">↻ Yeniden</button>
+      </div>
+    </div>
+
+    <div id="rp-hint-box" class="hidden rounded-xl p-2.5 bg-[#1B1F10] border border-[#4D5A1C] text-[11px] font-bold text-amber-200"></div>
+
+    <div id="rp-chat-box" class="rp-chat-box"></div>
+
+    <div class="space-y-1.5">
+      <div class="flex gap-1.5">
+        <input id="rp-input" type="text" placeholder="Almanca cevabını yaz... (örn: Ich möchte ein Wasser, bitte.)"
+          onkeydown="if(event.key==='Enter') sendRoleplayMessage()"
+          class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#0B1018] border border-[#2C3E57] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#38BDF8]">
+        <button type="button" onclick="startRpMic()" title="Sesle yaz (Destekliyorsa)" class="px-3 py-2 rounded-xl bg-[#1A2436] border border-[#2C3E57] text-sky-300 font-black text-sm">🎤</button>
+        <button type="button" onclick="sendRoleplayMessage()" class="px-4 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0">Gönder</button>
+      </div>
+      <div class="de-kbd-bar">
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','ä')">ä</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','ö')">ö</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','ü')">ü</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','ß')">ß</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','Ä')">Ä</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','Ö')">Ö</button>
+        <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('rp-input','Ü')">Ü</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 <!-- ALT SABİT NAVİGASYON -->
 <nav id="bottom-nav" aria-label="Alt Menü">
@@ -4030,7 +4245,7 @@ function saveStats() {
 try { localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats)); } catch (e) {}
 }
 function saveMistakes() {
-  setTimeout(() => { if (typeof renderHomeMistakesPreview === 'function') renderHomeMistakesPreview(); }, 0);
+  setTimeout(() => { if (typeof renderHomeMistakesPreview === 'function') renderHomeMistakesPreview(); if (typeof renderAdaptiveStrip === 'function') renderAdaptiveStrip(); }, 0);
 try { localStorage.setItem(STORAGE_KEYS.mistakes, JSON.stringify(mistakes)); } catch (e) {}
 updateMistakeBadge();
 }
@@ -4346,7 +4561,7 @@ stopGermanSpeech();
 if (typeof stopSprechenMic === 'function') stopSprechenMic();
 hideFeedbackDrawer();
 if (viewName !== 'mock-exam' && typeof stopMockTimer === 'function') stopMockTimer();
-['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs'].forEach(v => {
+['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay'].forEach(v => {
 const el = document.getElementById(`view-${v}`);
 if (el) el.classList.add('hidden');
 });
@@ -10519,6 +10734,355 @@ initVsView = function() {
   loadLeaderboard();
 };
 
+
+/* =========================================================
+   ALMANCA ÖZEL KARAKTER KLAVYESİ (ä ö ü ß Ä Ö Ü)
+   ========================================================= */
+let _lastFocusedInput = null;
+
+function insertIntoInputEl(el, ch) {
+  if (!el || typeof el.value !== 'string') return;
+  const start = (typeof el.selectionStart === 'number') ? el.selectionStart : el.value.length;
+  const end = (typeof el.selectionEnd === 'number') ? el.selectionEnd : el.value.length;
+  el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+  const pos = start + ch.length;
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.focus();
+}
+
+function insertDeChar(inputId, ch) {
+  const el = document.getElementById(inputId);
+  if (el) insertIntoInputEl(el, ch);
+}
+
+function insertActiveDeChar(ch) {
+  if (_lastFocusedInput) insertIntoInputEl(_lastFocusedInput, ch);
+}
+
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (!t) return;
+  const isText = (t.tagName === 'TEXTAREA') || (t.tagName === 'INPUT' && (!t.type || ['text', 'search'].includes(t.type)));
+  // Skip password & username & already-equipped inline inputs
+  if (isText && !['account-username-input', 'account-password-input', 'home-tr-input', 'rp-input', 'vs-opponent-input'].includes(t.id)) {
+    _lastFocusedInput = t;
+    const bar = document.getElementById('de-kbd-float');
+    if (bar) bar.classList.remove('hidden');
+  }
+});
+document.addEventListener('focusout', () => {
+  setTimeout(() => {
+    const a = document.activeElement;
+    const bar = document.getElementById('de-kbd-float');
+    if (!bar) return;
+    if (!a || (a.tagName !== 'INPUT' && a.tagName !== 'TEXTAREA')) {
+      bar.classList.add('hidden');
+    }
+  }, 120);
+});
+
+/* =========================================================
+   AKILLI ADAPTİF ÇALIŞMA PLANI (Eksiğe Göre Soru Ağırlığı)
+   ========================================================= */
+const MODE_LABELS_TR = {
+  meaning: 'Kelime Anlamı',
+  artikel: 'Artikel (der/die/das)',
+  fill: 'Cümle & Bağlaç',
+  past: 'Perfekt',
+  kasus: 'Kasus',
+  trennbar: 'Ayrılabilen Fiil',
+  komparativ: 'Komparativ',
+  build: 'Cümle Kur'
+};
+
+function getWeakModesRanked() {
+  const modesData = (typeof analyticsData !== 'undefined' && analyticsData && analyticsData.modes) ? analyticsData.modes : {};
+  const list = Object.keys(MODE_LABELS_TR).map(m => {
+    const d = modesData[m] || { ok: 0, total: 0 };
+    const total = Number(d.total || 0);
+    const ok = Number(d.ok || 0);
+    const acc = total > 0 ? Math.round((ok / total) * 100) : null;
+    // Lower accuracy = higher priority weight (unknown modes get mild default weight)
+    const weight = acc === null ? 1 : (acc < 55 ? 3 : (acc < 75 ? 2 : 1));
+    return { mode: m, label: MODE_LABELS_TR[m], total, ok, acc, weight };
+  });
+  list.sort((a, b) => {
+    if (b.weight !== a.weight) return b.weight - a.weight;
+    const aa = a.acc === null ? 80 : a.acc;
+    const bb = b.acc === null ? 80 : b.acc;
+    return aa - bb;
+  });
+  return list;
+}
+
+function renderAdaptiveStrip() {
+  const box = document.getElementById('home-adaptive-chips');
+  if (!box) return;
+  const ranked = getWeakModesRanked();
+  const weak = ranked.filter(x => x.total > 0 && x.acc < 75).slice(0, 3);
+  if (weak.length === 0) {
+    box.innerHTML = '<span class="text-[11px] font-bold text-emerald-300">Harika gidiyorsun! Soru çözdükçe zayıf konuların otomatik önceliklenir.</span>';
+    return;
+  }
+  box.innerHTML = weak.map(w =>
+    `<span class="adaptive-chip">${escapeHtml(w.label)}: %${w.acc} (${w.weight}x sıklık)</span>`
+  ).join('');
+}
+
+function startAdaptiveQuiz() {
+  const ranked = getWeakModesRanked();
+  const pool = [];
+  ranked.forEach(item => {
+    for (let i = 0; i < item.weight; i++) pool.push(item.mode);
+  });
+  const count = 12;
+  const picked = [];
+  for (let i = 0; i < count; i++) {
+    const mode = pool[Math.floor(Math.random() * pool.length)];
+    const qs = buildQuestions(mode, 1);
+    if (qs && qs.length > 0) picked.push(qs[0]);
+  }
+  if (picked.length === 0) {
+    startQuiz('mixed');
+    return;
+  }
+  quiz.mode = 'mixed';
+  quiz.questions = picked;
+  quiz.currentIndex = 0;
+  quiz.correctCount = 0;
+  quiz.textInputMode = false;
+  showView('quiz');
+  renderQuestion();
+  showToast('🎯 Eksiğin olan konulara ağırlık verildi (' + picked.length + ' soru)');
+}
+
+/* =========================================================
+   GERÇEK ALMANCA KONUŞMA SİMÜLASYONU (ROLEPLAY)
+   ========================================================= */
+const ROLEPLAY_SCENARIOS = [
+  {
+    id: 'restaurant', icon: '🍽️', title: 'Im Restaurant', sub: 'Restoranda sipariş ver',
+    hint: 'Kibar sipariş için: "Ich möchte ein Wasser / eine Suppe, bitte." veya "Die Rechnung, bitte."',
+    turns: [
+      { npc: 'Guten Abend! Willkommen in unserem Restaurant. Was möchten Sie trinken?', tr: 'İyi akşamlar! Restoranımıza hoş geldiniz. Ne içmek istersiniz?', check: ['möchte','hätte','bitte','wasser','tee','kaffee','saft','cola','bier'], model: 'Guten Abend! Ich möchte ein Wasser, bitte.' },
+      { npc: 'Sehr gerne! Und was möchten Sie essen?', tr: 'Memnuniyetle! Peki ne yemek istersiniz?', check: ['möchte','hätte','suppe','salat','pizza','nudeln','fisch','hähnchen','schnitzel','bitte'], model: 'Ich möchte eine Tomatensuppe und einen Salat, bitte.' },
+      { npc: 'Kommt sofort! Möchten Sie noch etwas, vielleicht einen Kaffee?', tr: 'Hemen geliyor! Başka bir şey, belki bir kahve ister misiniz?', check: ['nein','danke','ja','kaffee','rechnung','zahlen','bitte','nichts'], model: 'Nein, danke. Später möchte ich die Rechnung, bitte.' },
+      { npc: 'Alles klar! Das macht zusammen 18 Euro. Vielen Dank und schönen Abend!', tr: 'Tamamdır! Toplam 18 Euro. Çok teşekkürler ve iyi akşamlar!', check: ['danke','vielen','hier','bitteschön','abend','tschüss','wiedersehen'], model: 'Hier bitte, stimmt so. Vielen Dank und einen schönen Abend!' }
+    ]
+  },
+  {
+    id: 'shopping', icon: '🛍️', title: 'Beim Einkaufen', sub: 'Alışveriş diyaloğu',
+    hint: 'Fiyat sormak için: "Wie viel kostet das?" — Almak için: "Ich nehme das."',
+    turns: [
+      { npc: 'Hallo! Kann ich Ihnen helfen? Was suchen Sie?', tr: 'Merhaba! Yardımcı olabilir miyim? Ne arıyorsunuz?', check: ['suche','brauche','jacke','hemd','hose','schuhe','tasche','buch','bitte','ich'], model: 'Hallo! Ich suche eine schwarze Jacke in Größe M.' },
+      { npc: 'Hier bitte, diese Jacke ist sehr modern. Möchten Sie sie anprobieren?', tr: 'Buyurun, bu ceket çok modern. Denemek ister misiniz?', check: ['ja','gerne','wo','umkleide','kostet','viel','wie','bitte'], model: 'Ja, gerne! Wie viel kostet die Jacke?' },
+      { npc: 'Sie kostet 49 Euro und ist heute im Angebot. Nehmen Sie sie?', tr: '49 Euro ve bugün indirimde. Alıyor musunuz?', check: ['nehme','kaufe','ja','danke','karte','bar','zahlen','nein'], model: 'Ja, ich nehme sie! Kann ich mit Karte zahlen?' }
+    ]
+  },
+  {
+    id: 'intro', icon: '👋', title: 'Sich vorstellen', sub: 'Kendini tanıt',
+    hint: '"Ich heiße ...", "Ich komme aus ...", "Ich lerne Deutsch, um ..."',
+    turns: [
+      { npc: 'Hallo! Ich bin Anna. Wie heißt du und woher kommst du?', tr: 'Merhaba! Ben Anna. Adın ne ve nerelisin?', check: ['heiße','bin','komme','aus','türkei','name'], model: 'Hallo Anna! Ich heiße Arda und komme aus der Türkei.' },
+      { npc: 'Schön, dich kennenzulernen! Was machst du beruflich oder lernst du noch?', tr: 'Tanıştığımıza memnun oldum! Ne iş yapıyorsun veya hâlâ okuyor musun?', check: ['bin','schüler','student','arbeite','lerne','deutsch','schule'], model: 'Ich bin Schüler und lerne Deutsch, um in Deutschland zu studieren.' },
+      { npc: 'Super! Was sind deine Hobbys in der Freizeit?', tr: 'Süper! Boş zamanlarında hobilerin neler?', check: ['hobby','spiele','höre','lese','musik','fußball','schwimme','reise','mag'], model: 'In meiner Freizeit höre ich Musik und spiele Fußball.' }
+    ]
+  },
+  {
+    id: 'hotel', icon: '🏨', title: 'Im Hotel', sub: 'Otel rezervasyonu',
+    hint: '"Ich habe ein Zimmer reserviert." veya "Ich möchte ein Einzelzimmer für zwei Nächte."',
+    turns: [
+      { npc: 'Guten Tag! Herzlich willkommen im Hotel Central. Haben Sie eine Reservierung?', tr: 'İyi günler! Hotel Central\'e hoş geldiniz. Rezervasyonunuz var mı?', check: ['ja','reservierung','reserviert','zimmer','brauche','möchte','nein'], model: 'Guten Tag! Ja, ich habe ein Einzelzimmer für zwei Nächte reserviert.' },
+      { npc: 'Wie ist Ihr Nachname, bitte? Darf ich Ihren Pass sehen?', tr: 'Soyadınız nedir lütfen? Pasaportunuzu görebilir miyim?', check: ['name','hier','bitte','pass','ausweis','mein'], model: 'Hier ist mein Pass, bitte. Mein Name ist Arda.' },
+      { npc: 'Vielen Dank! Das Frühstück ist von 7 bis 10 Uhr. Haben Sie noch Fragen?', tr: 'Teşekkürler! Kahvaltı 7–10 arası. Başka sorunuz var mı?', check: ['wlan','wifi','passwort','schlüssel','danke','nein','frage','wann'], model: 'Ja, wie ist das WLAN-Passwort? Vielen Dank!' }
+    ]
+  },
+  {
+    id: 'doctor', icon: '🩺', title: 'Beim Arzt', sub: 'Doktor randevusu & şikâyet',
+    hint: '"Ich habe Kopfschmerzen / Fieber." • "Ich brauche einen Termin."',
+    turns: [
+      { npc: 'Praxis Dr. Weber, guten Tag! Wie kann ich Ihnen helfen?', tr: 'Dr. Weber muayenehanesi, iyi günler! Size nasıl yardımcı olabilirim?', check: ['termin','krank','schmerzen','fieber','arzt','brauche','möchte'], model: 'Guten Tag! Ich bin krank und möchte einen Termin beim Arzt.' },
+      { npc: 'Was für Beschwerden haben Sie genau?', tr: 'Tam olarak ne şikâyetiniz var?', check: ['habe','kopfschmerzen','bauchschmerzen','halsschmerzen','fieber','husten','schnupfen','müde'], model: 'Ich habe Kopfschmerzen und leichtes Fieber seit gestern.' },
+      { npc: 'Verstanden. Können Sie heute um 15 Uhr kommen?', tr: 'Anlaşıldı. Bugün saat 15:00\'te gelebilir misiniz?', check: ['ja','danke','15','uhr','passt','komme','gut','leider'], model: 'Ja, um 15 Uhr passt mir sehr gut. Vielen Dank!' }
+    ]
+  },
+  {
+    id: 'job', icon: '💼', title: 'Vorstellungsgespräch', sub: 'İş görüşmesi',
+    hint: '"Ich bin pünktlich und teamfähig." • "Ich spreche Türkisch, Englisch und Deutsch."',
+    turns: [
+      { npc: 'Guten Tag! Bitte setzen Sie sich. Erzählen Sie kurz etwas über sich.', tr: 'İyi günler! Lütfen oturun. Kısaca kendinizden bahseder misiniz?', check: ['bin','komme','habe','erfahrung','lerne','studiere','spreche','heiße'], model: 'Guten Tag! Ich bin zuverlässig, lerne schnell und spreche Deutsch und Englisch.' },
+      { npc: 'Warum möchten Sie bei uns arbeiten?', tr: 'Neden bizimle çalışmak istiyorsunuz?', check: ['möchte','weil','team','firma','lernen','projekt','interessant','erfahrung'], model: 'Ich möchte hier arbeiten, weil ich mich für Ihre Projekte interessiere und im Team lernen will.' },
+      { npc: 'Sehr gut! Wann könnten Sie bei uns anfangen?', tr: 'Çok iyi! Bizde ne zaman başlayabilirsiniz?', check: ['ab','sofort','nächsten','monat','woche','montag','kann','danke'], model: 'Ich kann ab nächstem Monat anfangen. Vielen Dank für das Gespräch!' }
+    ]
+  },
+  {
+    id: 'meet', icon: '☕', title: 'Neue Leute treffen', sub: 'Yeni biriyle tanışma',
+    hint: '"Hast du Lust auf einen Kaffee?" • "Wo wohnst du?"',
+    turns: [
+      { npc: 'Hey! Bist du auch neu hier in der Stadt?', tr: 'Hey! Sen de bu şehirde yeni misin?', check: ['ja','nein','neu','wohne','seit','hier','komme'], model: 'Ja, ich bin seit zwei Wochen hier in der Stadt.' },
+      { npc: 'Cool! Wie gefällt es dir bis jetzt?', tr: 'Güzel! Şu ana kadar nasıl buluyorsun?', check: ['gut','schön','super','toll','gefällt','sehr','stadt','leute'], model: 'Es gefällt mir sehr gut! Die Stadt ist sehr schön.' },
+      { npc: 'Hast du am Wochenende Lust, zusammen einen Kaffee zu trinken?', tr: 'Hafta sonu birlikte kahve içmeye ne dersin?', check: ['ja','gerne','lust','samstag','sonntag','zeit','leider','super'], model: 'Ja, sehr gerne! Am Samstag habe ich Zeit.' }
+    ]
+  }
+];
+
+let _rpState = { scenId: 'restaurant', turnIdx: 0, messages: [], hintOpen: false };
+
+function renderRoleplayScenarios() {
+  const el = document.getElementById('rp-scenarios');
+  if (!el) return;
+  el.innerHTML = ROLEPLAY_SCENARIOS.map(s =>
+    `<button type="button" onclick="selectRoleplayScenario('${s.id}')" class="rp-scen-btn ${s.id === _rpState.scenId ? 'active' : ''}">
+      <div class="text-base">${s.icon}</div>
+      <div class="text-xs font-black mt-0.5">${escapeHtml(s.title)}</div>
+      <div class="text-[10px] font-bold text-gray-400">${escapeHtml(s.sub)}</div>
+    </button>`
+  ).join('');
+}
+
+function selectRoleplayScenario(id) {
+  _rpState = { scenId: id, turnIdx: 0, messages: [], hintOpen: false };
+  const sc = ROLEPLAY_SCENARIOS.find(x => x.id === id) || ROLEPLAY_SCENARIOS[0];
+  document.getElementById('rp-active-title').textContent = sc.icon + ' ' + sc.title;
+  document.getElementById('rp-active-sub').textContent = sc.sub;
+  const hb = document.getElementById('rp-hint-box');
+  if (hb) { hb.textContent = '💡 ' + sc.hint; hb.classList.add('hidden'); }
+  _rpState.messages.push({ role: 'npc', text: sc.turns[0].npc, tr: sc.turns[0].tr });
+  renderRoleplayScenarios();
+  renderRoleplayChat();
+}
+
+function resetRoleplay() {
+  selectRoleplayScenario(_rpState.scenId);
+}
+
+function toggleRpHint() {
+  const hb = document.getElementById('rp-hint-box');
+  if (hb) hb.classList.toggle('hidden');
+}
+
+function renderRoleplayChat() {
+  const box = document.getElementById('rp-chat-box');
+  if (!box) return;
+  box.innerHTML = _rpState.messages.map(m => {
+    if (m.role === 'npc') {
+      return `<div class="rp-msg-npc space-y-1">
+        <div class="flex items-start justify-between gap-2">
+          <span>${escapeHtml(m.text)}</span>
+          <button type="button" onclick="speakGerman('${escapeHtml(m.text).replace(/'/g, "\\'")}')" class="text-[11px] font-black text-sky-300 shrink-0">🔊</button>
+        </div>
+        ${m.tr ? `<div class="text-[10.5px] font-bold text-gray-400">${escapeHtml(m.tr)}</div>` : ''}
+      </div>`;
+    }
+    if (m.role === 'user') {
+      return `<div class="rp-msg-user">${escapeHtml(m.text)}</div>`;
+    }
+    return `<div class="rp-msg-fb ${m.warn ? 'warn' : ''}">${m.html}</div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function evaluateRoleplayReply(userText, turn) {
+  const txt = String(userText || '').trim();
+  const low = txt.toLowerCase();
+  const notes = [];
+  let warn = false;
+
+  if (txt.length < 4) {
+    notes.push('Cevabın çok kısa — tam bir Almanca cümle kurmaya çalış.');
+    warn = true;
+  }
+  if (txt && txt[0] !== txt[0].toUpperCase()) {
+    notes.push('Cümle başı büyük harfle başlamalı.');
+    warn = true;
+  }
+  if (!/[.!?]$/.test(txt)) {
+    notes.push('Cümle sonuna noktalama işareti (., !, ?) eklemek iyi olur.');
+  }
+  const hitCount = (turn.check || []).filter(k => low.includes(k)).length;
+  if (hitCount === 0) {
+    notes.push(`Bu adımda konuya uygun kelimeler eksik görünüyor. Örnek: <strong>"${escapeHtml(turn.model)}"</strong>`);
+    warn = true;
+  } else {
+    notes.push(`Doğru ve anlaşılır yanıt! Alternatif doğal örnek: <strong>"${escapeHtml(turn.model)}"</strong>`);
+  }
+  return { warn, html: '📝 ' + notes.join(' • ') };
+}
+
+function sendRoleplayMessage() {
+  const inp = document.getElementById('rp-input');
+  if (!inp) return;
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const sc = ROLEPLAY_SCENARIOS.find(x => x.id === _rpState.scenId) || ROLEPLAY_SCENARIOS[0];
+  const turn = sc.turns[Math.min(_rpState.turnIdx, sc.turns.length - 1)];
+
+  _rpState.messages.push({ role: 'user', text: txt });
+  const fb = evaluateRoleplayReply(txt, turn);
+  _rpState.messages.push({ role: 'fb', warn: fb.warn, html: fb.html });
+  inp.value = '';
+
+  if (_rpState.turnIdx + 1 < sc.turns.length) {
+    _rpState.turnIdx++;
+    const nextTurn = sc.turns[_rpState.turnIdx];
+    _rpState.messages.push({ role: 'npc', text: nextTurn.npc, tr: nextTurn.tr });
+    speakGerman(nextTurn.npc);
+  } else {
+    _rpState.messages.push({ role: 'fb', warn: false, html: '🎉 <strong>Senaryo tamamlandı!</strong> +25 XP kazandın. Yukarıdan başka bir senaryo seçebilir veya tekrar oynayabilirsin.' });
+    if (typeof awardActivityXp === 'function') awardActivityXp('story', 'A2', 1);
+  }
+  renderRoleplayChat();
+}
+
+function startRpMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast('Tarayıcı ses tanımayı desteklemiyor; klavyeden yazabilirsin.');
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = 'de-DE';
+    rec.interimResults = false;
+    showToast('🎤 Dinliyorum... Almanca konuş!');
+    rec.onresult = (ev) => {
+      const heard = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+      const inp = document.getElementById('rp-input');
+      if (inp && heard) inp.value = heard;
+    };
+    rec.onerror = () => showToast('Ses algılanamadı, tekrar dene.');
+    rec.start();
+  } catch (e) {
+    showToast('Mikrofon açılamadı.');
+  }
+}
+
+// Init adaptive strip + roleplay when view opens
+const _origShowViewV6 = showView;
+showView = function(viewName) {
+  _origShowViewV6(viewName);
+  if (viewName === 'roleplay') {
+    if (_rpState.messages.length === 0) selectRoleplayScenario(_rpState.scenId);
+    else { renderRoleplayScenarios(); renderRoleplayChat(); }
+  }
+  if (viewName === 'home') {
+    renderAdaptiveStrip();
+  }
+};
+
 </script>
+
+<div id="de-kbd-float" class="hidden" aria-label="Almanca klavye">
+  <span class="text-[10px] font-black text-sky-300 pr-1">DE</span>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('ä')">ä</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('ö')">ö</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('ü')">ü</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('ß')">ß</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('Ä')">Ä</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('Ö')">Ö</button>
+  <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('Ü')">Ü</button>
+</div>
+
 </body>
 </html>
