@@ -535,12 +535,78 @@ main {
   font-size: 10px; font-weight: 800; color: #94A3B8;
 }
 
+
+/* ===== DeutschLab v4 3-Column Layout (Sidebars + Clean 3 Tabs) ===== */
+.dl-home-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+.dl-center-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.dl-side-left, .dl-side-right {
+  min-width: 0;
+}
+@media (min-width: 1120px) {
+  .dl-home-layout {
+    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    gap: 1.1rem;
+  }
+  .dl-side-left, .dl-side-right {
+    position: sticky;
+    top: 5.1rem;
+  }
+}
+.mistake-shell {
+  background: linear-gradient(180deg, #1F1418 0%, #141016 100%);
+  border: 1px solid #4F232C;
+  border-radius: 1.15rem;
+  padding: 0.9rem 0.95rem;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+}
+.mk-item {
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  background: #100E13;
+  border: 1px solid #351D23;
+  font-size: 11px;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+.goethe-best-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.75rem;
+  background: #1E1B3A;
+  border: 1px solid #4C4696;
+  color: #C7D2FE;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.home-seg-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.32rem;
+  border-radius: 1rem;
+  background: #111622;
+  border: 1px solid #243046;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- ÜST BAR (HEADER) -->
 <header class="bg-[#161921]/95 backdrop-blur border-b-2 border-[#262B36] sticky top-0 z-30">
-<div class="max-w-2xl md:max-w-3xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+<div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
 <!-- Logo -->
 <button onclick="showView('home')" class="flex items-center gap-2 text-left shrink-0 focus:outline-none">
 <div class="w-9 h-9 rounded-xl bg-[#22C55E] border-b-4 border-[#15803D] flex items-center justify-center text-[#052E16] font-black text-lg shadow-sm">D</div>
@@ -555,6 +621,7 @@ main {
 <span class="text-sm sm:text-base">🔥</span>
 <span id="stat-streak" class="font-extrabold text-[#FBBF24] text-xs sm:text-sm">1</span>
 </div>
+<div id="header-best-goethe" class="goethe-best-pill" title="Bugüne Kadar En Yüksek Goethe Deneme Puanı">🎓 <span class="hidden sm:inline">Goethe:</span> <span id="best-goethe-val">—</span></div>
 <button onclick="toggleTtsRate()" id="tts-rate-btn" class="px-2 py-1 rounded-xl bg-[#1E2238] border border-[#3B4268] text-indigo-300 font-extrabold text-xs hover:bg-[#272C47]" title="Almanca Okuma Hızı">
 1.0x
 </button>
@@ -573,10 +640,33 @@ main {
 </div>
 </header>
 <!-- ANA İÇERİK -->
-<main class="flex-1 max-w-2xl md:max-w-3xl w-full mx-auto px-3.5 sm:px-5 py-6 pb-28">
+<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 pb-28">
 <!-- 1. ANA SAYFA (HOME) -->
-<section id="view-home" class="space-y-5">
-<!-- Hoş Geldin Kartı -->
+<section id="view-home" class="dl-home-layout">
+  <!-- SOL SÜTUN: SIRALAMA (LEADERBOARD) -->
+  <aside class="dl-side-left">
+    <!-- Ana Sayfa Genel Puan Sıralaması (Leaderboard) -->
+<div class="lb-shell space-y-2.5">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div class="flex items-center gap-2">
+      <span class="text-base">🏆</span>
+      <div>
+        <div class="text-xs sm:text-sm font-black text-gray-100 leading-tight">Sıralama</div>
+        <div class="text-[10px] font-bold text-gray-400">A1–A2 XP • Seri • Hikâye</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="home-lb-censor-btn" onclick="toggleLeaderboardCensor()" class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-amber-300">🔓 İsmim Açık</button>
+      <button type="button" onclick="loadLeaderboard()" class="text-[11px] font-extrabold px-2 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-sky-300">↻</button>
+    </div>
+  </div>
+  <div id="home-leaderboard-list" class="space-y-1.5 lb-scroll text-xs font-bold text-gray-400">Yükleniyor...</div>
+</div>
+  </aside>
+
+  <!-- ORTA SÜTUN: ANA ÇALIŞMA ALANI -->
+  <div class="dl-center-col">
+    <!-- Hoş Geldin Kartı -->
 <div class="surface-card rounded-3xl p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
 <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#122E1E] border border-[#1F5C38] text-[#4ADE80]">Goethe A1 → A2 → B1</span>
@@ -600,241 +690,8 @@ main {
 <button type="button" onclick="showView('stories')" class="stat-mini w-full cursor-pointer transition-colors hover:border-[#2DD4BF]" title="Hikâyeler &amp; Çeviri bölümünü aç"><div id="home-story-count" class="text-base font-black text-[#2DD4BF]">0</div><div class="text-[10px] font-extrabold text-gray-400 uppercase">Hikâye</div></button>
 </div>
 </div>
-<!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
-<div class="htr-card space-y-2.5">
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex items-center gap-1.5">
-      <span class="text-base">🇹🇷</span>
-      <span class="text-xs sm:text-sm font-black text-sky-200">Hızlı Çeviri &amp; Fiil Analizi</span>
-    </div>
-    <div class="flex items-center gap-1">
-      <button type="button" id="htr-dir-auto" onclick="setHomeTrDir('auto')" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#0EA5E9] text-white">Oto DE↔TR</button>
-      <button type="button" id="htr-dir-de" onclick="setHomeTrDir('de-tr')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">DE→TR</button>
-      <button type="button" id="htr-dir-tr" onclick="setHomeTrDir('tr-de')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">TR→DE</button>
-    </div>
-  </div>
-  <div class="flex gap-1.5">
-    <input id="home-tr-input" type="text" placeholder="Almanca veya Türkçe yaz: Ich gehe heute / Bugün okula gidiyorum"
-      onkeydown="if(event.key==='Enter') runHomeTranslator()"
-      class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0D121A] border border-[#2C3E57] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#38BDF8]">
-    <button type="button" onclick="runHomeTranslator()" class="px-3.5 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0 hover:brightness-110">Çevir</button>
-    <button type="button" onclick="speakHomeTranslator()" class="px-2.5 py-2 rounded-xl bg-[#112436] border border-[#1E476E] text-sky-300 font-black text-xs shrink-0 hover:bg-[#17314A]" title="Dinle">🔊</button>
-  </div>
-  <div class="flex items-center gap-1.5 flex-wrap">
-    <button type="button" onclick="tryHomeTrExample('Ich gehe morgen ins Kino')" class="htr-chip">Şimdiki</button>
-    <button type="button" onclick="tryHomeTrExample('Wir sind nach Berlin gefahren')" class="htr-chip">Geçmiş</button>
-    <button type="button" onclick="tryHomeTrExample('Er wird morgen arbeiten')" class="htr-chip">Gelecek</button>
-    <button type="button" onclick="tryHomeTrExample('Du hast das Buch gekauft')" class="htr-chip">Düzenli</button>
-    <button type="button" onclick="clearHomeTranslator()" id="home-tr-clear-btn" class="hidden htr-chip text-red-300">Temizle</button>
-  </div>
-  <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
-</div>
-<div class="dl-quick-grid">
-  <button type="button" onclick="startQuiz('mixed')" class="dl-cta-card dl-cta-mixed">
-    <div class="dl-cta-top">
-      <span class="dl-cta-eyebrow" style="color:#7DD3FC;">10 Soru</span>
-      <span class="text-xl">🎲</span>
-    </div>
-    <div class="dl-cta-title">Karışık Pratik</div>
-    <div class="dl-cta-sub">Anlam, bağlaç, Perfekt ve cümle kurma</div>
-  </button>
 
-  <button type="button" onclick="showView('vs')" class="dl-cta-card dl-cta-duel">
-    <div class="dl-cta-top">
-      <div class="flex items-center gap-1.5">
-        <span class="dl-cta-eyebrow" style="color:#DDD6FE;">Canlı</span>
-        <span id="home-vs-badge" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white">0</span>
-      </div>
-      <span class="text-xl">⚔️</span>
-    </div>
-    <div class="dl-cta-title">Düello</div>
-    <div class="dl-cta-sub">15 soru + 5 dinleme + kısa hikâye</div>
-  </button>
-</div>
-
-<!-- Ana Sayfa Genel Puan Sıralaması (Leaderboard) -->
-<div class="lb-shell space-y-2.5">
-  <div class="flex items-center justify-between gap-2 flex-wrap">
-    <div class="flex items-center gap-2">
-      <span class="text-base">🏆</span>
-      <div>
-        <div class="text-xs sm:text-sm font-black text-gray-100 leading-tight">Sıralama</div>
-        <div class="text-[10px] font-bold text-gray-400">A1–A2 XP • Seri • Hikâye</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button type="button" id="home-lb-censor-btn" onclick="toggleLeaderboardCensor()" class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-amber-300">🔓 İsmim Açık</button>
-      <button type="button" onclick="loadLeaderboard()" class="text-[11px] font-extrabold px-2 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-sky-300">↻</button>
-    </div>
-  </div>
-  <div id="home-leaderboard-list" class="space-y-1.5 lb-scroll text-xs font-bold text-gray-400">Yükleniyor...</div>
-</div>
-
-
-<!-- 4 Kategorili Temiz Menü -->
-<div class="home-seg" role="tablist" aria-label="Çalışma Kategorileri">
-<button type="button" onclick="setHomeTab('practice')" data-htab="practice" class="home-seg-btn home-seg-active">🎯<br>Pratik</button>
-<button type="button" onclick="setHomeTab('media')" data-htab="media" class="home-seg-btn">📚<br>Okuma/Dinle</button>
-<button type="button" onclick="setHomeTab('exam')" data-htab="exam" class="home-seg-btn">🎓<br>Sınav/Not</button>
-<button type="button" onclick="setHomeTab('track')" data-htab="track" class="home-seg-btn">📊<br>Takip</button>
-</div>
-
-<!-- SEKME 1: PRATİK (6 temiz kart) -->
-<div id="home-panel-practice" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<button onclick="startQuiz('meaning')" class="mode-card mode-blue">
-<div class="min-w-0">
-<div class="mode-title">Türkçe Anlam</div>
-<div class="mode-sub">A1 &amp; A2 kelimeleri ve sıfatlar</div>
-</div>
-<span class="mode-icon">📖</span>
-</button>
-<button onclick="startQuiz('fill')" class="mode-card mode-green">
-<div class="min-w-0">
-<div class="mode-title">Cümle &amp; Bağlaç</div>
-<div class="mode-sub">weil, dass, um...zu, trotz, wegen</div>
-</div>
-<span class="mode-icon">🧩</span>
-</button>
-<button onclick="startQuiz('past')" class="mode-card mode-purple">
-<div class="min-w-0">
-<div class="mode-title">Sadece Perfekt</div>
-<div class="mode-sub">haben / sein + Partizip II</div>
-</div>
-<span class="mode-icon">⏳</span>
-</button>
-<button onclick="startQuiz('build')" class="mode-card mode-amber">
-<div class="min-w-0">
-<div class="mode-title">Cümle Kur &amp; Çekimle</div>
-<div class="mode-sub">Fiili çekimle, doğru sıraya diz</div>
-</div>
-<span class="mode-icon">🛠️</span>
-</button>
-<button onclick="startQuiz('artikel')" class="mode-card mode-sky">
-<div class="min-w-0">
-<div class="mode-title">Artikel (der / die / das)</div>
-<div class="mode-sub">Renkli ipucu ve ek kuralları</div>
-</div>
-<span class="mode-icon">🏷️</span>
-</button>
-<button onclick="startQuiz('kasus')" class="mode-card mode-orange">
-<div class="min-w-0">
-<div class="mode-title">Dativ / Akkusativ &amp; Edat</div>
-<div class="mode-sub">in, auf, mit, für ve fiil halleri</div>
-</div>
-<span class="mode-icon">🎯</span>
-</button>
-<button onclick="startQuiz('trennbar')" class="mode-card mode-teal">
-<div class="min-w-0">
-<div class="mode-title">Ayrılabilen Fiiller &amp; Modal</div>
-<div class="mode-sub">aufstehen, anrufen &amp; Satzklammer</div>
-</div>
-<span class="mode-icon">🔗</span>
-</button>
-<button onclick="startQuiz('komparativ')" class="mode-card mode-indigo">
-<div class="min-w-0">
-<div class="mode-title">Komparativ &amp; Superlativ</div>
-<div class="mode-sub">gut/besser, als/wie karşılaştırma</div>
-</div>
-<span class="mode-icon">📈</span>
-</button>
-</div>
-
-<!-- SEKME 2: OKUMA, DİNLEME & HAFIZA -->
-<div id="home-panel-media" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-<button onclick="showView('stories')" class="mode-card mode-teal">
-<div class="min-w-0">
-<div class="mode-title">Hikâyeler &amp; Çeviri</div>
-<div class="mode-sub">Kelimeye basıp dinle, çevir &amp; çöz</div>
-</div>
-<span class="mode-icon">📚</span>
-</button>
-<button onclick="showView('listening')" class="mode-card mode-cyan">
-<div class="min-w-0">
-<div class="mode-title">Listening (Dinle &amp; Yaz)</div>
-<div class="mode-sub">Kolay: kelime · Orta: grup · Zor: cümle</div>
-</div>
-<span class="mode-icon">🎧</span>
-</button>
-<button onclick="showView('srs')" class="mode-card mode-indigo sm:col-span-2">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="mode-title">Aralıklı Tekrar (SRS)</span>
-<span id="home-srs-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-[#1E1F42] border border-[#4F46E5] text-indigo-200">0</span>
-</div>
-<div class="mode-sub">Unutmadan önce hatırlatan akıllı hafıza kartları</div>
-</div>
-<span class="mode-icon">🧠</span>
-</button>
-</div>
-
-<!-- SEKME 3: SINAV & NOTLAR -->
-<div id="home-panel-exam" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-<button onclick="showView('goethe')" class="mode-card mode-rose">
-<div class="min-w-0">
-<div class="mode-title">Goethe Sınav Merkezi</div>
-<div class="mode-sub">Lesen · Hören · Schreiben · Sprechen</div>
-</div>
-<span class="mode-icon">🎓</span>
-</button>
-<button onclick="showView('notes')" class="mode-card mode-emerald">
-<div class="min-w-0">
-<div class="mode-title">Konu Özet Notları</div>
-<div class="mode-sub">A1 &amp; A2 gramer ve cümle sırası</div>
-</div>
-<span class="mode-icon">📝</span>
-</button>
-<button onclick="showView('mock-exam')" class="mode-card mode-orange">
-<div class="min-w-0">
-<div class="mode-title">Zamanlı Deneme Sınavı</div>
-<div class="mode-sub">4 bölüm tek sınav · %60 geçti barajı</div>
-</div>
-<span class="mode-icon">⏱️</span>
-</button>
-<button onclick="showView('redemittel')" class="mode-card mode-cyan">
-<div class="min-w-0">
-<div class="mode-title">Kalıp Bankası (Redemittel)</div>
-<div class="mode-sub">Doktor, restoran, alışveriş, yol tarifi</div>
-</div>
-<span class="mode-icon">💬</span>
-</button>
-</div>
-
-<!-- SEKME 4: TAKİP -->
-<div id="home-panel-track" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-<button onclick="showView('stats')" class="mode-card mode-fuchsia">
-<div class="min-w-0">
-<div class="mode-title">Haftalık Zayıf Nokta</div>
-<div class="mode-sub">7 günlük grafik ve mod doğruluğu</div>
-</div>
-<span class="mode-icon">📊</span>
-</button>
-<button onclick="showView('mistakes')" class="mode-card mode-red">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="mode-title">Yanlış Yaptıklarım</span>
-<span id="home-mistake-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-[#36171B] border border-[#6E262E] text-red-300">0</span>
-</div>
-<div class="mode-sub">Hatalarını incele ve tekrar çöz</div>
-</div>
-<span class="mode-icon">🔁</span>
-</button>
-<button onclick="showView('words')" class="mode-card mode-slate sm:col-span-2">
-<div class="min-w-0">
-<div class="mode-title">Kelimelerim</div>
-<div class="mode-sub">Ara, ekle, düzenle ve sesli dinle</div>
-</div>
-<span class="mode-icon">🗂️</span>
-</button>
-</div>
-
-<!-- Tek Satır Hızlı Erişim -->
-<div class="flex items-center justify-center gap-2 flex-wrap pt-1">
-<button type="button" onclick="showView('mistakes')" class="quick-pill">🔁 Yanlışlar</button>
-<button type="button" onclick="showView('srs')" class="quick-pill">🧠 SRS Tekrar</button>
-<button type="button" onclick="showView('goethe')" class="quick-pill">🎓 Goethe</button>
-<button type="button" onclick="showView('stats')" class="quick-pill">📊 Zayıf Nokta</button>
-</div>
-<!-- GÜNLÜK ROTA (COLLAPSIBLE) -->
+    <!-- GÜNLÜK ROTA (COLLAPSIBLE) -->
 <details class="dl-accordion" id="acc-daily-plan">
   <summary>
     <span class="flex items-center gap-2">🧭 <span>Bugünün Almanca Rotası</span></span>
@@ -901,13 +758,218 @@ main {
   </div>
 </details>
 
-<!-- A2 Hızlı İpucu Kutusu -->
-<div class="bg-[#231D12] border-2 border-[#4A3818] rounded-2xl p-4 flex items-start gap-3">
-<span class="text-2xl shrink-0">💡</span>
-<div class="text-xs font-bold text-amber-200/90 leading-relaxed">
-<strong>A2 İpucu:</strong> <em>weil, dass, wenn, obwohl, damit, als, seitdem, bevor</em> bağlaçlarında çekimli fiil <strong>en sona</strong> gider. Perfekt kurarken <em>haben/sein</em> <strong>2. pozisyonda</strong>, <em>Partizip II</em> ise <strong>en sonda</strong> yer alır!
+    <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
+<div class="htr-card space-y-2.5">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5">
+      <span class="text-base">🇹🇷</span>
+      <span class="text-xs sm:text-sm font-black text-sky-200">Hızlı Çeviri &amp; Fiil Analizi</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button type="button" id="htr-dir-auto" onclick="setHomeTrDir('auto')" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#0EA5E9] text-white">Oto DE↔TR</button>
+      <button type="button" id="htr-dir-de" onclick="setHomeTrDir('de-tr')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">DE→TR</button>
+      <button type="button" id="htr-dir-tr" onclick="setHomeTrDir('tr-de')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">TR→DE</button>
+    </div>
+  </div>
+  <div class="flex gap-1.5">
+    <input id="home-tr-input" type="text" placeholder="Almanca veya Türkçe yaz: Ich gehe heute / Bugün okula gidiyorum"
+      onkeydown="if(event.key==='Enter') runHomeTranslator()"
+      class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0D121A] border border-[#2C3E57] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#38BDF8]">
+    <button type="button" onclick="runHomeTranslator()" class="px-3.5 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0 hover:brightness-110">Çevir</button>
+    <button type="button" onclick="speakHomeTranslator()" class="px-2.5 py-2 rounded-xl bg-[#112436] border border-[#1E476E] text-sky-300 font-black text-xs shrink-0 hover:bg-[#17314A]" title="Dinle">🔊</button>
+  </div>
+  <div class="flex items-center gap-1.5 flex-wrap">
+    <button type="button" onclick="tryHomeTrExample('Ich gehe morgen ins Kino')" class="htr-chip">Şimdiki</button>
+    <button type="button" onclick="tryHomeTrExample('Wir sind nach Berlin gefahren')" class="htr-chip">Geçmiş</button>
+    <button type="button" onclick="tryHomeTrExample('Er wird morgen arbeiten')" class="htr-chip">Gelecek</button>
+    <button type="button" onclick="tryHomeTrExample('Du hast das Buch gekauft')" class="htr-chip">Düzenli</button>
+    <button type="button" onclick="clearHomeTranslator()" id="home-tr-clear-btn" class="hidden htr-chip text-red-300">Temizle</button>
+  </div>
+  <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
 </div>
+
+    <div class="dl-quick-grid">
+  <button type="button" onclick="startQuiz('mixed')" class="dl-cta-card dl-cta-mixed">
+    <div class="dl-cta-top">
+      <span class="dl-cta-eyebrow" style="color:#7DD3FC;">10 Soru</span>
+      <span class="text-xl">🎲</span>
+    </div>
+    <div class="dl-cta-title">Karışık Pratik</div>
+    <div class="dl-cta-sub">Anlam, bağlaç, Perfekt ve cümle kurma</div>
+  </button>
+
+  <button type="button" onclick="showView('vs')" class="dl-cta-card dl-cta-duel">
+    <div class="dl-cta-top">
+      <div class="flex items-center gap-1.5">
+        <span class="dl-cta-eyebrow" style="color:#DDD6FE;">Canlı</span>
+        <span id="home-vs-badge" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white">0</span>
+      </div>
+      <span class="text-xl">⚔️</span>
+    </div>
+    <div class="dl-cta-title">Düello</div>
+    <div class="dl-cta-sub">15 soru + 5 dinleme + kısa hikâye</div>
+  </button>
 </div>
+
+    <!-- 3 TEMİZ KATEGORİ: PRATİK / SINAV / TEKRAR -->
+    <div class="home-seg-3" role="tablist" aria-label="Çalışma Kategorileri">
+      <button type="button" onclick="setHomeTab('practice')" data-htab="practice" class="home-seg-btn home-seg-active">🎯<br>Pratik</button>
+      <button type="button" onclick="setHomeTab('exam')" data-htab="exam" class="home-seg-btn">🎓<br>Sınav</button>
+      <button type="button" onclick="setHomeTab('review')" data-htab="review" class="home-seg-btn">🔁<br>Tekrar</button>
+    </div>
+
+    <!-- SEKME 1: PRATİK (Tüm pratik + Listening + Hikâye & Çeviri + Kelimelerim) -->
+    <div id="home-panel-practice" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="startQuiz('meaning')" class="mode-card mode-blue">
+<div class="min-w-0">
+<div class="mode-title">Türkçe Anlam</div>
+<div class="mode-sub">A1 &amp; A2 kelimeleri ve sıfatlar</div>
+</div>
+<span class="mode-icon">📖</span>
+</button>
+<button onclick="startQuiz('fill')" class="mode-card mode-green">
+<div class="min-w-0">
+<div class="mode-title">Cümle &amp; Bağlaç</div>
+<div class="mode-sub">weil, dass, um...zu, trotz, wegen</div>
+</div>
+<span class="mode-icon">🧩</span>
+</button>
+<button onclick="startQuiz('past')" class="mode-card mode-purple">
+<div class="min-w-0">
+<div class="mode-title">Sadece Perfekt</div>
+<div class="mode-sub">haben / sein + Partizip II</div>
+</div>
+<span class="mode-icon">⏳</span>
+</button>
+<button onclick="startQuiz('build')" class="mode-card mode-amber">
+<div class="min-w-0">
+<div class="mode-title">Cümle Kur &amp; Çekimle</div>
+<div class="mode-sub">Fiili çekimle, doğru sıraya diz</div>
+</div>
+<span class="mode-icon">🛠️</span>
+</button>
+<button onclick="startQuiz('artikel')" class="mode-card mode-sky">
+<div class="min-w-0">
+<div class="mode-title">Artikel (der / die / das)</div>
+<div class="mode-sub">Renkli ipucu ve ek kuralları</div>
+</div>
+<span class="mode-icon">🏷️</span>
+</button>
+<button onclick="startQuiz('kasus')" class="mode-card mode-orange">
+<div class="min-w-0">
+<div class="mode-title">Dativ / Akkusativ &amp; Edat</div>
+<div class="mode-sub">in, auf, mit, für ve fiil halleri</div>
+</div>
+<span class="mode-icon">🎯</span>
+</button>
+<button onclick="startQuiz('trennbar')" class="mode-card mode-teal">
+<div class="min-w-0">
+<div class="mode-title">Ayrılabilen Fiiller &amp; Modal</div>
+<div class="mode-sub">aufstehen, anrufen &amp; Satzklammer</div>
+</div>
+<span class="mode-icon">🔗</span>
+</button>
+<button onclick="startQuiz('komparativ')" class="mode-card mode-indigo">
+<div class="min-w-0">
+<div class="mode-title">Komparativ &amp; Superlativ</div>
+<div class="mode-sub">gut/besser, als/wie karşılaştırma</div>
+</div>
+<span class="mode-icon">📈</span>
+</button>
+      <button onclick="showView('listening')" class="mode-card mode-cyan">
+        <div class="min-w-0">
+          <div class="mode-title">Listening (Dinle &amp; Yaz)</div>
+          <div class="mode-sub">Kolay: kelime · Orta: grup · Zor: cümle</div>
+        </div>
+        <span class="mode-icon">🎧</span>
+      </button>
+      <button onclick="showView('stories')" class="mode-card mode-teal">
+        <div class="min-w-0">
+          <div class="mode-title">Hikâye &amp; Çeviri</div>
+          <div class="mode-sub">Kelimeye basıp dinle, çevir &amp; çöz</div>
+        </div>
+        <span class="mode-icon">📚</span>
+      </button>
+      <button onclick="showView('words')" class="mode-card mode-slate sm:col-span-2">
+        <div class="min-w-0">
+          <div class="mode-title">Kelimelerim</div>
+          <div class="mode-sub">Ara, ekle (tüm sisteme doğrulamalı), düzenle ve dinle</div>
+        </div>
+        <span class="mode-icon">🗂️</span>
+      </button>
+    </div>
+
+    <!-- SEKME 2: SINAV (Sadece Sınavlar) -->
+    <div id="home-panel-exam" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="showView('mock-exam')" class="mode-card mode-orange">
+        <div class="min-w-0">
+          <div class="mode-title">Zamanlı Deneme Sınavı</div>
+          <div class="mode-sub">4 bölüm tek sınav · %60 geçti barajı</div>
+        </div>
+        <span class="mode-icon">⏱️</span>
+      </button>
+      <button onclick="showView('goethe')" class="mode-card mode-rose">
+        <div class="min-w-0">
+          <div class="mode-title">Sınav Merkezi</div>
+          <div class="mode-sub">Lesen · Hören · Schreiben · Sprechen</div>
+        </div>
+        <span class="mode-icon">🎓</span>
+      </button>
+    </div>
+
+    <!-- SEKME 3: TEKRAR (Konu Özet Notları, SRS Tekrar, Kalıp Bankası, Zayıf Nokta) -->
+    <div id="home-panel-review" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="showView('notes')" class="mode-card mode-emerald">
+        <div class="min-w-0">
+          <div class="mode-title">Konu Özet Notları</div>
+          <div class="mode-sub">A1 &amp; A2 gramer ve cümle sırası</div>
+        </div>
+        <span class="mode-icon">📝</span>
+      </button>
+      <button onclick="showView('srs')" class="mode-card mode-indigo">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">SRS Tekrar</span>
+            <span id="home-srs-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-[#1E1F42] border border-[#4F46E5] text-indigo-200">0</span>
+          </div>
+          <div class="mode-sub">Unutmadan önce hatırlatan akıllı kartlar</div>
+        </div>
+        <span class="mode-icon">🧠</span>
+      </button>
+      <button onclick="showView('redemittel')" class="mode-card mode-cyan">
+        <div class="min-w-0">
+          <div class="mode-title">Kalıp Bankası</div>
+          <div class="mode-sub">Doktor, restoran, alışveriş, yol tarifi</div>
+        </div>
+        <span class="mode-icon">💬</span>
+      </button>
+      <button onclick="showView('stats')" class="mode-card mode-fuchsia">
+        <div class="min-w-0">
+          <div class="mode-title">Haftalık Zayıf Nokta</div>
+          <div class="mode-sub">7 günlük grafik ve mod doğruluğu</div>
+        </div>
+        <span class="mode-icon">📊</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SAĞ SÜTUN: YANLIŞ YAPTIKLARIM (BAĞIMSIZ, KATEGORİ DIŞI) -->
+  <aside class="dl-side-right">
+    <div class="mistake-shell space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🔁</span>
+          <div>
+            <div class="text-xs sm:text-sm font-black text-red-200 leading-tight">Yanlış Yaptıklarım</div>
+            <div class="text-[10px] font-bold text-gray-400">Hemen tekrar çöz</div>
+          </div>
+        </div>
+        <span id="home-mistake-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-[#36171B] border border-[#6E262E] text-red-300">0</span>
+      </div>
+      <div id="home-mistakes-preview" class="space-y-1.5 text-[11px] font-bold text-gray-400">Henüz yanlış kayıt yok 🎉</div>
+      <button type="button" onclick="showView('mistakes')" class="w-full py-2 rounded-xl bg-[#7F1D1D] border-b-4 border-[#450A0A] text-white font-black text-xs hover:brightness-110">Tüm Yanlışlarımı Aç</button>
+    </div>
+  </aside>
 </section>
 <!-- 2. YANLIŞ YAPTIKLARIM (MISTAKES) -->
 <section id="view-mistakes" class="hidden space-y-4">
@@ -3945,6 +4007,7 @@ function saveStats() {
 try { localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats)); } catch (e) {}
 }
 function saveMistakes() {
+  setTimeout(() => { if (typeof renderHomeMistakesPreview === 'function') renderHomeMistakesPreview(); }, 0);
 try { localStorage.setItem(STORAGE_KEYS.mistakes, JSON.stringify(mistakes)); } catch (e) {}
 updateMistakeBadge();
 }
@@ -4250,7 +4313,7 @@ activeHomeTab = tab;
 document.querySelectorAll('[data-htab]').forEach(btn => {
 btn.className = btn.getAttribute('data-htab') === tab ? 'home-seg-btn home-seg-active' : 'home-seg-btn';
 });
-['practice', 'media', 'exam', 'track'].forEach(t => {
+['practice', 'exam', 'review'].forEach(t => {
 const p = document.getElementById('home-panel-' + t);
 if (p) p.classList.toggle('hidden', t !== tab);
 });
@@ -6057,7 +6120,7 @@ event.target.value = '';
 };
 reader.readAsText(file);
 }
-setTimeout(() => { if (typeof loadGlobalWords === 'function') loadGlobalWords(); if (typeof loadLeaderboard === 'function') loadLeaderboard(); }, 1500);
+setTimeout(() => { if (typeof loadGlobalWords === 'function') loadGlobalWords(); if (typeof loadLeaderboard === 'function') loadLeaderboard(); if (typeof updateBestGoetheUI === 'function') updateBestGoetheUI(); if (typeof renderHomeMistakesPreview === 'function') renderHomeMistakesPreview(); }, 1500);
 window.addEventListener('beforeunload', () => { saveWords(); saveStats(); saveMistakes(); saveStoriesDone(); saveSrs(); saveAnalytics(); });
 document.addEventListener('visibilitychange', () => {
 if (document.visibilityState === 'hidden') { saveWords(); saveStats(); saveMistakes(); saveStoriesDone(); saveSrs(); saveAnalytics(); }
@@ -7907,6 +7970,7 @@ const sprDone = mockExam.sprechen.filter(x => !!mockExam.answers.sprechenDone[x.
 const sprechenScore = Math.round((sprDone / Math.max(1, mockExam.sprechen.length)) * 25);
 
 const totalScore = lesenScore + hoerenScore + schreibenScore + sprechenScore;
+if (typeof recordBestGoetheScore === 'function') recordBestGoetheScore(totalScore);
 const passed = totalScore >= 60;
 
 body.innerHTML = `
@@ -10253,6 +10317,51 @@ maybeFinalizeVsRoom = async function(room) {
   return done;
 };
 
+
+
+const BEST_GOETHE_KEY = 'dl_best_goethe_score_v1';
+function getBestGoetheScore() {
+  try {
+    const v = Number(localStorage.getItem(BEST_GOETHE_KEY));
+    return Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
+  } catch (e) { return null; }
+}
+function recordBestGoetheScore(score) {
+  const n = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+  const cur = getBestGoetheScore();
+  if (cur === null || n > cur) {
+    try { localStorage.setItem(BEST_GOETHE_KEY, String(n)); } catch (e) {}
+  }
+  updateBestGoetheUI();
+}
+function updateBestGoetheUI() {
+  const el = document.getElementById('best-goethe-val');
+  if (!el) return;
+  const best = getBestGoetheScore();
+  el.textContent = best === null ? '—' : `${best}/100`;
+}
+function renderHomeMistakesPreview() {
+  const el = document.getElementById('home-mistakes-preview');
+  const badge = document.getElementById('home-mistake-badge');
+  if (!el) return;
+  const list = (typeof mistakes !== 'undefined' && Array.isArray(mistakes)) ? mistakes : [];
+  if (badge) {
+    badge.textContent = String(list.length);
+    badge.classList.toggle('hidden', list.length === 0);
+  }
+  if (list.length === 0) {
+    el.innerHTML = '<div class="mk-item text-emerald-300">Henüz yanlış kayıt yok 🎉</div>';
+    return;
+  }
+  el.innerHTML = list.slice(0, 5).map(m => {
+    const q = String(m.prompt || m.de || m.question || 'Soru').slice(0, 42);
+    const ans = String(m.correct || m.answer || m.tr || '').slice(0, 32);
+    return `<div class="mk-item">
+      <div class="text-gray-100 font-black truncate">${escapeHtml(q)}</div>
+      <div class="text-emerald-300 text-[10px] font-extrabold truncate">Doğru: ${escapeHtml(ans)}</div>
+    </div>`;
+  }).join('');
+}
 
 const LB_MY_HIDE_KEY = 'dl_hide_my_name_v1';
 let _myHideNameCache = false;
