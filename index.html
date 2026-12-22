@@ -554,12 +554,35 @@ main {
 }
 @media (min-width: 1120px) {
   .dl-home-layout {
-    grid-template-columns: 280px minmax(0, 1fr) 280px;
-    gap: 1.1rem;
+    grid-template-columns: 1fr minmax(580px, 760px) 1fr;
+    justify-items: center;
+    gap: 0;
+    align-items: start;
+  }
+  .dl-center-col {
+    width: 100%;
   }
   .dl-side-left, .dl-side-right {
     position: sticky;
     top: 5.1rem;
+    width: min(305px, calc(100% - 2rem));
+  }
+  .dl-side-left .lb-shell,
+  .dl-side-right .mistake-shell {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.1rem;
+  }
+  .dl-side-left .lb-scroll {
+    max-height: calc(100vh - 230px);
+    flex: 1;
+  }
+  .dl-side-right #home-mistakes-preview {
+    flex: 1;
+    max-height: calc(100vh - 255px);
+    overflow-y: auto;
+    padding-right: 2px;
   }
 }
 .mistake-shell {
@@ -640,7 +663,7 @@ main {
 </div>
 </header>
 <!-- ANA İÇERİK -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 pb-28">
+<main class="flex-1 w-full mx-auto px-3 sm:px-0 py-5 pb-28">
 <!-- 1. ANA SAYFA (HOME) -->
 <section id="view-home" class="dl-home-layout">
   <!-- SOL SÜTUN: SIRALAMA (LEADERBOARD) -->
@@ -10353,7 +10376,7 @@ function renderHomeMistakesPreview() {
     el.innerHTML = '<div class="mk-item text-emerald-300">Henüz yanlış kayıt yok 🎉</div>';
     return;
   }
-  el.innerHTML = list.slice(0, 5).map(m => {
+  el.innerHTML = list.slice(0, 12).map(m => {
     const q = String(m.prompt || m.de || m.question || 'Soru').slice(0, 42);
     const ans = String(m.correct || m.answer || m.tr || '').slice(0, 32);
     return `<div class="mk-item">
