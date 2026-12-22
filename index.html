@@ -419,6 +419,122 @@ main {
 .bg-\[\#2C3E57\]{background-color:#2C3E57;}
 .border-\[\#2C3E57\]{border-color:#2C3E57;}
 .border-\[\#38BDF8\]{border-color:#38BDF8;}
+
+/* ===== DeutschLab v3 UI Overhaul (Compact, Sleek, Zero-Scroll Hub) ===== */
+#view-home { gap: 0.7rem; }
+.dl-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+@media (max-width: 460px) {
+  .dl-quick-grid { gap: 0.5rem; }
+}
+.dl-cta-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  text-align: left;
+  border-radius: 1.1rem;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  position: relative;
+  overflow: hidden;
+}
+.dl-cta-card:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.dl-cta-card:active { transform: translateY(1px); }
+.dl-cta-mixed {
+  background: linear-gradient(135deg, #1E3A5F 0%, #172554 100%);
+  border-bottom: 4px solid #0C4A6E;
+}
+.dl-cta-duel {
+  background: linear-gradient(135deg, #3B1D5E 0%, #1E1B4B 100%);
+  border-bottom: 4px solid #5B21B6;
+}
+.dl-cta-top { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.dl-cta-eyebrow { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.dl-cta-title { font-size: 1.02rem; font-weight: 900; color: #F8FAFC; line-height: 1.15; }
+.dl-cta-sub { font-size: 11px; font-weight: 700; color: #CBD5E1; line-height: 1.25; }
+
+/* Leaderboard Shell & Rows */
+.lb-shell {
+  background: linear-gradient(180deg, #141B29 0%, #101520 100%);
+  border: 1px solid #26344B;
+  border-radius: 1.15rem;
+  padding: 0.9rem 0.95rem;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+}
+.lb-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.58rem 0.72rem;
+  border-radius: 0.85rem;
+  background: #0D121B;
+  border: 1px solid #222E42;
+  transition: border-color 0.15s ease;
+}
+.lb-row.lb-me { border-color: #38BDF8; background: linear-gradient(90deg, #0E2336 0%, #0D1420 100%); }
+.lb-row.lb-p1 { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(90deg, rgba(245,158,11,0.12) 0%, #0D121B 75%); }
+.lb-row.lb-p2 { border-color: rgba(148, 163, 184, 0.45); background: linear-gradient(90deg, rgba(148,163,184,0.10) 0%, #0D121B 75%); }
+.lb-row.lb-p3 { border-color: rgba(217, 119, 6, 0.40); background: linear-gradient(90deg, rgba(180,83,9,0.10) 0%, #0D121B 75%); }
+.lb-row-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.lb-rank-badge {
+  width: 1.65rem; height: 1.65rem; border-radius: 0.55rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.82rem; font-weight: 900; shrink: 0;
+  background: #1A2333; color: #E2E8F0;
+}
+.lb-bar-track {
+  width: 100%; height: 4px; border-radius: 999px;
+  background: #1B2537; overflow: hidden;
+}
+.lb-bar-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8 0%, #818CF8 100%);
+}
+.lb-p1 .lb-bar-fill { background: linear-gradient(90deg, #FBBF24 0%, #F59E0B 100%); }
+.lb-p2 .lb-bar-fill { background: linear-gradient(90deg, #E2E8F0 0%, #94A3B8 100%); }
+.lb-p3 .lb-bar-fill { background: linear-gradient(90deg, #FDBA74 0%, #C2410C 100%); }
+.lb-pill {
+  font-size: 10px; font-weight: 800; padding: 0.14rem 0.44rem;
+  border-radius: 999px; background: #162032; border: 1px solid #24344D;
+  white-space: nowrap;
+}
+.lb-scroll { max-height: 290px; overflow-y: auto; padding-right: 2px; }
+
+/* H2H Scoreboard Cards */
+.h2h-card {
+  border-radius: 0.9rem;
+  padding: 0.68rem 0.8rem;
+  background: #0D121B;
+  border: 1px solid #243147;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.h2h-win { border-left: 3px solid #22C55E; }
+.h2h-loss { border-left: 3px solid #EF4444; }
+.h2h-draw { border-left: 3px solid #F59E0B; }
+.h2h-score-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+.h2h-score-pill {
+  font-size: 0.9rem; font-weight: 900; letter-spacing: 0.04em;
+  padding: 0.2rem 0.65rem; border-radius: 0.65rem;
+  background: #172235; border: 1px solid #2C3E57; color: #F8FAFC;
+  text-align: center;
+}
+.h2h-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 10px; font-weight: 800; color: #94A3B8;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -513,28 +629,47 @@ main {
   </div>
   <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
 </div>
-<!-- Öne Çıkan: Karışık Pratik (4 Moddan 10 Rastgele Soru) -->
-<button onclick="startQuiz('mixed')" class="mode-card mode-mixed">
-<div class="min-w-0">
-<div class="mode-num">Öne Çıkan • 10 Soru</div>
-<div class="mode-title">Karışık Pratik</div>
-<div class="mode-sub">Türkçe Anlam, Cümle &amp; Bağlaç, Perfekt ve Cümle Kur’dan rastgele 10 soru</div>
-</div>
-<span class="mode-icon">🎲</span>
-</button>
-
-<!-- 1v1 VS DÜELLO BUTONU -->
-<button type="button" onclick="showView('vs')" class="mode-card mode-vs">
-  <div class="min-w-0">
-    <div class="flex items-center gap-2">
-      <span class="mode-num" style="color:#DDD6FE;">Canlı • 15 + 5 Dinleme + Hikâye</span>
-      <span id="home-vs-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-[#DC2626] text-white">0 İstek</span>
+<div class="dl-quick-grid">
+  <button type="button" onclick="startQuiz('mixed')" class="dl-cta-card dl-cta-mixed">
+    <div class="dl-cta-top">
+      <span class="dl-cta-eyebrow" style="color:#7DD3FC;">10 Soru</span>
+      <span class="text-xl">🎲</span>
     </div>
-    <div class="mode-title">1v1 VS Düello</div>
-    <div class="mode-sub">15 karışık + 5 dinleme + kısa hikâye ile yarış &amp; genel sıralama</div>
+    <div class="dl-cta-title">Karışık Pratik</div>
+    <div class="dl-cta-sub">Anlam, bağlaç, Perfekt ve cümle kurma</div>
+  </button>
+
+  <button type="button" onclick="showView('vs')" class="dl-cta-card dl-cta-duel">
+    <div class="dl-cta-top">
+      <div class="flex items-center gap-1.5">
+        <span class="dl-cta-eyebrow" style="color:#DDD6FE;">Canlı</span>
+        <span id="home-vs-badge" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white">0</span>
+      </div>
+      <span class="text-xl">⚔️</span>
+    </div>
+    <div class="dl-cta-title">Düello</div>
+    <div class="dl-cta-sub">15 soru + 5 dinleme + kısa hikâye</div>
+  </button>
+</div>
+
+<!-- Ana Sayfa Genel Puan Sıralaması (Leaderboard) -->
+<div class="lb-shell space-y-2.5">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div class="flex items-center gap-2">
+      <span class="text-base">🏆</span>
+      <div>
+        <div class="text-xs sm:text-sm font-black text-gray-100 leading-tight">Sıralama</div>
+        <div class="text-[10px] font-bold text-gray-400">A1–A2 XP • Seri • Hikâye</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="home-lb-censor-btn" onclick="toggleLeaderboardCensor()" class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-amber-300">🔓 İsmim Açık</button>
+      <button type="button" onclick="loadLeaderboard()" class="text-[11px] font-extrabold px-2 py-1 rounded-lg bg-[#0D121B] border border-[#2C3E57] text-sky-300">↻</button>
+    </div>
   </div>
-  <span class="mode-icon">⚔️</span>
-</button>
+  <div id="home-leaderboard-list" class="space-y-1.5 lb-scroll text-xs font-bold text-gray-400">Yükleniyor...</div>
+</div>
+
 
 <!-- 4 Kategorili Temiz Menü -->
 <div class="home-seg" role="tablist" aria-label="Çalışma Kategorileri">
@@ -1121,11 +1256,11 @@ Devam Et →
 <div id="notes-list" class="space-y-3"></div>
 </section>
 
-<!-- 1v1 VS DÜELLO GÖRÜNÜMÜ -->
+<!-- Düello DÜELLO GÖRÜNÜMÜ -->
 <section id="view-vs" class="hidden space-y-4">
   <div class="flex items-center justify-between gap-2">
     <button onclick="showView('home')" class="btn-3d btn-white px-3 py-2 rounded-xl font-extrabold text-xs">← Ana Sayfa</button>
-    <h2 class="text-lg sm:text-xl font-black text-gray-100">⚔️ 1v1 VS Düello</h2>
+    <h2 class="text-lg sm:text-xl font-black text-gray-100">⚔️ Düello</h2>
     <span id="vs-me-pill" class="text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#1E1638] text-purple-200 border border-[#5B21B6]">@misafir</span>
   </div>
 
@@ -1171,7 +1306,7 @@ Devam Et →
     <!-- Baş → Baş Skor Tablosu -->
     <div class="vs-panel space-y-3">
       <div class="text-xs font-black text-gray-200">🏆 VS İstatistikleri (Kim Kaç Kere Kazandı?)</div>
-      <div id="vs-h2h-summary" class="space-y-2 text-xs font-bold text-gray-400">Henüz tamamlanmış VS yok.</div>
+      <div id="vs-h2h-summary" class="space-y-2 text-xs font-bold text-gray-400">Henüz tamamlanmış düello yok.</div>
       <div id="vs-history-list" class="space-y-1.5"></div>
     </div>
 
@@ -1180,7 +1315,7 @@ Devam Et →
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="text-xs font-black text-gray-200">🥇 Genel Puan Sıralaması (Leaderboard)</div>
         <div class="flex items-center gap-2">
-          <button type="button" id="vs-lb-censor-btn" onclick="toggleLeaderboardCensor()" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] border border-[#2C3E57] text-amber-300">🔓 İsimleri Sansürle</button>
+          <button type="button" id="vs-lb-censor-btn" onclick="toggleLeaderboardCensor()" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] border border-[#2C3E57] text-amber-300">🔓 İsmim Açık</button>
           <button type="button" onclick="loadLeaderboard()" class="text-[11px] font-extrabold text-sky-300">↻ Yenile</button>
         </div>
       </div>
@@ -5922,7 +6057,7 @@ event.target.value = '';
 };
 reader.readAsText(file);
 }
-setTimeout(() => { if (typeof loadGlobalWords === 'function') loadGlobalWords(); }, 1500);
+setTimeout(() => { if (typeof loadGlobalWords === 'function') loadGlobalWords(); if (typeof loadLeaderboard === 'function') loadLeaderboard(); }, 1500);
 window.addEventListener('beforeunload', () => { saveWords(); saveStats(); saveMistakes(); saveStoriesDone(); saveSrs(); saveAnalytics(); });
 document.addEventListener('visibilitychange', () => {
 if (document.visibilityState === 'hidden') { saveWords(); saveStats(); saveMistakes(); saveStoriesDone(); saveSrs(); saveAnalytics(); }
@@ -8181,6 +8316,7 @@ function buildAccountSnapshot() {
     storiesDone: Array.isArray(storiesDone) ? storiesDone : [],
     srsData: srsData && typeof srsData === 'object' ? srsData : {},
     analyticsData: analyticsData && typeof analyticsData === 'object' ? analyticsData : { daily: {}, modes: {} },
+    hideName: (typeof isMyNameHidden === 'function') ? isMyNameHidden() : false,
     customWords,
     dailyPlan: safeParseJSON(safeStorageGet(DAILY_PLAN_KEY), null),
     roadmap: safeParseJSON(safeStorageGet(ROADMAP_KEY), {})
@@ -9380,7 +9516,7 @@ openAccountModal = function() {
 
 
 /* =========================================================
-   1v1 VS DÜELLO (İKİ TELEFON, ORTAK 15 KARIŞIK SORU, SÜRE & H2H)
+   Düello DÜELLO (İKİ TELEFON, ORTAK 15 KARIŞIK SORU, SÜRE & H2H)
    ========================================================= */
 let vsState = {
   pollTimer: null,
@@ -9804,118 +9940,75 @@ function renderVsStats(rooms) {
   const sumEl = document.getElementById('vs-h2h-summary');
   const histEl = document.getElementById('vs-history-list');
   if (!sumEl || !histEl) return;
-  const done = rooms.filter(r => r && r.status === 'done' && r.results).sort((x, y) => String(y.doneAt || y.createdAt).localeCompare(String(x.doneAt || x.createdAt)));
+  const done = rooms.filter(r => r && r.status === 'done' && r.results)
+    .sort((x, y) => String(y.doneAt || y.createdAt).localeCompare(String(x.doneAt || x.createdAt)));
   if (done.length === 0) {
-    sumEl.innerHTML = 'Henüz tamamlanmış VS yok.';
+    sumEl.innerHTML = '<span class="text-gray-400">Henüz tamamlanmış düello yok.</span>';
     histEl.innerHTML = '';
     return;
   }
 
-  const wins = {};
   const pairTotals = {};
   done.forEach(r => {
-    const pairKey = [r.from, r.to].sort().join(' vs ');
+    const pairKey = [r.from, r.to].sort().join(' • ');
     if (!pairTotals[pairKey]) pairTotals[pairKey] = { total: 0, draws: 0, w: {} };
     pairTotals[pairKey].total++;
     const w = r.winner || decideVsWinner(r);
     if (w === 'draw') pairTotals[pairKey].draws++;
-    else {
-      pairTotals[pairKey].w[w] = (pairTotals[pairKey].w[w] || 0) + 1;
-      wins[w] = (wins[w] || 0) + 1;
-    }
+    else pairTotals[pairKey].w[w] = (pairTotals[pairKey].w[w] || 0) + 1;
   });
 
-  sumEl.innerHTML = Object.entries(pairTotals).map(([pair, info]) => {
-    const [p1, p2] = pair.split(' vs ');
-    return `<div class="rounded-xl p-2.5 bg-[#10141D] border border-[#252D3F] space-y-1">
-      <div class="flex items-center justify-between text-xs font-black text-white">
-        <span>@${escapeHtml(p1)} vs @${escapeHtml(p2)}</span>
-        <span class="text-amber-300">${info.total} Maç</span>
+  sumEl.innerHTML = Object.entries(pairTotals).map(([pair, st]) => {
+    const [a, b] = pair.split(' • ');
+    const wa = st.w[a] || 0;
+    const wb = st.w[b] || 0;
+    return `<div class="h2h-card">
+      <div class="h2h-score-row">
+        <span class="text-xs font-black text-gray-100 truncate text-right">@${escapeHtml(a)}</span>
+        <span class="h2h-score-pill">${wa} – ${wb}</span>
+        <span class="text-xs font-black text-gray-100 truncate text-left">@${escapeHtml(b)}</span>
       </div>
-      <div class="flex items-center gap-3 text-[11px] font-bold flex-wrap">
-        <span class="text-emerald-300">@${escapeHtml(p1)}: ${info.w[p1] || 0}</span>
-        <span class="text-sky-300">@${escapeHtml(p2)}: ${info.w[p2] || 0}</span>
-        <span class="text-gray-400">Berabere: ${info.draws}</span>
+      <div class="h2h-meta">
+        <span>Toplam ${st.total} düello</span>
+        <span>${st.draws > 0 ? st.draws + ' beraberlik' : 'Net skor'}</span>
       </div>
     </div>`;
   }).join('');
 
-  histEl.innerHTML = done.slice(0, 8).map(r => {
-    const ra = r.results[r.from] || { correct: 0, total: 15, timeMs: 0 };
-    const rb = r.results[r.to] || { correct: 0, total: 15, timeMs: 0 };
+  const me = getMyVsName();
+  histEl.innerHTML = done.slice(0, 12).map(r => {
+    const p1 = r.from;
+    const p2 = r.to;
+    const r1 = (r.results && r.results[p1]) || { correct: 0, timeMs: 0 };
+    const r2 = (r.results && r.results[p2]) || { correct: 0, timeMs: 0 };
     const w = r.winner || decideVsWinner(r);
-    const wTxt = w === 'draw' ? 'Berabere' : `🏆 @${escapeHtml(w)}`;
-    return `<div class="flex items-center justify-between gap-2 text-[11px] font-bold bg-[#10141D] border border-[#1E2535] rounded-lg px-2.5 py-1.5">
-      <span class="text-gray-200">@${escapeHtml(r.from)} ${ra.correct}/${ra.total} (${fmtSec(ra.timeMs)}) — @${escapeHtml(r.to)} ${rb.correct}/${rb.total} (${fmtSec(rb.timeMs)})</span>
-      <span class="text-amber-300 shrink-0">${wTxt}</span>
+    const isMeIn = (p1 === me || p2 === me);
+    const cardCls = w === 'draw' ? 'h2h-draw' : (isMeIn ? (w === me ? 'h2h-win' : 'h2h-loss') : '');
+    const statusTxt = w === 'draw' ? 'Berabere' : (isMeIn ? (w === me ? 'Kazandın' : 'Kaybettin') : `Kazanan: @${w}`);
+    const statusCls = w === 'draw' ? 'text-amber-300' : (isMeIn ? (w === me ? 'text-emerald-300' : 'text-red-300') : 'text-sky-300');
+    const t1 = fmtVsTime(r1.timeMs || 0);
+    const t2 = fmtVsTime(r2.timeMs || 0);
+    const dt = String(r.doneAt || r.createdAt || '').slice(0, 10);
+    return `<div class="h2h-card ${cardCls}">
+      <div class="h2h-score-row">
+        <div class="min-w-0 text-right">
+          <div class="text-xs font-black text-gray-100 truncate">@${escapeHtml(p1)}</div>
+          <div class="text-[10px] font-bold text-gray-400">⏱ ${t1}</div>
+        </div>
+        <span class="h2h-score-pill">${r1.correct} – ${r2.correct}</span>
+        <div class="min-w-0 text-left">
+          <div class="text-xs font-black text-gray-100 truncate">@${escapeHtml(p2)}</div>
+          <div class="text-[10px] font-bold text-gray-400">⏱ ${t2}</div>
+        </div>
+      </div>
+      <div class="h2h-meta">
+        <span class="${statusCls}">${escapeHtml(statusTxt)}</span>
+        <span>${escapeHtml(dt)}</span>
+      </div>
     </div>`;
   }).join('');
 }
 
-async function pollVsRooms() {
-  if (!getVsBaseUrl()) return;
-  try {
-    const raw = await vsFetchJson('deutschlab_vs/rooms', 'GET');
-    const rooms = raw && typeof raw === 'object' ? Object.values(raw).filter(Boolean) : [];
-    const me = getMyVsName();
-
-    // Ana ekran bekleyen istek rozeti
-    const incoming = me ? rooms.filter(r => r.to === me && r.status === 'pending') : [];
-    const homeBadge = document.getElementById('home-vs-badge');
-    if (homeBadge) {
-      homeBadge.classList.toggle('hidden', incoming.length === 0);
-      homeBadge.textContent = `${incoming.length} İstek`;
-    }
-
-    // Aktif maçta sonuç bekliyorsak kontrol et
-    if (vsState.inMatch && vsState.activeRoomId && raw && raw[vsState.activeRoomId]) {
-      const cur = raw[vsState.activeRoomId];
-      if (cur.results && cur.results[cur.from] && cur.results[cur.to]) {
-        await maybeFinalizeVsRoom(cur);
-      }
-    }
-
-    // Gönderdiğim istek kabul edildi mi?
-    if (!vsState.inMatch && vsState.outgoingRoomId && raw && raw[vsState.outgoingRoomId]) {
-      const outR = raw[vsState.outgoingRoomId];
-      const outBox = document.getElementById('vs-outgoing-box');
-      const outTxt = document.getElementById('vs-outgoing-text');
-      if (outR.status === 'active') {
-        startVsMatch(outR);
-        return;
-      } else if (outR.status === 'pending') {
-        if (outBox) outBox.classList.remove('hidden');
-        if (outTxt) outTxt.textContent = `@${outR.to} kabul edince otomatik başlayacak...`;
-      } else {
-        if (outBox) outBox.classList.add('hidden');
-        if (outR.status === 'declined') showToast(`@${outR.to} isteğini reddetti.`);
-        vsState.outgoingRoomId = null;
-      }
-    }
-
-    // Gelen istekler listesi
-    const incEl = document.getElementById('vs-incoming-list');
-    if (incEl) {
-      if (incoming.length === 0) {
-        incEl.innerHTML = 'Şu an gelen istek yok.';
-      } else {
-        incEl.innerHTML = incoming.map(r =>
-          `<div class="flex items-center justify-between gap-2 bg-[#1E1638] border border-[#5B21B6] rounded-xl p-2.5">
-            <div class="text-xs font-black text-purple-100">⚔️ @${escapeHtml(r.from)} sana VS attı (21 soru)!</div>
-            <div class="flex gap-1.5 shrink-0">
-              <button type="button" onclick="acceptVsChallenge('${r.id}')" class="px-2.5 py-1 rounded-lg bg-[#22C55E] text-[#052E16] font-black text-[11px]">Kabul</button>
-              <button type="button" onclick="declineVsChallenge('${r.id}')" class="px-2.5 py-1 rounded-lg bg-[#2B1416] border border-[#6E262E] text-red-200 font-black text-[11px]">Ret</button>
-            </div>
-          </div>`
-        ).join('');
-      }
-    }
-
-    renderVsStats(rooms);
-  } catch (e) {}
-}
-
-// Arka planda 12 saniyede bir gelen VS isteklerini kontrol et (ana sayfa rozeti için)
 function _startVsBgPoll() {
   if (vsState.bgTimer) clearInterval(vsState.bgTimer);
   vsState.bgTimer = setInterval(() => {
@@ -10161,74 +10254,130 @@ maybeFinalizeVsRoom = async function(room) {
 };
 
 
-const LB_CENSOR_KEY = 'dl_lb_censor_v1';
-function isLeaderboardCensored() {
-  try { return localStorage.getItem(LB_CENSOR_KEY) === '1'; } catch(e) { return false; }
+const LB_MY_HIDE_KEY = 'dl_hide_my_name_v1';
+let _myHideNameCache = false;
+try { _myHideNameCache = localStorage.getItem(LB_MY_HIDE_KEY) === '1'; } catch(e) {}
+
+function isMyNameHidden() {
+  return !!_myHideNameCache;
 }
-function formatLeaderboardName(name) {
+
+function maskUsername(name) {
   const s = String(name || '');
-  if (!isLeaderboardCensored()) return s;
   if (s.length <= 1) return '*';
   return s[0] + '*'.repeat(Math.min(5, Math.max(3, s.length - 1)));
 }
-function updateLeaderboardCensorBtn() {
-  const btn = document.getElementById('vs-lb-censor-btn');
-  if (!btn) return;
-  const on = isLeaderboardCensored();
-  btn.textContent = on ? '🔒 İsimler Gizli (***)' : '🔓 İsimleri Sansürle';
-  btn.classList.toggle('text-emerald-300', on);
-  btn.classList.toggle('text-amber-300', !on);
+
+function formatLeaderboardName(name, userHideName, isMe) {
+  if (isMe) return userHideName ? `${name} (gizli)` : name;
+  return userHideName ? maskUsername(name) : name;
 }
-function toggleLeaderboardCensor() {
-  try { localStorage.setItem(LB_CENSOR_KEY, isLeaderboardCensored() ? '0' : '1'); } catch(e) {}
+
+function updateLeaderboardCensorBtn() {
+  const on = isMyNameHidden();
+  ['vs-lb-censor-btn', 'home-lb-censor-btn'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.textContent = on ? '🔒 İsmim Gizli (***)' : '🔓 İsmim Açık';
+    btn.title = on ? 'Diğer kullanıcılar ismini *** olarak görüyor. Açmak için tıkla.' : 'Tıklarsan ismin diğer kullanıcılara *** olarak gizlenir.';
+    btn.classList.toggle('text-emerald-300', on);
+    btn.classList.toggle('text-amber-300', !on);
+  });
+}
+
+async function toggleLeaderboardCensor() {
+  const me = getMyVsName();
+  const next = !isMyNameHidden();
+  _myHideNameCache = next;
+  try { localStorage.setItem(LB_MY_HIDE_KEY, next ? '1' : '0'); } catch(e) {}
   updateLeaderboardCensorBtn();
+
+  if (!me) {
+    showToast('Bu ayarı kaydetmek için önce hesabına giriş yap.');
+    return;
+  }
+  const base = getVsBaseUrl();
+  if (base) {
+    try {
+      await fetch(`${base}/deutschlab_users/${encodeURIComponent(me)}/hideName.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(next)
+      });
+    } catch (e) {}
+  }
+  showToast(next ? '🔒 İsmin diğer kullanıcılara *** olarak gizlendi.' : '🔓 İsmin artık sıralamada açık görünüyor.');
   loadLeaderboard();
 }
 
 async function loadLeaderboard() {
   updateLeaderboardCensorBtn();
-  const el = document.getElementById('vs-leaderboard-list');
-  if (!el) return;
+  const targets = [
+    document.getElementById('home-leaderboard-list'),
+    document.getElementById('vs-leaderboard-list')
+  ].filter(Boolean);
+  if (targets.length === 0) return;
+
   const base = getVsBaseUrl();
   if (!base) {
-    el.innerHTML = 'Firebase bağlantısı bekleniyor.';
+    targets.forEach(el => { el.innerHTML = 'Firebase bağlantısı bekleniyor.'; });
     return;
   }
   try {
     const res = await fetch(`${base}/deutschlab_users.json`);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const raw = await res.json();
+    const me = getMyVsName();
     const rows = raw && typeof raw === 'object'
       ? Object.entries(raw).map(([user, d]) => ({
           user,
+          hideName: Boolean(d && d.hideName),
           xp: Number((d && d.stats && d.stats.xp) || 0),
           streak: Number((d && d.stats && d.stats.streak) || 1),
           stories: Array.isArray(d && d.storiesDone) ? d.storiesDone.length : 0
         }))
       : [];
+
+    // Sync local toggle state from Firebase for the logged-in user
+    if (me) {
+      const myRow = rows.find(r => r.user === me);
+      if (myRow) {
+        _myHideNameCache = myRow.hideName;
+        try { localStorage.setItem(LB_MY_HIDE_KEY, myRow.hideName ? '1' : '0'); } catch(e) {}
+        updateLeaderboardCensorBtn();
+      }
+    }
+
     rows.sort((a, b) => (b.xp - a.xp) || (b.streak - a.streak));
     if (rows.length === 0) {
-      el.innerHTML = 'Henüz kayıtlı kullanıcı yok.';
+      targets.forEach(el => { el.innerHTML = 'Henüz kayıtlı kullanıcı yok.'; });
       return;
     }
-    const me = getMyVsName();
-    el.innerHTML = rows.map((r, i) => {
-      const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}.`));
+    const maxXp = Math.max(1, ...rows.map(x => x.xp));
+    const markup = rows.map((r, i) => {
+      const rankClass = i === 0 ? 'lb-p1' : (i === 1 ? 'lb-p2' : (i === 2 ? 'lb-p3' : ''));
+      const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}`));
       const isMe = r.user === me;
-      return `<div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${isMe ? 'bg-[#11273A] border-[#38BDF8]' : 'bg-[#10141D] border-[#252D3F]'}">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="font-black text-sm w-6 shrink-0">${medal}</span>
-          <span class="font-black text-xs text-gray-100 truncate">@${escapeHtml(formatLeaderboardName(r.user))}</span>
+      const displayName = formatLeaderboardName(r.user, r.hideName, isMe);
+      const pct = Math.max(4, Math.round((r.xp / maxXp) * 100));
+      return `<div class="lb-row ${rankClass} ${isMe ? 'lb-me' : ''}">
+        <div class="lb-row-top">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="lb-rank-badge">${medal}</span>
+            <span class="font-black text-xs sm:text-[13px] text-gray-100 truncate">@${escapeHtml(displayName)}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="lb-pill text-amber-300">⭐ ${r.xp}</span>
+            <span class="lb-pill text-orange-300">🔥 ${r.streak}</span>
+            <span class="lb-pill text-teal-300">📚 ${r.stories}</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5 text-[11px] font-extrabold shrink-0">
-          <span class="text-amber-300">⭐ ${r.xp}</span>
-          <span class="text-orange-300">🔥 ${r.streak}</span>
-          <span class="text-teal-300">📚 ${r.stories}</span>
-        </div>
+        <div class="lb-bar-track"><div class="lb-bar-fill" style="width:${pct}%"></div></div>
       </div>`;
     }).join('');
+    targets.forEach(el => { el.innerHTML = markup; });
   } catch (e) {
-    el.innerHTML = 'Sıralama şu an yüklenemedi.';
+    targets.forEach(el => { el.innerHTML = 'Sıralama şu an yüklenemedi.'; });
   }
 }
 
