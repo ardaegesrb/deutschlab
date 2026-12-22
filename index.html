@@ -4465,16 +4465,11 @@ function validateNewWordEntry(entry, existingList, editingId) {
 
 async function verifyWordPairOnline(de, tr) {
   try {
-    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(de) + '&langpair=' + encodeURIComponent('de|tr');
-    const res = await fetch(url);
-    if (!res.ok) return { ok: true, skipped: true };
-    const data = await res.json();
-    const online = String((data && data.responseData && data.responseData.translatedText) || '').trim();
-    if (!online) return { ok: true, skipped: true };
+    const online = await fetchOnlinePair(de, 'de', 'tr');
+    if (!online || _isSpammyTranslation(online)) return { ok: true, skipped: true };
 
     const normOnline = _normWordTr(online);
     const normUser = _normWordTr(tr);
-    // Reject obvious nonsense if user input has zero stem overlap with online translation
     const userTokens = normUser.split(' ').filter(t => t.length >= 3);
     const onlineTokens = normOnline.split(' ').filter(t => t.length >= 3);
     if (userTokens.length === 0 || onlineTokens.length === 0) return { ok: true, online };
@@ -8929,29 +8924,155 @@ function setHomeTrDir(dir) {
   });
 }
 
+const COMMON_TR_DE = {
+  'merhaba': 'hallo',
+  'selam': 'hallo / hi',
+  'gunaydin': 'guten Morgen',
+  'günaydın': 'guten Morgen',
+  'iyi gunler': 'guten Tag',
+  'iyi günler': 'guten Tag',
+  'iyi aksamlar': 'guten Abend',
+  'iyi akşamlar': 'guten Abend',
+  'iyi geceler': 'gute Nacht',
+  'hosca kal': 'auf Wiedersehen',
+  'hoşça kal': 'auf Wiedersehen',
+  'gorusuruz': 'tschüss / bis bald',
+  'görüşürüz': 'tschüss / bis bald',
+  'tesekkurler': 'danke',
+  'teşekkürler': 'danke',
+  'tesekkur ederim': 'vielen Dank',
+  'teşekkür ederim': 'vielen Dank',
+  'sag ol': 'danke',
+  'sağ ol': 'danke',
+  'rica ederim': 'bitte schön',
+  'lutfen': 'bitte',
+  'lütfen': 'bitte',
+  'ozur dilerim': 'entschuldigung',
+  'özür dilerim': 'entschuldigung',
+  'affedersin': 'entschuldigung',
+  'nasilsin': 'wie geht es dir?',
+  'nasılsın': 'wie geht es dir?',
+  'nasilsiniz': 'wie geht es Ihnen?',
+  'nasılsınız': 'wie geht es Ihnen?',
+  'iyiyim': 'mir geht es gut',
+  'adim': 'mein Name ist',
+  'adım': 'mein Name ist',
+  'evet': 'ja',
+  'hayir': 'nein',
+  'hayır': 'nein',
+  'tabii': 'natürlich / doch',
+  'tamam': 'okay / einverstanden',
+  'bilmiyorum': 'ich weiß nicht',
+  'anlamiyorum': 'ich verstehe nicht',
+  'anlamıyorum': 'ich verstehe nicht',
+  'anladim': 'ich habe verstanden',
+  'anladım': 'ich habe verstanden',
+  'seni seviyorum': 'ich liebe dich',
+  'hos geldin': 'willkommen',
+  'hoş geldin': 'willkommen',
+  'afiyet olsun': 'guten Appetit',
+  'kolay gelsin': 'viel Erfolg bei der Arbeit',
+  'tebrikler': 'herzlichen Glückwunsch',
+  'su': 'das Wasser',
+  'ekmek': 'das Brot',
+  'sut': 'die Milch',
+  'süt': 'die Milch',
+  'peynir': 'der Käse',
+  'ev': 'das Haus',
+  'okul': 'die Schule',
+  'araba': 'das Auto',
+  'kitap': 'das Buch',
+  'defter': 'das Heft',
+  'kalem': 'der Stift',
+  'masa': 'der Tisch',
+  'sandalye': 'der Stuhl',
+  'canta': 'die Tasche',
+  'çanta': 'die Tasche',
+  'semsiye': 'der Schirm',
+  'şemsiye': 'der Schirm',
+  'kapi': 'die Tür',
+  'kapı': 'die Tür',
+  'pencere': 'das Fenster',
+  'anahtar': 'der Schlüssel',
+  'anne': 'die Mutter',
+  'baba': 'der Vater',
+  'kardes': 'das Geschwister',
+  'kardeş': 'das Geschwister',
+  'arkadas': 'der Freund',
+  'arkadaş': 'der Freund',
+  'bugun': 'heute',
+  'bugün': 'heute',
+  'yarin': 'morgen',
+  'yarın': 'morgen',
+  'dun': 'gestern',
+  'dün': 'gestern',
+  'simdi': 'jetzt',
+  'şimdi': 'jetzt',
+  'iyi': 'gut',
+  'kotu': 'schlecht',
+  'kötü': 'schlecht',
+  'guzel': 'schön',
+  'güzel': 'schön',
+  'buyuk': 'groß',
+  'büyük': 'groß',
+  'kucuk': 'klein',
+  'küçük': 'klein',
+  'yeni': 'neu',
+  'eski': 'alt',
+  'yorgun': 'müde',
+  'mutlu': 'glücklich',
+  'hasta': 'krank',
+  'olmak': 'sein',
+  'gelmek': 'kommen',
+  'gitmek': 'gehen',
+  'yapmak': 'machen',
+  'almak': 'kaufen / nehmen',
+  'vermek': 'geben',
+  'yemek': 'essen',
+  'icmek': 'trinken',
+  'içmek': 'trinken',
+  'okumak': 'lesen',
+  'yazmak': 'schreiben',
+  'konusmak': 'sprechen',
+  'konuşmak': 'sprechen',
+  'anlamak': 'verstehen',
+  'sevmek': 'lieben / mögen',
+  'calismak': 'arbeiten / lernen',
+  'çalışmak': 'arbeiten / lernen',
+  'uyumak': 'schlafen',
+  'yardim etmek': 'helfen',
+  'yardım etmek': 'helfen'
+};
+
 function detectHomeTrDirection(text) {
   if (_homeTrDir === 'de-tr' || _homeTrDir === 'tr-de') return _homeTrDir;
   const s = String(text || '').trim();
-  const low = s.toLowerCase();
-  // Definitive Turkish letters
+  const low = s.toLocaleLowerCase('tr-TR').replace(/[.,!?;:]/g, '').trim();
+  // Definitive Turkish characters
   if (/[çğıöşüÇĞİÖŞÜ]/.test(s)) return 'tr-de';
-  // Definitive German letters
+  // Definitive German characters
   if (/[äÄß]/.test(s)) return 'de-tr';
-  // Common Turkish words
-  const trHints = /\b(ve|bir|bu|su|ben|sen|o|biz|siz|onlar|icin|ile|gibi|cok|ama|fakat|bugun|yarin|dun|evet|hayir|nasil|nerede|neden|ne|kim|hangi|var|yok|benim|senin|onun|bizim|sizin|okula|eve|gidiyorum|geliyorum|istiyorum|yapiyorum|biliyorum|seviyorum|degil|mi|mu|diye)\b/i;
-  const deHints = /\b(ich|du|er|sie|es|wir|ihr|der|die|das|den|dem|des|ein|eine|einen|einem|und|oder|aber|nicht|bin|bist|ist|sind|seid|habe|hast|hat|haben|bin|war|nach|mit|von|aus|auf|fur|ohne|durch|gegen|damit|um|zu|heute|gestern|morgen|sehr|auch)\b/i;
-  const trScore = (low.match(trHints) ? 2 : 0);
-  const deScore = (low.match(deHints) ? 2 : 0);
+  // Exact match in COMMON_TR_DE
+  if (COMMON_TR_DE[low]) return 'tr-de';
+  // Common Turkish words & greetings
+  const trWords = /\b(merhaba|selam|gunaydin|tesekkurler|tesekkur|lutfen|rica|tamam|nasilsin|nasilsiniz|iyiyim|evet|hayir|bugun|yarin|dun|simdi|ben|sen|o|biz|siz|onlar|bu|su|ve|veya|ile|icin|gibi|cok|ama|fakat|nasil|nerede|neden|kim|hangi|var|yok|degil|benim|senin|onun|bizim|sizin|okula|eve|ise|gidiyorum|geliyorum|istiyorum|yapiyorum|biliyorum|seviyorum|anliyorum|anlamiyorum|diye|kadar|sonra|once|tabii)\b/i;
+  const deWords = /\b(hallo|guten|morgen|abend|nacht|danke|bitte|tschuss|ich|du|er|sie|es|wir|ihr|der|die|das|den|dem|des|ein|eine|einen|einem|und|oder|aber|nicht|bin|bist|ist|sind|seid|habe|hast|hat|haben|war|nach|mit|von|aus|auf|fur|ohne|durch|gegen|damit|um|zu|heute|gestern|sehr|auch|wie|wo|was|wer|warum|mein|dein|sein|ihr|unser)\b/i;
+  let trScore = (low.match(trWords) ? 3 : 0);
+  let deScore = (low.match(deWords) ? 3 : 0);
+  // Typical Turkish verb / plural / tense endings
+  if (/(yorum|yorsun|yoruz|yorsunuz|yor|dim|din|dik|mek|mak|sin|sun|miz|muz|ler|lar|den|dan)$/i.test(low) && !/(en|er|el|ig|lich|ung|heit|keit|schaft|isch)$/i.test(low)) {
+    trScore += 2;
+  }
+  if (/(ung|heit|keit|schaft|lich|isch|chen|lein)$/i.test(low)) deScore += 2;
   if (trScore > deScore) return 'tr-de';
   if (deScore > trScore) return 'de-tr';
-  // Check exact single-word match in DEFAULT_WORDS
+  // Check exact match in DEFAULT_WORDS / words
   const dictList = (typeof words !== 'undefined' && Array.isArray(words) && words.length > 0)
     ? words
     : ((typeof DEFAULT_WORDS !== 'undefined' && Array.isArray(DEFAULT_WORDS)) ? DEFAULT_WORDS : []);
   if (dictList.length > 0) {
-    const clean = low.replace(/[.,!?;:]/g, '').trim();
-    const hitDe = dictList.find(w => String(w.de || '').toLowerCase() === clean);
-    const hitTr = dictList.find(w => String(w.tr || '').toLocaleLowerCase('tr-TR').replace(/\([^)]*\)/g, '').split(/[,/]/).map(x => x.trim()).includes(clean));
+    const hitDe = dictList.find(w => String(w.de || '').toLowerCase() === low);
+    const hitTr = dictList.find(w => String(w.tr || '').toLocaleLowerCase('tr-TR').replace(/\([^)]*\)/g, '').split(/[,/]/).map(x => x.trim()).includes(low));
     if (hitTr && !hitDe) return 'tr-de';
     if (hitDe && !hitTr) return 'de-tr';
   }
@@ -8960,10 +9081,12 @@ function detectHomeTrDirection(text) {
 
 function offlineLookupTrToDe(text) {
   const clean = String(text || '').toLocaleLowerCase('tr-TR').replace(/[.,!?;:]/g, '').trim();
+  if (!clean) return null;
+  if (COMMON_TR_DE[clean]) return COMMON_TR_DE[clean];
   const list = (typeof words !== 'undefined' && Array.isArray(words) && words.length > 0)
     ? words
     : ((typeof DEFAULT_WORDS !== 'undefined' && Array.isArray(DEFAULT_WORDS)) ? DEFAULT_WORDS : []);
-  if (!clean || list.length === 0) return null;
+  if (list.length === 0) return null;
   const matches = list.filter(w => {
     const trRaw = String(w.tr || '').toLocaleLowerCase('tr-TR');
     const trNoParen = trRaw.replace(/\([^)]*\)/g, '').trim();
@@ -8978,14 +9101,45 @@ function offlineLookupTrToDe(text) {
   return null;
 }
 
+function _isSpammyTranslation(s) {
+  const low = String(s || '').toLowerCase();
+  return /(analsex|porn|xxx|viagra|casino|http:\/\/|https:\/\/|<script)/i.test(low);
+}
+
 async function fetchOnlinePair(text, fromLang, toLang) {
-  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(fromLang + '|' + toLang);
-  const res = await fetch(url);
-  if (!res.ok) return null;
-  const data = await res.json();
-  const tr = data && data.responseData && data.responseData.translatedText;
-  if (!tr || typeof tr !== 'string') return null;
-  return tr.trim();
+  const cleanInput = String(text || '').trim();
+  if (!cleanInput) return null;
+  // Exact greeting / common word dictionary first for zero-error instant answers
+  if (fromLang === 'tr' && toLang === 'de') {
+    const key = cleanInput.toLocaleLowerCase('tr-TR').replace(/[.,!?;:]/g, '').trim();
+    if (COMMON_TR_DE[key]) return COMMON_TR_DE[key];
+  }
+  // Primary: Google Translate public endpoint (clean, no crowdsourced spam)
+  try {
+    const gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
+      encodeURIComponent(fromLang) + '&tl=' + encodeURIComponent(toLang) +
+      '&dt=t&q=' + encodeURIComponent(cleanInput);
+    const res = await fetch(gUrl);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        const joined = data[0].map(part => (Array.isArray(part) && part[0]) ? String(part[0]) : '').join('').trim();
+        if (joined && !_isSpammyTranslation(joined)) return joined;
+      }
+    }
+  } catch (e) {}
+  // Fallback: MyMemory ONLY if clean and non-spammy
+  try {
+    const mUrl = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(cleanInput) +
+      '&langpair=' + encodeURIComponent(fromLang + '|' + toLang);
+    const res = await fetch(mUrl);
+    if (res.ok) {
+      const data = await res.json();
+      const tr = data && data.responseData && data.responseData.translatedText;
+      if (tr && typeof tr === 'string' && !_isSpammyTranslation(tr)) return tr.trim();
+    }
+  } catch (e) {}
+  return null;
 }
 
 function runHomeTranslator() {
