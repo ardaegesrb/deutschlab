@@ -364,6 +364,54 @@ main {
 .htr-b-aux{background:#11273A;border:1px solid #1E476E;color:#7DD3FC;}
 .htr-b-pos{background:#1E2433;border:1px solid #334155;color:#CBD5E1;}
 .border-\[\#0F766E\]{border-color:#0F766E;}
+
+.mode-vs{background:linear-gradient(135deg,#2E131D,#1E1638);border:2px solid #7C3AED;border-bottom-width:4px;border-bottom-color:#4C1D95;}
+.vs-panel{background:#151923;border:1px solid #2C3446;border-radius:1.35rem;padding:1rem;}
+.vs-opt-btn{width:100%;text-align:left;padding:0.75rem 0.9rem;border-radius:0.9rem;background:#1C2230;border:2px solid #2E374B;color:#F1F5F9;font-weight:800;font-size:0.85rem;cursor:pointer;transition:transform 0.1s,border-color 0.15s;}
+.vs-opt-btn:hover{border-color:#818CF8;background:#232A3C;}
+.vs-opt-btn.correct{background:#122E1E;border-color:#22C55E;color:#86EFAC;}
+.vs-opt-btn.wrong{background:#2B1416;border-color:#EF4444;color:#FCA5A5;}
+.vs-stat-box{background:#10141D;border:1px solid #252D3F;border-radius:0.9rem;padding:0.6rem;text-align:center;}
+
+/* Tüm yeni giriş kutuları için yüksek kontrastlı koyu tema */
+#home-tr-input,
+#account-username-input,
+#fb-db-url-input,
+#vs-fb-url-input,
+#vs-opponent-input,
+#notes-search-input {
+  background-color: #0D121A !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #2C3E57 !important;
+  caret-color: #38BDF8;
+}
+#home-tr-input::placeholder,
+#account-username-input::placeholder,
+#fb-db-url-input::placeholder,
+#vs-fb-url-input::placeholder,
+#vs-opponent-input::placeholder,
+#notes-search-input::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1;
+}
+#home-tr-input:focus,
+#account-username-input:focus,
+#fb-db-url-input:focus,
+#vs-fb-url-input:focus,
+#vs-opponent-input:focus,
+#notes-search-input:focus {
+  border-color: #38BDF8 !important;
+  outline: none;
+}
+.bg-\[\#161922\]{background-color:#161922;}
+.bg-\[\#12151C\]{background-color:#12151C;}
+.bg-\[\#10141D\]{background-color:#10141D;}
+.bg-\[\#0D121A\]{background-color:#0D121A;}
+.bg-\[\#0D2118\]{background-color:#0D2118;}
+.bg-\[\#1E1638\]{background-color:#1E1638;}
+.bg-\[\#DC2626\]{background-color:#DC2626;}
+.bg-\[\#7C3AED\]{background-color:#7C3AED;}
+.border-\[\#5B21B6\]{border-color:#5B21B6;}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -463,6 +511,20 @@ main {
 </div>
 <span class="mode-icon">🎲</span>
 </button>
+
+<!-- 1v1 VS DÜELLO BUTONU -->
+<button type="button" onclick="showView('vs')" class="mode-card mode-vs">
+  <div class="min-w-0">
+    <div class="flex items-center gap-2">
+      <span class="mode-num" style="color:#DDD6FE;">Canlı • 15 Ortak Soru</span>
+      <span id="home-vs-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-[#DC2626] text-white">0 İstek</span>
+    </div>
+    <div class="mode-title">1v1 VS Düello</div>
+    <div class="mode-sub">Kardeşinle aynı 15 karışık soruda süreye karşı yarış &amp; skor tablosu</div>
+  </div>
+  <span class="mode-icon">⚔️</span>
+</button>
+
 <!-- 4 Kategorili Temiz Menü -->
 <div class="home-seg" role="tablist" aria-label="Çalışma Kategorileri">
 <button type="button" onclick="setHomeTab('practice')" data-htab="practice" class="home-seg-btn home-seg-active">🎯<br>Pratik</button>
@@ -1047,6 +1109,92 @@ Devam Et →
 
 <div id="notes-list" class="space-y-3"></div>
 </section>
+
+<!-- 1v1 VS DÜELLO GÖRÜNÜMÜ -->
+<section id="view-vs" class="hidden space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button onclick="showView('home')" class="btn-3d btn-white px-3 py-2 rounded-xl font-extrabold text-xs">← Ana Sayfa</button>
+    <h2 class="text-lg sm:text-xl font-black text-gray-100">⚔️ 1v1 VS Düello</h2>
+    <span id="vs-me-pill" class="text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#1E1638] text-purple-200 border border-[#5B21B6]">@misafir</span>
+  </div>
+
+  <!-- Firebase kurulum uyarısı (bağlı değilse görünür) -->
+  <div id="vs-fb-setup" class="hidden vs-panel space-y-2.5 border-[#6E4D14]" style="border-color:#6E4D14;background:#231D12;">
+    <div class="text-xs font-black text-amber-300">Canlı VS için Firebase bağlantısı gerekli (1 kez)</div>
+    <p class="text-[11px] font-semibold text-gray-300 leading-relaxed">
+      İki telefondan birbirinize istek göndermek ve aynı 15 soruyu görmek için ücretsiz <strong>Firebase Realtime Database</strong> adresini yapıştırıp kaydet:
+    </p>
+    <div class="flex gap-1.5">
+      <input id="vs-fb-url-input" type="url" placeholder="https://...-default-rtdb.firebaseio.com"
+        class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#12151C] border border-[#4A3818] text-xs font-semibold text-gray-100 placeholder-gray-500 focus:outline-none">
+      <button type="button" onclick="saveVsFirebaseUrl()" class="px-3.5 py-2 rounded-xl bg-[#14B8A6] border-b-4 border-[#0F766E] text-[#042F2E] font-black text-xs shrink-0">Kaydet</button>
+    </div>
+  </div>
+
+  <!-- LOBİ PANELİ -->
+  <div id="vs-lobby-panel" class="space-y-3.5">
+    <!-- VS İsteği Gönder -->
+    <div class="vs-panel space-y-2.5">
+      <div class="text-xs font-black text-gray-200">Rakibe 15 Soruluk VS İsteği Gönder</div>
+      <div class="flex gap-2">
+        <input id="vs-opponent-input" type="text" placeholder="Rakip kullanıcı adı (örn: kerem)" maxlength="32"
+          onkeydown="if(event.key==='Enter') sendVsChallenge()"
+          class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#10141D] border border-[#2E374B] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#A855F7]">
+        <button type="button" onclick="sendVsChallenge()" class="px-4 py-2.5 rounded-xl bg-[#7C3AED] border-b-4 border-[#5B21B6] text-white font-black text-xs shrink-0 hover:brightness-110">⚔️ Gönder</button>
+      </div>
+      <div id="vs-outgoing-box" class="hidden rounded-xl p-2.5 bg-[#1E1638] border border-[#5B21B6] flex items-center justify-between gap-2 text-xs font-bold text-purple-200">
+        <span id="vs-outgoing-text">İstek gönderildi...</span>
+        <button type="button" onclick="cancelOutgoingVs()" class="px-2.5 py-1 rounded-lg bg-[#2B1416] border border-[#6E262E] text-red-200 text-[11px] font-black">İptal</button>
+      </div>
+    </div>
+
+    <!-- Gelen İstekler -->
+    <div class="vs-panel space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-black text-gray-200">Gelen VS İstekleri</div>
+        <button type="button" onclick="pollVsRooms()" class="text-[11px] font-extrabold text-sky-300">↻ Yenile</button>
+      </div>
+      <div id="vs-incoming-list" class="space-y-2 text-xs font-bold text-gray-400">Şu an gelen istek yok.</div>
+    </div>
+
+    <!-- Baş → Baş Skor Tablosu -->
+    <div class="vs-panel space-y-3">
+      <div class="text-xs font-black text-gray-200">🏆 VS İstatistikleri (Kim Kaç Kere Kazandı?)</div>
+      <div id="vs-h2h-summary" class="space-y-2 text-xs font-bold text-gray-400">Henüz tamamlanmış VS yok.</div>
+      <div id="vs-history-list" class="space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- AKTİF 15 SORULUK MAÇ PANELİ -->
+  <div id="vs-game-panel" class="hidden vs-panel space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <span id="vs-q-progress" class="text-xs font-black px-2.5 py-1 rounded-xl bg-[#1E1638] border border-[#5B21B6] text-purple-200">1 / 15</span>
+      <span id="vs-opponent-tag" class="text-xs font-extrabold text-gray-300">@rakip</span>
+      <span id="vs-timer" class="text-xs font-black px-2.5 py-1 rounded-xl bg-[#2E220D] border border-[#6E4D14] text-amber-300">⏱ 0.0 sn</span>
+    </div>
+    <div class="space-y-1.5">
+      <div id="vs-q-badge" class="text-[10px] font-black uppercase tracking-wider text-sky-300"></div>
+      <div id="vs-q-title" class="text-xs font-bold text-gray-400"></div>
+      <div id="vs-q-main" class="text-lg sm:text-xl font-black text-white leading-snug"></div>
+      <div id="vs-q-sub" class="text-xs font-bold text-gray-400"></div>
+    </div>
+    <div id="vs-q-options" class="grid grid-cols-1 gap-2"></div>
+    <div id="vs-q-fb" class="hidden text-xs font-bold rounded-xl p-2.5 border"></div>
+  </div>
+
+  <!-- SONUÇ / RAKİP BEKLEME PANELİ -->
+  <div id="vs-result-panel" class="hidden vs-panel space-y-3 text-center">
+    <div id="vs-res-icon" class="text-5xl">🏁</div>
+    <div id="vs-res-title" class="text-lg font-black text-white">Bitti!</div>
+    <div id="vs-res-desc" class="text-xs font-bold text-gray-300"></div>
+    <div id="vs-res-scoreboard" class="grid grid-cols-2 gap-2"></div>
+    <div class="flex gap-2 pt-1">
+      <button type="button" onclick="returnToVsLobby()" class="flex-1 py-2.5 rounded-xl bg-[#242934] border border-[#383F50] text-gray-100 font-black text-xs">Lobiye Dön</button>
+      <button type="button" onclick="rematchLastVs()" id="vs-rematch-btn" class="flex-1 py-2.5 rounded-xl bg-[#7C3AED] border-b-4 border-[#5B21B6] text-white font-black text-xs">⚔️ Rövanş</button>
+    </div>
+  </div>
+</section>
+
 <!-- 5. TUR SONU ÖZETİ (SUMMARY) -->
 <!-- 10. ARALIKLI TEKRAR / SRS (HAFIZA KARTI) -->
 <section id="view-srs" class="hidden space-y-4">
@@ -4248,7 +4396,7 @@ stopGermanSpeech();
 if (typeof stopSprechenMic === 'function') stopSprechenMic();
 hideFeedbackDrawer();
 if (viewName !== 'mock-exam' && typeof stopMockTimer === 'function') stopMockTimer();
-['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary'].forEach(v => {
+['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs'].forEach(v => {
 const el = document.getElementById(`view-${v}`);
 if (el) el.classList.add('hidden');
 });
@@ -4259,6 +4407,8 @@ if (viewName === 'mistakes') renderMistakesList();
 if (viewName === 'stories') renderStoriesList();
 if (viewName === 'goethe') renderGoetheView();
 if (viewName === 'listening') initListeningView();
+if (viewName === 'vs') initVsView();
+else if (typeof stopVsPolling === 'function') stopVsPolling();
 if (viewName === 'notes') renderNotesView();
 if (viewName === 'srs') initSrsView();
 if (viewName === 'stats') renderStatsView();
@@ -8807,7 +8957,7 @@ function analyzeGermanText(rawText) {
         subj: verbInfo.subj
       });
     } else if (low === 'morgen' && orig === 'morgen') {
-      items.push({ token: orig, tr: 'yarın', kind: 'word', pos: 'Zaman Zarfı' });
+      items.push({ token: orig, tr: 'yarın (küçük m: zarf) • der Morgen: sabah', kind: 'word', pos: 'Zaman Zarfı' });
     } else if (stopInfo && ['Zamir','Artikel','Belirsiz Artikel','Olumsuz Artikel','Edat','Edat (Dativ)','Edat (Akk.)','Bağlaç','Bağlaç Zarfı','Zaman Zarfı'].includes(stopInfo.pos)) {
       items.push({ token: orig, tr: stopInfo.tr, kind: 'word', pos: stopInfo.pos });
     } else if (wordInfo) {
@@ -8957,10 +9107,12 @@ function speakHomeTranslator() {
    FİREBASE REALTİME DATABASE (İSTEĞE BAĞLI, 3 KİŞİLİK, ŞİFRESİZ)
    ========================================================= */
 const FB_DB_URL_KEY = 'deutschlab_fb_url_v1';
+const DEFAULT_FB_DB_URL = 'https://deutschlab-2e069-default-rtdb.europe-west1.firebasedatabase.app';
 let _fbSyncTimer = null;
 
 function getFirebaseDbUrl() {
-  return String(safeStorageGet(FB_DB_URL_KEY) || '').trim().replace(/\/+$/, '');
+  const custom = String(safeStorageGet(FB_DB_URL_KEY) || '').trim().replace(/\/+$/, '');
+  return custom || DEFAULT_FB_DB_URL;
 }
 
 function setFbStatus(msg) {
@@ -9048,6 +9200,491 @@ openAccountModal = function() {
   if (inp) inp.value = getFirebaseDbUrl();
   if (getFirebaseDbUrl()) setFbStatus('Firebase aktif • Otomatik eşitleniyor.');
 };
+
+
+/* =========================================================
+   1v1 VS DÜELLO (İKİ TELEFON, ORTAK 15 KARIŞIK SORU, SÜRE & H2H)
+   ========================================================= */
+let vsState = {
+  pollTimer: null,
+  bgTimer: null,
+  clockTimer: null,
+  activeRoomId: null,
+  room: null,
+  outgoingRoomId: null,
+  lastOpponent: '',
+  qIndex: 0,
+  correctCount: 0,
+  startMs: 0,
+  locked: false,
+  inMatch: false
+};
+
+function getVsBaseUrl() {
+  return typeof getFirebaseDbUrl === 'function' ? getFirebaseDbUrl() : '';
+}
+
+function getMyVsName() {
+  return (typeof activeUsername !== 'undefined' && activeUsername) ? activeUsername : '';
+}
+
+function saveVsFirebaseUrl() {
+  const inp = document.getElementById('vs-fb-url-input');
+  const raw = String(inp ? inp.value : '').trim().replace(/\/+$/, '');
+  if (raw && !/^https:\/\/[a-z0-9.-]+/i.test(raw)) {
+    showToast('Geçerli bir https:// Firebase URL gir.');
+    return;
+  }
+  safeStorageSet(FB_DB_URL_KEY, raw);
+  showToast(raw ? 'Firebase kaydedildi! Artık canlı VS atabilirsiniz.' : 'Firebase bağlantısı temizlendi.');
+  initVsView();
+}
+
+function generateVsQuestions(totalCount) {
+  // Hızlı ve adil 1v1 VS için 4 şıklı karışık soru havuzu (meaning, fill, past, artikel, kasus, trennbar, komparativ)
+  const pools = [];
+  ['meaning', 'fill', 'past', 'artikel', 'kasus', 'trennbar', 'komparativ'].forEach(m => {
+    try {
+      const built = buildQuestions(m, 6).filter(q => Array.isArray(q.options) && q.options.length >= 2 && q.answer);
+      pools.push(shuffle(built));
+    } catch (e) {}
+  });
+  const picked = [];
+  // Dengeli dağıtım: her havuzdan önce 2'şer soru
+  pools.forEach(arr => arr.slice(0, 2).forEach(q => picked.push(q)));
+  const rest = shuffle(pools.flatMap(arr => arr.slice(2)));
+  while (picked.length < totalCount && rest.length > 0) {
+    picked.push(rest.shift());
+  }
+  return shuffle(picked).slice(0, totalCount).map(q => ({
+    mode: q.mode || 'mixed',
+    badge: String(q.badge || 'Karışık'),
+    title: String(q.title || 'Doğru cevabı seç:'),
+    main: String(q.main || '').replace(/<[^>]*>/g, ''),
+    sub: String(q.sub || '').replace(/<[^>]*>/g, ''),
+    options: (q.options || []).map(x => String(x)),
+    answer: String(q.answer)
+  }));
+}
+
+async function vsFetchJson(path, method, body) {
+  const base = getVsBaseUrl();
+  if (!base) throw new Error('NO_FB');
+  const opts = { method: method || 'GET' };
+  if (body !== undefined) {
+    opts.headers = { 'Content-Type': 'application/json' };
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(`${base}/${path}.json`, opts);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+function initVsView() {
+  const me = getMyVsName();
+  const mePill = document.getElementById('vs-me-pill');
+  if (mePill) mePill.textContent = me ? '@' + me : 'Hesap seç!';
+
+  const fbBox = document.getElementById('vs-fb-setup');
+  const fbUrl = getVsBaseUrl();
+  if (fbBox) {
+    fbBox.classList.toggle('hidden', !!fbUrl);
+    const inp = document.getElementById('vs-fb-url-input');
+    if (inp && !inp.value) inp.value = fbUrl;
+  }
+
+  if (!vsState.inMatch) {
+    document.getElementById('vs-lobby-panel')?.classList.remove('hidden');
+    document.getElementById('vs-game-panel')?.classList.add('hidden');
+    document.getElementById('vs-result-panel')?.classList.add('hidden');
+  }
+
+  if (fbUrl) {
+    pollVsRooms();
+    stopVsPolling();
+    vsState.pollTimer = setInterval(pollVsRooms, 2500);
+  }
+}
+
+function stopVsPolling() {
+  if (vsState.pollTimer) { clearInterval(vsState.pollTimer); vsState.pollTimer = null; }
+}
+
+function stopVsClock() {
+  if (vsState.clockTimer) { clearInterval(vsState.clockTimer); vsState.clockTimer = null; }
+}
+
+function fmtSec(ms) {
+  return (Math.max(0, ms) / 1000).toFixed(1) + ' sn';
+}
+
+async function sendVsChallenge() {
+  const me = getMyVsName();
+  if (!me) {
+    showToast('Önce sağ üstteki Hesap butonundan adını gir!');
+    openAccountModal();
+    return;
+  }
+  if (!getVsBaseUrl()) {
+    showToast('Önce Firebase bağlantısını kaydet.');
+    return;
+  }
+  const oppInp = document.getElementById('vs-opponent-input');
+  const opp = normalizeAccountName(oppInp ? oppInp.value : '');
+  if (!opp || opp === me) {
+    showToast('Geçerli bir rakip kullanıcı adı yaz (kendi adın olamaz).');
+    return;
+  }
+  const qs = generateVsQuestions(15);
+  if (qs.length < 5) {
+    showToast('Yeterli karışık soru üretilemedi.');
+    return;
+  }
+  const roomId = 'vs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const room = {
+    id: roomId,
+    from: me,
+    to: opp,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
+    questions: qs,
+    results: {}
+  };
+  try {
+    await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'PUT', room);
+    vsState.outgoingRoomId = roomId;
+    vsState.lastOpponent = opp;
+    showToast(`@${opp} kullanıcısına 15 soruluk VS isteği gönderildi!`);
+    pollVsRooms();
+  } catch (e) {
+    showToast('VS isteği gönderilemedi. Firebase bağlantısını kontrol et.');
+  }
+}
+
+async function cancelOutgoingVs() {
+  if (!vsState.outgoingRoomId) return;
+  try {
+    await vsFetchJson(`deutschlab_vs/rooms/${vsState.outgoingRoomId}`, 'PATCH', { status: 'cancelled' });
+  } catch (e) {}
+  vsState.outgoingRoomId = null;
+  document.getElementById('vs-outgoing-box')?.classList.add('hidden');
+  pollVsRooms();
+}
+
+async function acceptVsChallenge(roomId) {
+  const me = getMyVsName();
+  if (!me) { openAccountModal(); return; }
+  try {
+    await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'PATCH', { status: 'active', acceptedAt: new Date().toISOString() });
+    const room = await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'GET');
+    if (room && Array.isArray(room.questions)) {
+      startVsMatch(room);
+    }
+  } catch (e) {
+    showToast('VS başlatılamadı.');
+  }
+}
+
+async function declineVsChallenge(roomId) {
+  try {
+    await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'PATCH', { status: 'declined' });
+    showToast('İstek reddedildi.');
+    pollVsRooms();
+  } catch (e) {}
+}
+
+function startVsMatch(room) {
+  const me = getMyVsName();
+  const opp = room.from === me ? room.to : room.from;
+  vsState.activeRoomId = room.id;
+  vsState.room = room;
+  vsState.lastOpponent = opp;
+  vsState.outgoingRoomId = null;
+  vsState.qIndex = 0;
+  vsState.correctCount = 0;
+  vsState.startMs = Date.now();
+  vsState.locked = false;
+  vsState.inMatch = true;
+
+  document.getElementById('vs-lobby-panel')?.classList.add('hidden');
+  document.getElementById('vs-result-panel')?.classList.add('hidden');
+  document.getElementById('vs-game-panel')?.classList.remove('hidden');
+  document.getElementById('vs-opponent-tag').textContent = '@' + opp;
+
+  stopVsClock();
+  vsState.clockTimer = setInterval(() => {
+    const t = document.getElementById('vs-timer');
+    if (t) t.textContent = '⏱ ' + fmtSec(Date.now() - vsState.startMs);
+  }, 100);
+
+  renderVsQuestion();
+}
+
+function renderVsQuestion() {
+  const qs = vsState.room && vsState.room.questions ? vsState.room.questions : [];
+  const q = qs[vsState.qIndex];
+  if (!q) return finishVsMatch();
+
+  vsState.locked = false;
+  document.getElementById('vs-q-progress').textContent = `${vsState.qIndex + 1} / ${qs.length}`;
+  document.getElementById('vs-q-badge').textContent = q.badge || 'Karışık';
+  document.getElementById('vs-q-title').textContent = q.title || 'Doğru cevabı seç:';
+  document.getElementById('vs-q-main').textContent = q.main || '';
+  document.getElementById('vs-q-sub').textContent = q.sub || '';
+  const fb = document.getElementById('vs-q-fb');
+  if (fb) fb.classList.add('hidden');
+
+  const optWrap = document.getElementById('vs-q-options');
+  optWrap.innerHTML = (q.options || []).map((opt, idx) =>
+    `<button type="button" class="vs-opt-btn" onclick="answerVsQuestion(${idx}, this)">${escapeHtml(opt)}</button>`
+  ).join('');
+}
+
+function answerVsQuestion(idx, btnEl) {
+  if (vsState.locked || !vsState.room) return;
+  vsState.locked = true;
+  const q = vsState.room.questions[vsState.qIndex];
+  const selected = q.options[idx];
+  const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const isOk = norm(selected) === norm(q.answer);
+  if (isOk) {
+    vsState.correctCount++;
+    playSound('correct');
+    if (btnEl) btnEl.classList.add('correct');
+  } else {
+    playSound('wrong');
+    if (btnEl) btnEl.classList.add('wrong');
+  }
+  const fb = document.getElementById('vs-q-fb');
+  if (fb) {
+    fb.className = 'text-xs font-bold rounded-xl p-2.5 border ' + (isOk
+      ? 'bg-[#122E1E] border-[#1F5C38] text-emerald-200'
+      : 'bg-[#2B1416] border-[#6E262E] text-red-200');
+    fb.textContent = isOk ? '✓ Doğru!' : `✕ Doğrusu: ${q.answer}`;
+    fb.classList.remove('hidden');
+  }
+  setTimeout(() => {
+    vsState.qIndex++;
+    if (vsState.qIndex < vsState.room.questions.length) {
+      renderVsQuestion();
+    } else {
+      finishVsMatch();
+    }
+  }, 450);
+}
+
+async function finishVsMatch() {
+  stopVsClock();
+  const timeMs = Date.now() - vsState.startMs;
+  const me = getMyVsName();
+  const myRes = { correct: vsState.correctCount, total: vsState.room.questions.length, timeMs, finishedAt: new Date().toISOString() };
+
+  document.getElementById('vs-game-panel')?.classList.add('hidden');
+  document.getElementById('vs-result-panel')?.classList.remove('hidden');
+  document.getElementById('vs-res-icon').textContent = '⏳';
+  document.getElementById('vs-res-title').textContent = `Tamamlandı: ${myRes.correct}/${myRes.total}`;
+  document.getElementById('vs-res-desc').textContent = `Süren: ${fmtSec(timeMs)} • Rakibinin bitirmesi bekleniyor...`;
+  document.getElementById('vs-res-scoreboard').innerHTML =
+    `<div class="vs-stat-box"><div class="text-[10px] font-black text-sky-300">@${escapeHtml(me)}</div><div class="text-base font-black text-white">${myRes.correct}/${myRes.total}</div><div class="text-[10px] font-bold text-gray-400">${fmtSec(timeMs)}</div></div>` +
+    `<div class="vs-stat-box"><div class="text-[10px] font-black text-purple-300">@${escapeHtml(vsState.lastOpponent)}</div><div class="text-base font-black text-gray-400">...</div><div class="text-[10px] font-bold text-gray-500">oynuyor</div></div>`;
+
+  try {
+    await vsFetchJson(`deutschlab_vs/rooms/${vsState.activeRoomId}/results/${encodeURIComponent(me)}`, 'PUT', myRes);
+    const updated = await vsFetchJson(`deutschlab_vs/rooms/${vsState.activeRoomId}`, 'GET');
+    if (updated) {
+      vsState.room = updated;
+      await maybeFinalizeVsRoom(updated);
+    }
+  } catch (e) {
+    showToast('Sonuç kaydedilirken bağlantı hatası oldu.');
+  }
+}
+
+function decideVsWinner(room) {
+  const a = room.from, b = room.to;
+  const ra = room.results && room.results[a];
+  const rb = room.results && room.results[b];
+  if (!ra || !rb) return null;
+  if (ra.correct !== rb.correct) return ra.correct > rb.correct ? a : b;
+  const ta = Math.round(ra.timeMs / 100);
+  const tb = Math.round(rb.timeMs / 100);
+  if (ta !== tb) return ta < tb ? a : b;
+  return 'draw';
+}
+
+async function maybeFinalizeVsRoom(room) {
+  const a = room.from, b = room.to;
+  const ra = room.results && room.results[a];
+  const rb = room.results && room.results[b];
+  if (!ra || !rb) return false;
+
+  const winner = room.winner || decideVsWinner(room);
+  if (room.status !== 'done') {
+    try {
+      await vsFetchJson(`deutschlab_vs/rooms/${room.id}`, 'PATCH', { status: 'done', winner, doneAt: new Date().toISOString() });
+    } catch (e) {}
+  }
+
+  const me = getMyVsName();
+  const opp = room.from === me ? room.to : room.from;
+  const myR = room.results[me];
+  const opR = room.results[opp];
+  document.getElementById('vs-res-icon').textContent = winner === 'draw' ? '🤝' : (winner === me ? '🏆' : '💪');
+  document.getElementById('vs-res-title').textContent = winner === 'draw' ? 'Berabere!' : (winner === me ? 'Kazandın!' : `@${winner} Kazandı`);
+  document.getElementById('vs-res-desc').textContent = 'En çok doğru • Eşitlikte en kısa süre';
+  document.getElementById('vs-res-scoreboard').innerHTML =
+    `<div class="vs-stat-box"><div class="text-[10px] font-black text-sky-300">@${escapeHtml(me)}</div><div class="text-base font-black text-white">${myR.correct}/${myR.total}</div><div class="text-[10px] font-bold text-gray-400">${fmtSec(myR.timeMs)}</div></div>` +
+    `<div class="vs-stat-box"><div class="text-[10px] font-black text-purple-300">@${escapeHtml(opp)}</div><div class="text-base font-black text-white">${opR.correct}/${opR.total}</div><div class="text-[10px] font-bold text-gray-400">${fmtSec(opR.timeMs)}</div></div>`;
+  return true;
+}
+
+function returnToVsLobby() {
+  vsState.inMatch = false;
+  vsState.activeRoomId = null;
+  stopVsClock();
+  document.getElementById('vs-game-panel')?.classList.add('hidden');
+  document.getElementById('vs-result-panel')?.classList.add('hidden');
+  document.getElementById('vs-lobby-panel')?.classList.remove('hidden');
+  pollVsRooms();
+}
+
+function rematchLastVs() {
+  const opp = vsState.lastOpponent;
+  returnToVsLobby();
+  const inp = document.getElementById('vs-opponent-input');
+  if (inp && opp) {
+    inp.value = opp;
+    sendVsChallenge();
+  }
+}
+
+function renderVsStats(rooms) {
+  const sumEl = document.getElementById('vs-h2h-summary');
+  const histEl = document.getElementById('vs-history-list');
+  if (!sumEl || !histEl) return;
+  const done = rooms.filter(r => r && r.status === 'done' && r.results).sort((x, y) => String(y.doneAt || y.createdAt).localeCompare(String(x.doneAt || x.createdAt)));
+  if (done.length === 0) {
+    sumEl.innerHTML = 'Henüz tamamlanmış VS yok.';
+    histEl.innerHTML = '';
+    return;
+  }
+
+  const wins = {};
+  const pairTotals = {};
+  done.forEach(r => {
+    const pairKey = [r.from, r.to].sort().join(' vs ');
+    if (!pairTotals[pairKey]) pairTotals[pairKey] = { total: 0, draws: 0, w: {} };
+    pairTotals[pairKey].total++;
+    const w = r.winner || decideVsWinner(r);
+    if (w === 'draw') pairTotals[pairKey].draws++;
+    else {
+      pairTotals[pairKey].w[w] = (pairTotals[pairKey].w[w] || 0) + 1;
+      wins[w] = (wins[w] || 0) + 1;
+    }
+  });
+
+  sumEl.innerHTML = Object.entries(pairTotals).map(([pair, info]) => {
+    const [p1, p2] = pair.split(' vs ');
+    return `<div class="rounded-xl p-2.5 bg-[#10141D] border border-[#252D3F] space-y-1">
+      <div class="flex items-center justify-between text-xs font-black text-white">
+        <span>@${escapeHtml(p1)} vs @${escapeHtml(p2)}</span>
+        <span class="text-amber-300">${info.total} Maç</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-bold flex-wrap">
+        <span class="text-emerald-300">@${escapeHtml(p1)}: ${info.w[p1] || 0}</span>
+        <span class="text-sky-300">@${escapeHtml(p2)}: ${info.w[p2] || 0}</span>
+        <span class="text-gray-400">Berabere: ${info.draws}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  histEl.innerHTML = done.slice(0, 8).map(r => {
+    const ra = r.results[r.from] || { correct: 0, total: 15, timeMs: 0 };
+    const rb = r.results[r.to] || { correct: 0, total: 15, timeMs: 0 };
+    const w = r.winner || decideVsWinner(r);
+    const wTxt = w === 'draw' ? 'Berabere' : `🏆 @${escapeHtml(w)}`;
+    return `<div class="flex items-center justify-between gap-2 text-[11px] font-bold bg-[#10141D] border border-[#1E2535] rounded-lg px-2.5 py-1.5">
+      <span class="text-gray-200">@${escapeHtml(r.from)} ${ra.correct}/${ra.total} (${fmtSec(ra.timeMs)}) — @${escapeHtml(r.to)} ${rb.correct}/${rb.total} (${fmtSec(rb.timeMs)})</span>
+      <span class="text-amber-300 shrink-0">${wTxt}</span>
+    </div>`;
+  }).join('');
+}
+
+async function pollVsRooms() {
+  if (!getVsBaseUrl()) return;
+  try {
+    const raw = await vsFetchJson('deutschlab_vs/rooms', 'GET');
+    const rooms = raw && typeof raw === 'object' ? Object.values(raw).filter(Boolean) : [];
+    const me = getMyVsName();
+
+    // Ana ekran bekleyen istek rozeti
+    const incoming = me ? rooms.filter(r => r.to === me && r.status === 'pending') : [];
+    const homeBadge = document.getElementById('home-vs-badge');
+    if (homeBadge) {
+      homeBadge.classList.toggle('hidden', incoming.length === 0);
+      homeBadge.textContent = `${incoming.length} İstek`;
+    }
+
+    // Aktif maçta sonuç bekliyorsak kontrol et
+    if (vsState.inMatch && vsState.activeRoomId && raw && raw[vsState.activeRoomId]) {
+      const cur = raw[vsState.activeRoomId];
+      if (cur.results && cur.results[cur.from] && cur.results[cur.to]) {
+        await maybeFinalizeVsRoom(cur);
+      }
+    }
+
+    // Gönderdiğim istek kabul edildi mi?
+    if (!vsState.inMatch && vsState.outgoingRoomId && raw && raw[vsState.outgoingRoomId]) {
+      const outR = raw[vsState.outgoingRoomId];
+      const outBox = document.getElementById('vs-outgoing-box');
+      const outTxt = document.getElementById('vs-outgoing-text');
+      if (outR.status === 'active') {
+        startVsMatch(outR);
+        return;
+      } else if (outR.status === 'pending') {
+        if (outBox) outBox.classList.remove('hidden');
+        if (outTxt) outTxt.textContent = `@${outR.to} kabul edince otomatik başlayacak...`;
+      } else {
+        if (outBox) outBox.classList.add('hidden');
+        if (outR.status === 'declined') showToast(`@${outR.to} isteğini reddetti.`);
+        vsState.outgoingRoomId = null;
+      }
+    }
+
+    // Gelen istekler listesi
+    const incEl = document.getElementById('vs-incoming-list');
+    if (incEl) {
+      if (incoming.length === 0) {
+        incEl.innerHTML = 'Şu an gelen istek yok.';
+      } else {
+        incEl.innerHTML = incoming.map(r =>
+          `<div class="flex items-center justify-between gap-2 bg-[#1E1638] border border-[#5B21B6] rounded-xl p-2.5">
+            <div class="text-xs font-black text-purple-100">⚔️ @${escapeHtml(r.from)} sana 15 soruluk VS attı!</div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="acceptVsChallenge('${r.id}')" class="px-2.5 py-1 rounded-lg bg-[#22C55E] text-[#052E16] font-black text-[11px]">Kabul</button>
+              <button type="button" onclick="declineVsChallenge('${r.id}')" class="px-2.5 py-1 rounded-lg bg-[#2B1416] border border-[#6E262E] text-red-200 font-black text-[11px]">Ret</button>
+            </div>
+          </div>`
+        ).join('');
+      }
+    }
+
+    renderVsStats(rooms);
+  } catch (e) {}
+}
+
+// Arka planda 12 saniyede bir gelen VS isteklerini kontrol et (ana sayfa rozeti için)
+function _startVsBgPoll() {
+  if (vsState.bgTimer) clearInterval(vsState.bgTimer);
+  vsState.bgTimer = setInterval(() => {
+    if (getVsBaseUrl() && getMyVsName()) pollVsRooms();
+  }, 12000);
+}
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', _startVsBgPoll);
+} else {
+  _startVsBgPoll();
+}
 
 </script>
 </body>
