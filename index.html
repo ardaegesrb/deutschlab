@@ -874,6 +874,10 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 <span class="text-sm sm:text-base">🔥</span>
 <span id="stat-streak" class="font-extrabold text-[#FBBF24] text-xs sm:text-sm">1</span>
 </div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-xl bg-[#1A2433] border border-[#2C3F5A]" title="Toplam Birikimli Puan (Sıfırlanmaz)">
+<span class="text-xs sm:text-sm">⭐</span>
+<span id="stat-xp" class="font-extrabold text-[#38BDF8] text-xs sm:text-sm">0</span>
+</div>
 <div id="header-best-goethe" class="goethe-best-pill" title="Bugüne Kadar En Yüksek Goethe Deneme Puanı">🎓 <span class="hidden sm:inline">Goethe:</span> <span id="best-goethe-val">—</span></div>
 <button onclick="toggleTtsRate()" id="tts-rate-btn" class="px-2 py-1 rounded-xl bg-[#1E2238] border border-[#3B4268] text-indigo-300 font-extrabold text-xs hover:bg-[#272C47]" title="Almanca Okuma Hızı">
 1.0x
@@ -943,73 +947,6 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 <button type="button" onclick="showView('stories')" class="stat-mini w-full cursor-pointer transition-colors hover:border-[#2DD4BF]" title="Hikâyeler &amp; Çeviri bölümünü aç"><div id="home-story-count" class="text-base font-black text-[#2DD4BF]">0</div><div class="text-[10px] font-extrabold text-gray-400 uppercase">Hikâye</div></button>
 </div>
 </div>
-
-    <!-- GÜNLÜK ROTA (COLLAPSIBLE) -->
-<details class="dl-accordion" id="acc-daily-plan">
-  <summary>
-    <span class="flex items-center gap-2">🧭 <span>Bugünün Almanca Rotası</span></span>
-    <span class="flex items-center gap-2">
-      <span id="daily-plan-status" class="text-[11px] font-extrabold text-emerald-300">0/4</span>
-      <span class="dl-chev">▼</span>
-    </span>
-  </summary>
-  <div class="dl-acc-body space-y-2.5 pt-3">
-    <div class="w-full h-2 rounded-full bg-[#0C1017] overflow-hidden border border-[#1E2738]">
-      <div id="daily-plan-fill" class="h-full bg-[#22C55E] transition-all duration-300" style="width:0%"></div>
-    </div>
-    <div class="space-y-2">
-      <label class="plan-item" id="plan-row-1"><input type="checkbox" id="plan-1" onchange="saveDailyPlan()"> <span>1 tur Kelime / Anlam pratiği yap</span></label>
-      <label class="plan-item" id="plan-row-2"><input type="checkbox" id="plan-2" onchange="saveDailyPlan()"> <span>1 tur Cümle Kur / Bağlaç / Perfekt çöz</span></label>
-      <label class="plan-item" id="plan-row-3"><input type="checkbox" id="plan-3" onchange="saveDailyPlan()"> <span>1 kısa hikâye oku veya Hören dinle</span></label>
-      <label class="plan-item" id="plan-row-4"><input type="checkbox" id="plan-4" onchange="saveDailyPlan()"> <span>Yanlışlar veya SRS kartlarını gözden geçir</span></label>
-    </div>
-    <div class="flex justify-end pt-1">
-      <button type="button" onclick="resetDailyPlan()" class="text-[11px] font-extrabold text-gray-400 hover:text-gray-100 px-2 py-1 rounded-lg bg-[#0F141D] border border-[#232C3F]">Sıfırla</button>
-    </div>
-  </div>
-</details>
-
-<!-- ARAÇLAR & YOL HARİTASI (COLLAPSIBLE) -->
-<details class="dl-accordion" id="acc-tools">
-  <summary>
-    <span class="flex items-center gap-2">🧰 <span>Araçlar &amp; Yol Haritası</span></span>
-    <span class="dl-chev">▼</span>
-  </summary>
-  <div class="dl-acc-body space-y-4 pt-3">
-    <!-- Adaptive Recommendation -->
-    <div class="bg-[#0F1520] border border-[#233148] rounded-2xl p-3.5 space-y-2">
-      <div class="text-[11px] font-black uppercase tracking-wider text-sky-300">Sana Özel Çalışma Önerisi</div>
-      <div id="adaptive-recommendation" class="text-xs font-bold text-gray-200 leading-relaxed">Verilerin hesaplanıyor...</div>
-      <button type="button" onclick="startRecommendedPractice()" class="quick-pill text-emerald-300 border-[#1F5C38]">Önerilen Modu Başlat →</button>
-    </div>
-
-    <!-- Sentence Analyzer -->
-    <div class="bg-[#0F1520] border border-[#233148] rounded-2xl p-3.5 space-y-2">
-      <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Almanca Cümle İnceleyici</div>
-      <div class="flex gap-2">
-        <input id="sentence-analyzer-input" type="text" placeholder="Örn: Ich bin gestern nach Berlin gefahren, weil..." class="flex-1 min-w-0 bg-[#0A0E14] border border-[#2A3448] rounded-xl px-3 py-2 text-xs font-semibold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#14B8A6]">
-        <button type="button" onclick="analyzeGermanSentence()" class="btn-3d btn-teal px-3 py-2 rounded-xl text-xs font-black shrink-0">İncele</button>
-      </div>
-      <div id="sentence-analyzer-output" class="hidden text-xs font-semibold text-gray-200 bg-[#0A0E14] border border-[#202A3C] rounded-xl p-3 space-y-1.5 leading-relaxed"></div>
-    </div>
-
-    <!-- A1-A2 Roadmap -->
-    <div class="space-y-2">
-      <div class="flex items-center justify-between">
-        <div class="text-[11px] font-black uppercase tracking-wider text-teal-300">A1–A2 Öğrenme Basamakları</div>
-        <span id="roadmap-status" class="text-[11px] font-extrabold text-gray-400">0/6</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-        <label class="roadmap-row" id="rm-row-1"><input type="checkbox" data-roadmap="1" onchange="saveRoadmap()"><span>A1: Artikel &amp; Temel Kelimeler</span></label>
-        <label class="roadmap-row" id="rm-row-2"><input type="checkbox" data-roadmap="2" onchange="saveRoadmap()"><span>A1: Şimdiki Zaman &amp; Modal Fiiller</span></label>
-        <label class="roadmap-row" id="rm-row-3"><input type="checkbox" data-roadmap="3" onchange="saveRoadmap()"><span>A1: Ayrılabilen Fiiller &amp; Saatler</span></label>
-        <label class="roadmap-row" id="rm-row-4"><input type="checkbox" data-roadmap="4" onchange="saveRoadmap()"><span>A2: Perfekt (haben / sein)</span></label>
-        <label class="roadmap-row" id="rm-row-5"><input type="checkbox" data-roadmap="5" onchange="saveRoadmap()"><span>A2: Bağlaçlar (weil, dass, wenn)</span></label>
-        <label class="roadmap-row" id="rm-row-6"><input type="checkbox" data-roadmap="6" onchange="saveRoadmap()"><span>A2: Dativ / Akkusativ &amp; Deneme Sınavı</span></label>
-      </div>
-    </div>
-  </div>
-</details>
 
     <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
 <div class="htr-card space-y-2.5">
@@ -4617,6 +4554,8 @@ window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2500);
 }
 function updateStatsUI() {
 document.getElementById('stat-streak').textContent = stats.streak;
+const xpEl = document.getElementById('stat-xp');
+if (xpEl) xpEl.textContent = Number(stats.xp || 0);
 document.getElementById('home-word-count').textContent = words.filter(matchesLevel).length;
 const buildCountEl = document.getElementById('home-build-count');
 if (buildCountEl) buildCountEl.textContent = BUILD_EXERCISES.filter(matchesLevel).length;
@@ -4682,6 +4621,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 function recordMistake(q, userAnswer) {
 const key = `${q.mode || quiz.mode}::${cleanForSpeech(q.main)}::${q.answer}`;
 const existing = mistakes.find(m => m.key === key);
+try { const _tb = getMistakeTombs(); if (_tb[key]) { delete _tb[key]; safeStorageSet(MISTAKE_TOMB_KEY, JSON.stringify(_tb)); } } catch (e) {}
 if (existing) {
 existing.wrongCount = (existing.wrongCount || 1) + 1;
 existing.userAnswer = userAnswer;
@@ -4708,21 +4648,40 @@ updatedAt: Date.now()
 }
 saveMistakes();
 }
+const MISTAKE_TOMB_KEY = 'deutschlab_mistake_tombs_v1';
+function getMistakeTombs() {
+  const t = safeParseJSON(safeStorageGet(MISTAKE_TOMB_KEY), {});
+  return (t && typeof t === 'object') ? t : {};
+}
+function setMistakeTomb(key) {
+  if (!key) return;
+  const t = getMistakeTombs();
+  t[key] = Date.now();
+  const keys = Object.keys(t);
+  if (keys.length > 300) {
+    keys.sort((a, b) => (t[a] || 0) - (t[b] || 0)).slice(0, keys.length - 300).forEach(k => delete t[k]);
+  }
+  safeStorageSet(MISTAKE_TOMB_KEY, JSON.stringify(t));
+}
 function removeMistakeByKey(key) {
-mistakes = mistakes.filter(m => m.key !== key);
-saveMistakes();
+  setMistakeTomb(key);
+  mistakes = mistakes.filter(m => m.key !== key);
+  saveMistakes();
 }
 function deleteMistake(id) {
-mistakes = mistakes.filter(m => m.id !== id);
-saveMistakes();
-renderMistakesList();
+  const hit = mistakes.find(m => m.id === id);
+  if (hit && hit.key) setMistakeTomb(hit.key);
+  mistakes = mistakes.filter(m => m.id !== id);
+  saveMistakes();
+  renderMistakesList();
 }
 function clearAllMistakes() {
-if (mistakes.length === 0) return;
-mistakes = [];
-saveMistakes();
-renderMistakesList();
-showToast('Yanlışlar listesi temizlendi.');
+  if (mistakes.length === 0) return;
+  mistakes.forEach(m => { if (m && m.key) setMistakeTomb(m.key); });
+  mistakes = [];
+  saveMistakes();
+  renderMistakesList();
+  showToast('Yanlışlar listesi temizlendi.');
 }
 function renderMistakesList() {
 const listEl = document.getElementById('mistakes-list');
@@ -10890,8 +10849,8 @@ const MODE_LABELS_TR = {
 function getWeakModesRanked() {
   const modesData = (typeof analyticsData !== 'undefined' && analyticsData && analyticsData.modes) ? analyticsData.modes : {};
   const list = Object.keys(MODE_LABELS_TR).map(m => {
-    const d = modesData[m] || { ok: 0, total: 0 };
-    const total = Number(d.total || 0);
+    const d = modesData[m] || { ok: 0, bad: 0, total: 0 };
+    const total = Number(d.total || ((Number(d.ok) || 0) + (Number(d.bad) || 0)));
     const ok = Number(d.ok || 0);
     const acc = total > 0 ? Math.round((ok / total) * 100) : null;
     // Lower accuracy = higher priority weight (unknown modes get mild default weight)
@@ -11161,6 +11120,441 @@ showView = function(viewName) {
     renderAdaptiveStrip();
   }
 };
+
+
+/* =========================================================
+   NAVİGASYON (GERİ TUŞU): Kategori -> Ana Sayfa, Ana Sayfada 2x Geri -> Çıkış
+   ========================================================= */
+(function initBackNavigation() {
+  let _currentView = 'home';
+  let _inPopState = false;
+  let _lastHomeBackTs = 0;
+  let _exitingApp = false;
+
+  try {
+    const baseUrl = window.location.pathname + window.location.search;
+    history.replaceState({ dl: 'exit' }, '', baseUrl);
+    history.pushState({ dl: 'view', view: 'home' }, '', '#home');
+  } catch (e) {}
+
+  const _origShowViewNav = showView;
+  showView = function(viewName) {
+    const next = String(viewName || 'home');
+    const prev = _currentView;
+    _currentView = next;
+    _origShowViewNav(next);
+
+    if (_inPopState) return;
+    try {
+      if (next === 'home') {
+        if (prev !== 'home') {
+          history.replaceState({ dl: 'view', view: 'home' }, '', '#home');
+        }
+      } else if (prev === 'home') {
+        history.pushState({ dl: 'view', view: next }, '', '#' + next);
+      } else if (prev !== next) {
+        history.replaceState({ dl: 'view', view: next }, '', '#' + next);
+      }
+    } catch (e) {}
+  };
+
+  window.addEventListener('popstate', (e) => {
+    if (_exitingApp) return;
+    if (_currentView !== 'home') {
+      _inPopState = true;
+      showView('home');
+      _inPopState = false;
+      try {
+        if (!e.state || e.state.dl === 'exit') {
+          history.pushState({ dl: 'view', view: 'home' }, '', '#home');
+        }
+      } catch (err) {}
+      return;
+    }
+
+    const now = Date.now();
+    if (now - _lastHomeBackTs < 2000) {
+      _exitingApp = true;
+      try { history.back(); } catch (err) {}
+      return;
+    }
+
+    _lastHomeBackTs = now;
+    try {
+      history.pushState({ dl: 'view', view: 'home' }, '', '#home');
+    } catch (err) {}
+    if (typeof showToast === 'function') showToast('Çıkmak için tekrar geri basın');
+  });
+})();
+
+/* =========================================================
+   GÜÇLENDİRİLMİŞ FİREBASE SENKRONİZASYONU + KALICI XP
+   ========================================================= */
+let _fbLastError = '';
+let _fbSyncInFlight = false;
+let _fbHasPulledOnce = false;
+
+function _safeArr(v) { return Array.isArray(v) ? v : []; }
+function _safeObj(v) { return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+
+function _mergeMistakes(localArr, remoteArr, localTombs, remoteTombs) {
+  const tombs = {};
+  const allTombKeys = new Set([...Object.keys(_safeObj(localTombs)), ...Object.keys(_safeObj(remoteTombs))]);
+  allTombKeys.forEach(k => {
+    tombs[k] = Math.max(Number((localTombs || {})[k] || 0), Number((remoteTombs || {})[k] || 0));
+  });
+
+  const map = new Map();
+  const ingest = (arr) => {
+    _safeArr(arr).forEach(m => {
+      if (!m || typeof m !== 'object') return;
+      const key = String(m.key || `${m.mode || ''}::${m.main || ''}::${m.answer || ''}`);
+      const upd = Number(m.updatedAt || 0);
+      const tombAt = Number(tombs[key] || 0);
+      if (tombAt && tombAt >= upd) return;
+      const prev = map.get(key);
+      if (!prev) {
+        map.set(key, { ...m, key });
+      } else {
+        const prevUpd = Number(prev.updatedAt || 0);
+        if (upd >= prevUpd) {
+          map.set(key, { ...prev, ...m, key, wrongCount: Math.max(Number(prev.wrongCount || 1), Number(m.wrongCount || 1)), updatedAt: Math.max(upd, prevUpd) });
+        }
+      }
+    });
+  };
+  ingest(remoteArr);
+  ingest(localArr);
+  const merged = Array.from(map.values()).sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+  return { merged, tombs };
+}
+
+function _mergeAnalytics(localA, remoteA) {
+  const la = _safeObj(localA);
+  const ra = _safeObj(remoteA);
+  const out = { daily: {}, modes: {} };
+  ['daily', 'modes'].forEach(sec => {
+    const ld = _safeObj(la[sec]);
+    const rd = _safeObj(ra[sec]);
+    const keys = new Set([...Object.keys(ld), ...Object.keys(rd)]);
+    keys.forEach(k => {
+      const lv = _safeObj(ld[k]);
+      const rv = _safeObj(rd[k]);
+      out[sec][k] = {
+        ok: Math.max(Number(lv.ok || 0), Number(rv.ok || 0)),
+        bad: Math.max(Number(lv.bad || 0), Number(rv.bad || 0))
+      };
+    });
+  });
+  return out;
+}
+
+function _mergeSrs(localS, remoteS) {
+  const ls = _safeObj(localS);
+  const rs = _safeObj(remoteS);
+  const out = { ...rs };
+  Object.keys(ls).forEach(k => {
+    const l = ls[k];
+    const r = out[k];
+    if (!r || typeof r !== 'object') {
+      out[k] = l;
+      return;
+    }
+    const lScore = (Number(l.reps || 0) * 1e6) + Number(l.nextReview || 0) + Number(l.updatedAt || 0);
+    const rScore = (Number(r.reps || 0) * 1e6) + Number(r.nextReview || 0) + Number(r.updatedAt || 0);
+    out[k] = lScore >= rScore ? l : r;
+  });
+  return out;
+}
+
+function mergeAccountSnapshots(localSnap, remoteSnap) {
+  const l = _safeObj(localSnap);
+  const r = _safeObj(remoteSnap);
+  const ls = _safeObj(l.stats);
+  const rs = _safeObj(r.stats);
+
+  // XP & Streak asla sıfırlanmaz / geriye gitmez
+  const mergedStats = {
+    ...rs,
+    ...ls,
+    xp: Math.max(Number(ls.xp || 0), Number(rs.xp || 0)),
+    streak: Math.max(Number(ls.streak || 1), Number(rs.streak || 1)),
+    lastPracticeDate: [ls.lastPracticeDate, rs.lastPracticeDate].filter(Boolean).sort().pop() || null
+  };
+
+  const { merged: mergedMistakes, tombs: mergedTombs } = _mergeMistakes(
+    l.mistakes, r.mistakes, l.mistakeTombs, r.mistakeTombs
+  );
+
+  const storiesSet = new Set([..._safeArr(r.storiesDone), ..._safeArr(l.storiesDone)].map(String));
+
+  const cwMap = new Map();
+  _safeArr(r.customWords).concat(_safeArr(l.customWords)).forEach(w => {
+    if (!w || typeof w !== 'object') return;
+    const k = String(w.id || w.de || '').toLowerCase();
+    if (k) cwMap.set(k, w);
+  });
+
+  const lBest = (l.bestGoetheScore !== null && l.bestGoetheScore !== undefined) ? Number(l.bestGoetheScore) : null;
+  const rBest = (r.bestGoetheScore !== null && r.bestGoetheScore !== undefined) ? Number(r.bestGoetheScore) : null;
+  let bestGoetheScore = null;
+  if (Number.isFinite(lBest) && Number.isFinite(rBest)) bestGoetheScore = Math.max(lBest, rBest);
+  else if (Number.isFinite(lBest)) bestGoetheScore = lBest;
+  else if (Number.isFinite(rBest)) bestGoetheScore = rBest;
+
+  return {
+    stats: mergedStats,
+    mistakes: mergedMistakes,
+    mistakeTombs: mergedTombs,
+    storiesDone: Array.from(storiesSet),
+    srsData: _mergeSrs(l.srsData, r.srsData),
+    analyticsData: _mergeAnalytics(l.analyticsData, r.analyticsData),
+    hideName: (typeof r.hideName === 'boolean') ? r.hideName : Boolean(l.hideName),
+    customWords: Array.from(cwMap.values()),
+    bestGoetheScore,
+    updatedAt: Math.max(Number(l.updatedAt || 0), Number(r.updatedAt || 0), Date.now()),
+    passwordHash: l.passwordHash || r.passwordHash || ''
+  };
+}
+
+// buildAccountSnapshot'u mistakeTombs + bestGoetheScore + updatedAt ile zenginleştir
+const _origBuildAccSnap = buildAccountSnapshot;
+buildAccountSnapshot = function() {
+  const snap = _origBuildAccSnap();
+  snap.mistakeTombs = (typeof getMistakeTombs === 'function') ? getMistakeTombs() : {};
+  snap.bestGoetheScore = (typeof getBestGoetheScore === 'function') ? getBestGoetheScore() : null;
+  snap.updatedAt = Date.now();
+  return snap;
+};
+
+// applyAccountSnapshot'u mistakeTombs + bestGoetheScore + UI yenilemeleriyle zenginleştir
+const _origApplyAccSnap = applyAccountSnapshot;
+applyAccountSnapshot = function(data) {
+  _origApplyAccSnap(data);
+  if (data && data.mistakeTombs && typeof data.mistakeTombs === 'object') {
+    safeStorageSet('deutschlab_mistake_tombs_v1', JSON.stringify(data.mistakeTombs));
+  }
+  if (data && data.bestGoetheScore !== null && data.bestGoetheScore !== undefined && Number.isFinite(Number(data.bestGoetheScore))) {
+    const cur = (typeof getBestGoetheScore === 'function') ? getBestGoetheScore() : null;
+    const val = Math.max(0, Math.min(100, Math.round(Number(data.bestGoetheScore))));
+    if (cur === null || val > cur) {
+      safeStorageSet('dl_best_goethe_score_v1', String(val));
+    }
+  }
+  if (data && typeof data.hideName === 'boolean') {
+    _myHideNameCache = data.hideName;
+    try { localStorage.setItem(LB_MY_HIDE_KEY, data.hideName ? '1' : '0'); } catch (e) {}
+    try { updateLeaderboardCensorBtn(); } catch (e) {}
+  }
+  try { updateBestGoetheUI(); } catch (e) {}
+  try { renderHomeMistakesPreview(); } catch (e) {}
+  try { renderAdaptiveStrip(); } catch (e) {}
+};
+
+// Güvenli fbPushUser (önce mevcut passwordHash'i korur, keepalive destekler, hata mesajını gösterir)
+fbPushUser = async function(user, opts) {
+  const base = getFirebaseDbUrl();
+  if (!base || !user) return false;
+  try {
+    const snap = buildAccountSnapshot();
+    const savedHash = safeStorageGet(AUTH_HASH_PREFIX + user);
+    if (savedHash) snap.passwordHash = savedHash;
+    const fetchOpts = {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(snap)
+    };
+    if (opts && opts.keepalive) fetchOpts.keepalive = true;
+    const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(user)}.json`, fetchOpts);
+    if (!res.ok) {
+      const msg = (res.status === 401 || res.status === 403)
+        ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı kuralları (Rules) süresi dolmuş olabilir.`
+        : `Buluta kaydedilemedi (HTTP ${res.status}).`;
+      _fbLastError = msg;
+      setFbStatus(msg);
+      return false;
+    }
+    _fbLastError = '';
+    setFbStatus(`@${user} buluta kaydedildi ✓ (${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})`);
+    return true;
+  } catch (e) {
+    _fbLastError = 'Ağ hatası: Buluta ulaşılamadı.';
+    setFbStatus(_fbLastError);
+    return false;
+  }
+};
+
+// Güvenli fbPullUser (akıllı birleştirme: yerel 8 yanlış veya XP asla silinmez!)
+fbPullUser = async function(user, pushAfterMerge) {
+  const base = getFirebaseDbUrl();
+  if (!base || !user || _fbSyncInFlight) return false;
+  _fbSyncInFlight = true;
+  try {
+    const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(user)}.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) {
+      const msg = (res.status === 401 || res.status === 403)
+        ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı kuralları süresi dolmuş olabilir.`
+        : `Buluttan okunamadı (HTTP ${res.status}).`;
+      _fbLastError = msg;
+      setFbStatus(msg);
+      if (!_fbHasPulledOnce && typeof showToast === 'function') showToast(msg);
+      return false;
+    }
+    const remoteData = await res.json();
+    _fbHasPulledOnce = true;
+    _fbLastError = '';
+
+    if (remoteData && typeof remoteData === 'object') {
+      const localSnap = buildAccountSnapshot();
+      const merged = mergeAccountSnapshots(localSnap, remoteData);
+      applyAccountSnapshot(merged);
+      _origSaveCurAcc();
+      renderAccountUI();
+      setFbStatus(`@${user} bulutla eşitlendi ✓ (${merged.mistakes.length} yanlış, ⭐ ${merged.stats.xp})`);
+      // Eğer yerelde bulutta olmayan yeni veri varsa (daha yüksek XP, yeni yanlış/hikâye vb.) buluta yaz
+      const localHasNewer =
+        merged.stats.xp > Number((remoteData.stats && remoteData.stats.xp) || 0) ||
+        merged.mistakes.length !== _safeArr(remoteData.mistakes).length ||
+        merged.storiesDone.length !== _safeArr(remoteData.storiesDone).length ||
+        Object.keys(merged.srsData).length > Object.keys(_safeObj(remoteData.srsData)).length;
+      if (pushAfterMerge || localHasNewer) {
+        await fbPushUser(user);
+      }
+      if (typeof loadLeaderboard === 'function') loadLeaderboard();
+      return true;
+    }
+    if (pushAfterMerge) {
+      await fbPushUser(user);
+    }
+    return false;
+  } catch (e) {
+    _fbLastError = 'Ağ hatası: Buluttan yüklenemedi.';
+    setFbStatus(_fbLastError);
+    return false;
+  } finally {
+    _fbSyncInFlight = false;
+  }
+};
+
+// saveCurrentAccountSnapshot: daha hızlı debounce (300ms) + ilk pull bitmeden boş veriyle bulutu ezme koruması
+saveCurrentAccountSnapshot = function() {
+  _origSaveCurAcc();
+  if (!activeUsername || _accountSwitching || !getFirebaseDbUrl()) return;
+  if (!_fbHasPulledOnce) return; // Önce buluttaki veriyi çekip birleştir, asla körlemesine ezme!
+  clearTimeout(_fbSyncTimer);
+  _fbSyncTimer = setTimeout(() => { fbPushUser(activeUsername); }, 300);
+};
+
+// Şifre doğrulamalı giriş: aynı kullanıcıysa birleştir, farklıysa buluttan yükle
+loginAccount = async function() {
+  const uInp = document.getElementById('account-username-input');
+  const pInp = document.getElementById('account-password-input');
+  const u = normalizeAccountName(uInp ? uInp.value : '');
+  const pw = String(pInp ? pInp.value : '');
+
+  if (!u) { setAccountAuthMsg('Lütfen geçerli bir kullanıcı adı gir.', 'err'); return; }
+  if (pw.length < 4) { setAccountAuthMsg('Şifre en az 4 karakter olmalı.', 'err'); return; }
+
+  setAccountAuthMsg('Kontrol ediliyor...', 'info');
+  const pwHash = await hashAccountPassword(u, pw);
+  const base = getFirebaseDbUrl();
+
+  try {
+    if (base) {
+      const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(u)}.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const remoteData = await res.json();
+      _fbHasPulledOnce = true;
+
+      if (remoteData && typeof remoteData === 'object') {
+        if (remoteData.passwordHash && remoteData.passwordHash !== pwHash) {
+          setAccountAuthMsg('Şifre hatalı! Bu hesaba giriş yapılamadı.', 'err');
+          return;
+        }
+        const sameUser = activeUsername === u;
+        const finalData = sameUser ? mergeAccountSnapshots(buildAccountSnapshot(), remoteData) : remoteData;
+        safeStorageSet(AUTH_HASH_PREFIX + u, pwHash);
+        activeUsername = u;
+        addAccountToIndex(u);
+        safeStorageSet(ACTIVE_ACCOUNT_KEY, u);
+        applyAccountSnapshot(finalData);
+        _origSaveCurAcc();
+        await fbPushUser(u);
+        if (pInp) pInp.value = '';
+        setAccountAuthMsg(`@${u} hesabına güvenle giriş yapıldı! (${finalData.mistakes ? finalData.mistakes.length : 0} yanlış, ⭐ ${finalData.stats ? finalData.stats.xp : 0})`, 'ok');
+        renderAccountUI();
+        if (typeof loadLeaderboard === 'function') loadLeaderboard();
+        if (typeof showToast === 'function') showToast(`Hoş geldin @${u}!`);
+        return;
+      }
+
+      // Yeni hesap oluştur
+      const firstLoginEver = !activeUsername && getAccountIndex().length === 0;
+      safeStorageSet(AUTH_HASH_PREFIX + u, pwHash);
+      activeUsername = u;
+      addAccountToIndex(u);
+      safeStorageSet(ACTIVE_ACCOUNT_KEY, u);
+      if (!firstLoginEver) applyAccountSnapshot(null);
+      _origSaveCurAcc();
+      await fbPushUser(u);
+      if (pInp) pInp.value = '';
+      setAccountAuthMsg(`Yeni korumalı hesap @${u} oluşturuldu!`, 'ok');
+      renderAccountUI();
+      if (typeof loadLeaderboard === 'function') loadLeaderboard();
+      if (typeof showToast === 'function') showToast(`@${u} hesabı oluşturuldu!`);
+      return;
+    }
+  } catch (e) {
+    const errText = String((e && e.message) || '');
+    if (errText.includes('401') || errText.includes('403')) {
+      setAccountAuthMsg(`Firebase izin hatası (${errText}). Veritabanı Rules süresini kontrol et!`, 'err');
+    } else {
+      setAccountAuthMsg(`Buluta ulaşılamadı (${errText || 'ağ hatası'}). Çevrimdışı açılıyor...`, 'info');
+    }
+    const localHash = safeStorageGet(AUTH_HASH_PREFIX + u);
+    if (localHash && localHash !== pwHash) {
+      setAccountAuthMsg('Şifre hatalı! (Çevrimdışı doğrulama)', 'err');
+      return;
+    }
+    safeStorageSet(AUTH_HASH_PREFIX + u, pwHash);
+    const localSnap = safeParseJSON(safeStorageGet(ACCOUNT_PREFIX + u), null);
+    activeUsername = u;
+    addAccountToIndex(u);
+    safeStorageSet(ACTIVE_ACCOUNT_KEY, u);
+    if (localSnap) applyAccountSnapshot(localSnap);
+    else _origSaveCurAcc();
+    if (pInp) pInp.value = '';
+    renderAccountUI();
+  }
+};
+
+// Sayfa açılışında, sekmeye geri dönünce ve internet gelince buluttan otomatik çek;
+// sekme gizlenince / kapanınca bekleyen değişikliği keepalive ile hemen gönder!
+function _flushCloudSyncNow() {
+  if (!activeUsername || !getFirebaseDbUrl() || !_fbHasPulledOnce) return;
+  clearTimeout(_fbSyncTimer);
+  fbPushUser(activeUsername, { keepalive: true });
+}
+
+window.addEventListener('pagehide', _flushCloudSyncNow);
+window.addEventListener('beforeunload', _flushCloudSyncNow);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    _flushCloudSyncNow();
+  } else if (document.visibilityState === 'visible' && activeUsername) {
+    fbPullUser(activeUsername, false);
+  }
+});
+window.addEventListener('online', () => {
+  if (activeUsername) fbPullUser(activeUsername, true);
+});
+
+// Açılışta mevcut oturum varsa hemen buluttan çek ve birleştir!
+setTimeout(() => {
+  if (activeUsername && getFirebaseDbUrl()) {
+    fbPullUser(activeUsername, true);
+  }
+}, 250);
 
 </script>
 
