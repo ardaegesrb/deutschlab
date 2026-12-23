@@ -992,6 +992,24 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   animation: vsPulse 1.4s ease-in-out infinite;
 }
 
+
+/* Mobil üst bar taşma düzeltmesi + eksik sınıf */
+@media (max-width:640px){
+ header .max-w-7xl{flex-wrap:wrap;gap:6px;padding-left:10px;padding-right:10px}
+ header .max-w-7xl>button .leading-tight,#account-btn-label{display:none}
+ header .max-w-7xl>div:last-child{gap:4px;flex-wrap:wrap;justify-content:flex-end}
+ header .max-w-7xl>div:last-child>*{padding-left:6px;padding-right:6px}
+ main .home-seg-3{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ main .dl-home-layout>.dl-center-col{order:-1}
+}
+@media (max-width:359px){header .max-w-7xl{height:auto!important;padding-top:6px;padding-bottom:6px}}
+@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}}
+
+@media (max-width:640px){
+ main .grid.grid-cols-1{grid-template-columns:minmax(0,1fr)}
+ main .grid.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+ main button.level-chip,main button.htr-chip,main button.de-kbd-key{min-height:32px}
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1096,45 +1114,6 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 <button type="button" onclick="startQuiz('build')" class="stat-mini w-full cursor-pointer transition-colors hover:border-[#FBBF24]" title="Cümle Kur &amp; Çekimle pratiğini aç"><div id="home-build-count" class="text-base font-black text-[#FBBF24]">0</div><div class="text-[10px] font-extrabold text-gray-400 uppercase">Cümle Kur</div></button>
 <button type="button" onclick="showView('stories')" class="stat-mini w-full cursor-pointer transition-colors hover:border-[#2DD4BF]" title="Hikâyeler &amp; Çeviri bölümünü aç"><div id="home-story-count" class="text-base font-black text-[#2DD4BF]">0</div><div class="text-[10px] font-extrabold text-gray-400 uppercase">Hikâye</div></button>
 </div>
-</div>
-
-    <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
-<div class="htr-card space-y-2.5">
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex items-center gap-1.5">
-      <span class="text-base">🇹🇷</span>
-      <span class="text-xs sm:text-sm font-black text-sky-200">Hızlı Çeviri &amp; Fiil Analizi</span>
-    </div>
-    <div class="flex items-center gap-1">
-      <button type="button" id="htr-dir-auto" onclick="setHomeTrDir('auto')" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#0EA5E9] text-white">Oto DE↔TR</button>
-      <button type="button" id="htr-dir-de" onclick="setHomeTrDir('de-tr')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">DE→TR</button>
-      <button type="button" id="htr-dir-tr" onclick="setHomeTrDir('tr-de')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">TR→DE</button>
-    </div>
-  </div>
-  <div class="flex gap-1.5">
-    <input id="home-tr-input" type="text" placeholder="Almanca veya Türkçe yaz: Ich gehe heute / Bugün okula gidiyorum"
-      onkeydown="if(event.key==='Enter') runHomeTranslator()"
-      class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0D121A] border border-[#2C3E57] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#38BDF8]">
-    <button type="button" onclick="runHomeTranslator()" class="px-3.5 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0 hover:brightness-110">Çevir</button>
-    <button type="button" onclick="speakHomeTranslator()" class="px-2.5 py-2 rounded-xl bg-[#112436] border border-[#1E476E] text-sky-300 font-black text-xs shrink-0 hover:bg-[#17314A]" title="Dinle">🔊</button>
-  </div>
-  <div class="flex items-center gap-1.5 flex-wrap">
-    <button type="button" onclick="tryHomeTrExample('Ich gehe morgen ins Kino')" class="htr-chip">Şimdiki</button>
-    <button type="button" onclick="tryHomeTrExample('Wir sind nach Berlin gefahren')" class="htr-chip">Geçmiş</button>
-    <button type="button" onclick="tryHomeTrExample('Er wird morgen arbeiten')" class="htr-chip">Gelecek</button>
-    <button type="button" onclick="tryHomeTrExample('Du hast das Buch gekauft')" class="htr-chip">Düzenli</button>
-    <button type="button" onclick="clearHomeTranslator()" id="home-tr-clear-btn" class="hidden htr-chip text-red-300">Temizle</button>
-  </div>
-  <div class="de-kbd-bar" aria-label="Almanca özel harfler">
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ä')">ä</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ö')">ö</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ü')">ü</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ß')">ß</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ä')">Ä</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ö')">Ö</button>
-    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ü')">Ü</button>
-  </div>
-  <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
 </div>
 
     <!-- AKILLI ADAPTİF ÇALIŞMA PLANI (Eksiğe Göre Soru Ağırlığı) -->
@@ -1332,7 +1311,46 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
         <span class="mode-icon">🟩</span>
       </button>
     </div>
+  <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
+<div class="htr-card space-y-2.5">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5">
+      <span class="text-base">🇹🇷</span>
+      <span class="text-xs sm:text-sm font-black text-sky-200">Hızlı Çeviri &amp; Fiil Analizi</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button type="button" id="htr-dir-auto" onclick="setHomeTrDir('auto')" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#0EA5E9] text-white">Oto DE↔TR</button>
+      <button type="button" id="htr-dir-de" onclick="setHomeTrDir('de-tr')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">DE→TR</button>
+      <button type="button" id="htr-dir-tr" onclick="setHomeTrDir('tr-de')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#161B26] text-gray-300">TR→DE</button>
+    </div>
   </div>
+  <div class="flex gap-1.5">
+    <input id="home-tr-input" type="text" placeholder="Almanca veya Türkçe yaz: Ich gehe heute / Bugün okula gidiyorum"
+      onkeydown="if(event.key==='Enter') runHomeTranslator()"
+      class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0D121A] border border-[#2C3E57] text-xs sm:text-sm font-bold text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#38BDF8]">
+    <button type="button" onclick="runHomeTranslator()" class="px-3.5 py-2 rounded-xl bg-[#0EA5E9] border-b-4 border-[#0284C7] text-white font-black text-xs shrink-0 hover:brightness-110">Çevir</button>
+    <button type="button" onclick="speakHomeTranslator()" class="px-2.5 py-2 rounded-xl bg-[#112436] border border-[#1E476E] text-sky-300 font-black text-xs shrink-0 hover:bg-[#17314A]" title="Dinle">🔊</button>
+  </div>
+  <div class="flex items-center gap-1.5 flex-wrap">
+    <button type="button" onclick="tryHomeTrExample('Ich gehe morgen ins Kino')" class="htr-chip">Şimdiki</button>
+    <button type="button" onclick="tryHomeTrExample('Wir sind nach Berlin gefahren')" class="htr-chip">Geçmiş</button>
+    <button type="button" onclick="tryHomeTrExample('Er wird morgen arbeiten')" class="htr-chip">Gelecek</button>
+    <button type="button" onclick="tryHomeTrExample('Du hast das Buch gekauft')" class="htr-chip">Düzenli</button>
+    <button type="button" onclick="clearHomeTranslator()" id="home-tr-clear-btn" class="hidden htr-chip text-red-300">Temizle</button>
+  </div>
+  <div class="de-kbd-bar" aria-label="Almanca özel harfler">
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ä')">ä</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ö')">ö</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ü')">ü</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','ß')">ß</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ä')">Ä</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ö')">Ö</button>
+    <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertDeChar('home-tr-input','Ü')">Ü</button>
+  </div>
+  <div id="home-tr-result" class="hidden space-y-2.5 pt-1"></div>
+</div>
+
+    </div>
 
   <!-- SAĞ SÜTUN: YANLIŞ YAPTIKLARIM (BAĞIMSIZ, KATEGORİ DIŞI) -->
   <aside class="dl-side-right">
@@ -2411,7 +2429,7 @@ const DEFAULT_WORDS = [
 {"id": "d6", "type": "noun", "article": "die", "de": "Verzweiflung", "tr": "umutsuzluk / çaresizlik", "level": "A2"},
 {"id": "d7", "type": "noun", "article": "die", "de": "Luft", "tr": "hava / nefes", "level": "A2"},
 {"id": "d8", "type": "noun", "article": "das", "de": "Geschenk", "tr": "hediye", "level": "A2"},
-{"id": "d9", "type": "adj", "article": "", "de": "seltsam", "tr": "tuhaf, nadir", "level": "A2"},
+{"id": "d9", "type": "adj", "article": "", "de": "seltsam", "tr": "tuhaf, garip", "level": "A2"},
 {"id": "d10", "type": "noun", "article": "die", "de": "Warnung", "tr": "uyarı", "level": "A2"},
 {"id": "d11", "type": "noun", "article": "der", "de": "Zettel", "tr": "not kağıdı", "level": "A2"},
 {"id": "d12", "type": "noun", "article": "die", "de": "Stimme", "tr": "ses", "level": "A2"},
@@ -2519,7 +2537,7 @@ const DEFAULT_WORDS = [
 {"id": "v20", "type": "verb", "article": "", "de": "rufen", "tr": "seslenmek, çağırmak", "aux": "haben", "partizip": "gerufen", "level": "A2"},
 {"id": "v21", "type": "verb", "article": "", "de": "küssen", "tr": "öpmek", "aux": "haben", "partizip": "geküsst", "level": "A2"},
 {"id": "v22", "type": "verb", "article": "", "de": "aufstellen", "tr": "kurmak, dikmek", "aux": "haben", "partizip": "aufgestellt", "level": "A2"},
-{"id": "v23", "type": "verb", "article": "", "de": "verlaufen", "tr": "kaybolmak", "aux": "sein", "partizip": "verlaufen", "level": "A2"},
+{"id": "v23", "type": "verb", "article": "", "de": "sich verlaufen", "tr": "kaybolmak", "aux": "haben", "partizip": "sich verlaufen", "level": "A2"},
 {"id": "v24", "type": "verb", "article": "", "de": "drücken", "tr": "basmak", "aux": "haben", "partizip": "gedrückt", "level": "A2"},
 {"id": "v25", "type": "verb", "article": "", "de": "mitgeben", "tr": "yanına vermek", "aux": "haben", "partizip": "mitgegeben", "level": "A2"},
 {"id": "v26", "type": "verb", "article": "", "de": "glauben", "tr": "inanmak", "aux": "haben", "partizip": "geglaubt", "level": "A2"},
@@ -2606,15 +2624,15 @@ const DEFAULT_WORDS = [
 {"id": "dl_extra_70", "level": "A1", "type": "noun", "article": "der", "de": "Satz", "tr": "cümle", "aux": "", "partizip": ""},
 {"id": "dl_extra_72", "level": "A1", "type": "noun", "article": "der", "de": "Anruf", "tr": "telefon araması", "aux": "", "partizip": ""},
 {"id": "dl_extra_74", "level": "A1", "type": "noun", "article": "das", "de": "Fest", "tr": "kutlama / festival", "aux": "", "partizip": ""},
-{"id": "dl_extra_87", "level": "A1", "type": "verb", "article": "", "de": "besuchen", "tr": "ziyaret etmek", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_92", "level": "A2", "type": "verb", "article": "", "de": "anziehen", "tr": "giymek", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_93", "level": "A2", "type": "verb", "article": "", "de": "ausziehen", "tr": "çıkarmak / taşınmak", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_94", "level": "A2", "type": "verb", "article": "", "de": "spazieren gehen", "tr": "yürüyüşe çıkmak", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_97", "level": "A2", "type": "verb", "article": "", "de": "backen", "tr": "fırında pişirmek", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_99", "level": "A2", "type": "verb", "article": "", "de": "waschen", "tr": "yıkamak", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_100", "level": "A2", "type": "verb", "article": "", "de": "fehlen", "tr": "eksik olmak / özlenmek", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_101", "level": "A2", "type": "verb", "article": "", "de": "gefallen", "tr": "hoşuna gitmek", "aux": "haben", "partizip": ""},
-{"id": "dl_extra_104", "level": "A2", "type": "verb", "article": "", "de": "üben", "tr": "alıştırma yapmak", "aux": "haben", "partizip": ""},
+{"id": "dl_extra_87", "level": "A1", "type": "verb", "article": "", "de": "besuchen", "tr": "ziyaret etmek", "aux": "haben", "partizip": "besucht"},
+{"id": "dl_extra_92", "level": "A2", "type": "verb", "article": "", "de": "anziehen", "tr": "giymek", "aux": "haben", "partizip": "angezogen"},
+{"id": "dl_extra_93", "level": "A2", "type": "verb", "article": "", "de": "ausziehen", "tr": "çıkarmak / taşınmak", "aux": "haben", "partizip": "ausgezogen"},
+{"id": "dl_extra_94", "level": "A2", "type": "verb", "article": "", "de": "spazieren gehen", "tr": "yürüyüşe çıkmak", "aux": "sein", "partizip": "spazieren gegangen"},
+{"id": "dl_extra_97", "level": "A2", "type": "verb", "article": "", "de": "backen", "tr": "fırında pişirmek", "aux": "haben", "partizip": "gebacken"},
+{"id": "dl_extra_99", "level": "A2", "type": "verb", "article": "", "de": "waschen", "tr": "yıkamak", "aux": "haben", "partizip": "gewaschen"},
+{"id": "dl_extra_100", "level": "A2", "type": "verb", "article": "", "de": "fehlen", "tr": "eksik olmak / özlenmek", "aux": "haben", "partizip": "gefehlt"},
+{"id": "dl_extra_101", "level": "A2", "type": "verb", "article": "", "de": "gefallen", "tr": "hoşuna gitmek", "aux": "haben", "partizip": "gefallen"},
+{"id": "dl_extra_104", "level": "A2", "type": "verb", "article": "", "de": "üben", "tr": "alıştırma yapmak", "aux": "haben", "partizip": "geübt"},
 {"id": "dl_extra_108", "level": "A2", "type": "adj", "article": "", "de": "hungrig", "tr": "aç", "aux": "", "partizip": ""},
 {"id": "dl_extra_109", "level": "A2", "type": "adj", "article": "", "de": "durstig", "tr": "susamış", "aux": "", "partizip": ""},
 {"id": "dl_extra_127", "level": "A2", "type": "adverb", "article": "", "de": "oft", "tr": "sık sık", "aux": "", "partizip": ""},
@@ -2640,7 +2658,7 @@ const DEFAULT_WORDS = [
 {"id": "lsn_v6", "level": "A1", "type": "verb", "de": "wollen", "tr": "istemek (kararlı)", "past": "wollte", "note": "Modal fiil — net/hırslı istek"},
 {"id": "lsn_v7", "level": "A1", "type": "verb", "de": "möchten", "tr": "kibarca istemek", "past": "wollte", "note": "Modal fiil — kibar istek (sipariş, rica)"},
 {"id": "lsn_v8", "level": "A1", "type": "verb", "de": "mögen", "tr": "sevmek, hoşlanmak", "past": "mochte", "note": "Örn: Ich mag Käse."},
-{"id": "lsn_v9", "level": "A1", "type": "verb", "de": "radfahren", "tr": "bisiklet sürmek", "past": "ist radgefahren", "note": "Ayrılabilen fiil: Ich fahre Rad."},
+{"id": "lsn_v9", "level": "A1", "type": "verb", "de": "radfahren", "tr": "bisiklet sürmek", "past": "ist Rad gefahren", "note": "Ayrılabilen fiil: Ich fahre Rad."},
 {"id": "lsn_v10", "level": "A1", "type": "verb", "de": "zumachen", "tr": "kapatmak (pencere/kapı)", "past": "hat zugemacht", "note": "Ayrılabilen fiil: Mach bitte die Tür zu!"},
 {"id": "lsn_v11", "level": "A1", "type": "verb", "de": "gratulieren", "tr": "tebrik etmek", "past": "hat gratuliert", "note": "Dativ ile kullanılır: Ich gratuliere dir."},
 {"id": "lsn_v12", "level": "A1", "type": "verb", "de": "lieben", "tr": "sevmek (aşk/çok sevmek)", "past": "hat geliebt"},
@@ -2782,7 +2800,7 @@ tokens: [
 },
 {
 id: 'w4_b9', level: 'A2', tense: 'Perfekt', subject: 'du',
-tr: 'Sen bavulunu zaten boşalttın mı?',
+tr: 'Sen bavulunu boşalttın.',
 explanation: '"auspacken" ayrılabilen fiildir → ausgepackt; "du hast".',
 correctSentence: 'Du hast deinen Koffer ausgepackt.',
 tokens: [
@@ -2941,7 +2959,7 @@ id: 'x_a2_b15',
 level: 'A2',
 tense: 'Perfekt',
 subject: 'du',
-tr: 'Sen randevuyu iptal ettin mi?',
+tr: 'Sen randevuyu iptal ettin.',
 explanation: '"absagen" ayrılabilen bir fiildir: "ge-" araya girer → "abgesagt", "du" ile "hast".',
 correctSentence: 'Du hast den Termin abgesagt.',
 tokens: [
@@ -3128,7 +3146,7 @@ tokens: [
 id: 'b4',
 tense: 'Perfekt',
 subject: 'du',
-tr: 'Sen tren garına zamanında vardın mı?',
+tr: 'Sen tren garına zamanında vardın.',
 explanation: '"ankommen" hareket fiilidir; "du" öznesiyle "bist" kullanılır ve Partizip II "angekommen" sona gider.',
 correctSentence: 'Du bist pünktlich am Bahnhof angekommen.',
 tokens: [
@@ -3248,7 +3266,7 @@ tokens: [
 id: 'b12',
 tense: 'Perfekt',
 subject: 'ich',
-tr: 'Ben bu filmi çok beğendim / öğretmene anlattım.',
+tr: 'Ben hikâyeyi öğretmene anlattım.',
 explanation: '"erzählen" ayrılmayan bir fiildir (er-); başına "ge-" almaz -> "erzählt".',
 correctSentence: 'Ich habe die Geschichte dem Lehrer erzählt.',
 tokens: [
@@ -8565,7 +8583,7 @@ function syncBottomNav(viewName) {
   nav.classList.toggle('hidden', hideOn.includes(viewName));
   let activeKey = 'home';
   if (viewName === 'home') {
-    activeKey = activeHomeTab || 'home';
+    activeKey = 'home';
   } else if (['wordle'].includes(viewName)) {
     activeKey = 'games';
   } else if (['stories', 'listening', 'words', 'roleplay', 'vs'].includes(viewName)) {
