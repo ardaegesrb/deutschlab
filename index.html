@@ -1233,7 +1233,7 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   justify-content: center;
   padding: 16px;
   box-sizing: border-box;
-  background: radial-gradient(circle at top, #14223A 0%, #090E18 58%, #060911 100%) !important;
+  background: radial-gradient(circle at top, #182f24 0%, #0d1411 60%, #090e0c 100%) !important;
   overflow-y: auto;
 }
 #auth-gate-overlay.hidden {
@@ -1243,10 +1243,10 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   width: 100%;
   max-width: 390px;
   border-radius: 24px;
-  background: #111827;
-  border: 2px solid #2A3955;
+  background: #151f1a;
+  border: 1.5px solid #26372f;
   padding: 24px 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
   box-sizing: border-box;
 }
 #auth-gate-overlay .gate-pw-wrap {
@@ -1262,11 +1262,19 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: #9CA3AF;
+  color: #94a89d;
   cursor: pointer;
   padding: 4px;
   font-size: 16px;
   line-height: 1;
+}
+#auth-gate-overlay .gate-eye-btn:hover {
+  color: #ecf4ef;
+}
+#auth-gate-overlay input:focus {
+  border-color: #2e9e60 !important;
+  outline: 2px solid rgba(46, 158, 96, 0.25) !important;
+  outline-offset: 0 !important;
 }
 body.auth-locked {
   overflow: hidden !important;
@@ -1281,6 +1289,148 @@ body.auth-locked > .dl-desktop-grid {
   display: none !important;
 }
 
+
+/* ===== DeutschLab 2.0: complete interface redesign (Dark Emerald-Slate) ===== */
+:root{
+ --dl-bg:#0d1411;--dl-ink:#ecf4ef;--dl-muted:#94a89d;--dl-green:#34a866;
+ --dl-green-dark:#217a48;--dl-line:#26372f;--dl-card:#151f1a;
+ --dl-panel:#151f1a;--dl-panel-2:#1c2923;--dl-accent:#6ee7b7;
+}
+html{scroll-behavior:smooth;background:var(--dl-bg)!important}
+body{background:radial-gradient(circle at top,#14251d 0%,#0d1411 42%,#0b110e 100%) fixed!important;color:var(--dl-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body:before{display:none!important}
+header.sticky{background:rgba(13,20,17,.92)!important;border-bottom:1px solid var(--dl-line)!important;box-shadow:0 4px 20px rgba(0,0,0,.35)!important;backdrop-filter:blur(16px)!important}
+header.sticky *{color:inherit}
+header.sticky .text-gray-100,header.sticky .text-white{color:#ecf4ef!important}
+main{max-width:1160px!important;padding:26px 22px 116px!important}
+#view-home{display:block}
+#view-home:not(.hidden){display:block!important}
+#view-home .dl-side-left,#view-home .dl-side-right{display:none!important}
+#view-home .dl-center-col{width:100%!important;max-width:100%!important;display:flex!important;flex-direction:column!important;gap:22px!important;min-width:0}
+.dl-dashboard-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 -8px;padding:0 2px}
+.dl-dashboard-intro .dl-kicker{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--dl-accent);margin-bottom:7px}
+.dl-dashboard-intro h2{font-size:clamp(25px,4vw,36px);line-height:1.12;font-weight:900;letter-spacing:-.045em;color:#ecf4ef}
+.dl-dashboard-intro p{margin-top:8px;color:#94a89d;font-size:14px;font-weight:550}
+.dl-dashboard-intro .dl-level-note{padding:9px 13px;border:1px solid #26372f;border-radius:14px;background:#151f1a;color:#b7dfd0;font-size:12px;font-weight:800;white-space:nowrap}
+.dl-top-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:16px;align-items:stretch}
+.dl-center-col>.surface-card,.dl-top-grid>.surface-card{background:linear-gradient(135deg,#18241e 0%,#121b17 100%)!important;border:1px solid #26372f!important;border-radius:24px!important;padding:24px!important;box-shadow:0 12px 32px rgba(0,0,0,.32)!important;color:#ecf4ef!important}
+.dl-top-grid .surface-card h1{font-size:clamp(22px,3vw,29px)!important;color:#ecf4ef!important;letter-spacing:-.035em}
+.dl-top-grid .surface-card p{color:#94a89d!important;font-size:13px!important}
+.dl-top-grid .surface-card .text-gray-100,.dl-top-grid .surface-card .text-gray-400{color:#a7bcb0!important}
+.dl-top-grid .surface-card .bg-\[\#122E1E\]{background:#132a1e!important;border-color:#25523b!important;color:#6ee7b7!important}
+.dl-top-grid .level-chip{background:#1b2721!important;border:1px solid #2a3d34!important;color:#a9beb3!important;border-radius:10px!important;padding:7px 11px!important}
+.dl-top-grid .level-chip-active{background:#2e9e60!important;color:#ffffff!important;border-color:#2e9e60!important}
+.dl-top-grid .stat-mini{background:#111915!important;border:1px solid #24352d!important;border-radius:14px!important;padding:12px 8px!important}
+.dl-top-grid .stat-mini div:last-child{color:#94a89d!important}
+.dl-quick-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.dl-cta-card{min-height:150px!important;border-radius:22px!important;padding:19px!important;text-align:left!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;border:1px solid transparent!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.dl-cta-card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 30px rgba(0,0,0,.4)!important}
+.dl-cta-mixed{background:#132a1e!important;border-color:#25523b!important;color:#86efac!important}
+.dl-cta-duel{background:#191e34!important;border-color:#323d69!important;color:#c7d2fe!important}
+.dl-cta-title{font-size:19px!important;font-weight:900!important;letter-spacing:-.025em}
+.dl-cta-sub{font-size:12px!important;line-height:1.45!important;color:#9db8aa!important;max-width:240px}
+.dl-cta-duel .dl-cta-sub{color:#a3aecf!important}
+.dl-cta-eyebrow{font-size:10px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.12em}
+#home-adaptive-strip{background:#112030!important;border:1px solid #244260!important;border-radius:18px!important;padding:15px 17px!important;color:#d7e9ff!important;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#home-adaptive-strip *{color:inherit}
+#home-adaptive-strip button{background:#2876b5!important;color:#ffffff!important;border:0!important;border-radius:12px!important;padding:11px 15px!important;box-shadow:none!important}
+#home-adaptive-strip button:hover{background:#3086cb!important}
+.dl-home-section-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 -11px;padding:0 2px}
+.dl-home-section-label h3{font-size:18px;font-weight:900;letter-spacing:-.025em;color:#ecf4ef}
+.dl-home-section-label span{font-size:12px;color:#8ea398;font-weight:650}
+.home-seg-3{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;background:#111915!important;border:1px solid #24352d!important;border-radius:18px!important;padding:6px!important;position:sticky;top:72px;z-index:12}
+.home-seg-btn{border-radius:13px!important;padding:12px 8px!important;color:#8ea398!important;font-size:13px!important;font-weight:850!important;line-height:1.25!important;transition:all .15s ease!important}
+.home-seg-btn br{display:none}
+.home-seg-btn.home-seg-active{background:#1e2d26!important;color:#6ee7b7!important;box-shadow:0 2px 10px rgba(0,0,0,.3)!important}
+#home-panel-practice,#home-panel-exam,#home-panel-review,#home-panel-games{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#home-panel-practice.hidden,#home-panel-exam.hidden,#home-panel-review.hidden,#home-panel-games.hidden{display:none!important}
+.mode-card{min-height:104px!important;padding:17px 18px!important;border-radius:18px!important;border:1px solid #26372f!important;background:#151f1a!important;box-shadow:0 4px 14px rgba(0,0,0,.22)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;text-align:left!important;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important}
+.mode-card:hover{transform:translateY(-2px)!important;border-color:#3c6e54!important;box-shadow:0 10px 24px rgba(0,0,0,.35)!important}
+.mode-title{font-size:15px!important;font-weight:900!important;color:#edf5f0!important;line-height:1.3!important}
+.mode-sub{font-size:12px!important;color:#93a79c!important;line-height:1.45!important;margin-top:5px!important;font-weight:550!important}
+.mode-icon{width:45px!important;height:45px!important;min-width:45px!important;border-radius:14px!important;background:#1c2923!important;display:grid!important;place-items:center!important;font-size:22px!important}
+#home-panel-practice .mode-card:nth-child(4n+1) .mode-icon{background:rgba(59,130,246,.14)!important}
+#home-panel-practice .mode-card:nth-child(4n+2) .mode-icon{background:rgba(34,197,94,.14)!important}
+#home-panel-practice .mode-card:nth-child(4n+3) .mode-icon{background:rgba(168,85,247,.14)!important}
+#home-panel-practice .mode-card:nth-child(4n) .mode-icon{background:rgba(245,158,11,.14)!important}
+#home-panel-practice .sm\:col-span-2{grid-column:span 1!important}
+#home-panel-exam .mode-card,#home-panel-review .mode-card,#home-panel-games .mode-card{min-height:112px!important}
+#home-panel-games .mode-card{background:#151f1a!important}
+#home-panel-games .mode-title,#home-panel-exam .mode-title,#home-panel-review .mode-title{color:#edf5f0!important}
+.htr-card{background:#151f1a!important;border:1px solid #26372f!important;border-radius:20px!important;padding:18px!important;box-shadow:0 6px 18px rgba(0,0,0,.24)!important}
+#bottom-nav{position:fixed!important;left:50%!important;bottom:14px!important;transform:translateX(-50%)!important;width:min(560px,calc(100% - 24px))!important;background:rgba(15,22,19,.95)!important;border:1px solid #26372f!important;border-radius:22px!important;padding:7px!important;box-shadow:0 14px 40px rgba(0,0,0,.55)!important;backdrop-filter:blur(18px)!important;z-index:80!important}
+#bottom-nav .bn-grid{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
+#bottom-nav .bn-btn{border-radius:15px!important;padding:8px 5px!important;color:#8ea398!important;font-size:10px!important;font-weight:800!important;gap:3px!important}
+#bottom-nav .bn-ico{font-size:19px!important}
+#bottom-nav .bn-btn.bn-active{background:#173225!important;color:#6ee7b7!important}
+.dl-utility-details,.dl-side-details{border:1px solid #26372f;border-radius:18px;background:#151f1a;padding:0 16px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.dl-utility-details summary,.dl-side-details summary{padding:15px 0;cursor:pointer;font-size:13px;font-weight:850;color:#d6e6dd;list-style:none}
+.dl-utility-details summary::-webkit-details-marker,.dl-side-details summary::-webkit-details-marker{display:none}
+.dl-utility-details[open],.dl-side-details[open]{padding-bottom:15px}
+.dl-side-details .dl-side-left,.dl-side-details .dl-side-right{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important}
+.dl-side-details .dl-side-left,.dl-side-details .dl-side-right{background:transparent!important;border:0!important;box-shadow:none!important}
+#view-home .vs-home-banner{border-radius:16px!important}
+#view-home .dl-center-col>.surface-card{color:#ecf4ef!important}
+#view-home .dl-center-col>.surface-card .text-white,#view-home .dl-center-col>.surface-card .text-gray-100{color:#ecf4ef!important}
+#view-home .dl-center-col>.surface-card .text-gray-400{color:#94a89d!important}
+#view-home .dl-center-col>.surface-card .text-xs{line-height:1.5}
+#view-home .dl-center-col>.surface-card .grid.grid-cols-3{gap:9px!important}
+#view-home .dl-center-col>.surface-card .grid.grid-cols-3 .stat-mini{min-width:0}
+#view-home .dl-center-col>.surface-card .grid.grid-cols-3 .stat-mini div:first-child{font-size:21px!important}
+#view-home .dl-center-col>.surface-card .grid.grid-cols-3 .stat-mini div:last-child{font-size:9px!important;letter-spacing:.06em}
+#view-home .dl-dashboard-intro,#view-home .dl-top-grid,#view-home .dl-home-section-label{width:100%}
+#view-home .dl-center-col>.surface-card .flex.items-center.justify-between.gap-4{align-items:flex-start!important}
+#view-home .dl-center-col>.surface-card .flex.items-center.justify-between.gap-4 h1{max-width:500px}
+#view-home .dl-center-col>.surface-card .flex.items-center.justify-between.gap-4 p{max-width:430px}
+#view-home .dl-center-col>.surface-card .text-4xl{font-size:42px!important}
+#view-home .dl-center-col>.surface-card .rounded-2xl{border-radius:14px!important}
+#view-home .dl-center-col>.surface-card .bg-\[\#1A142D\]{background:#221c38!important;border-color:#3d3261!important}
+#view-home .dl-center-col>.surface-card .text-purple-200,#view-home .dl-center-col>.surface-card .text-purple-100{color:#d8ccff!important}
+#view-home .dl-center-col>.surface-card .bg-purple-600{background:#6d4db8!important}
+#view-home .dl-center-col>.surface-card .text-white{color:#ecf4ef!important}
+#view-home .dl-center-col>.surface-card .border-b-4{border-bottom-width:0!important}
+#view-home .dl-center-col>.surface-card button{transition:filter .15s ease,transform .15s ease}
+#view-home .dl-center-col>.surface-card button:hover{filter:brightness(1.06)}
+#view-home .dl-side-details .dl-side-left,#view-home .dl-side-details .dl-side-right{display:block!important;position:static!important;width:100%!important;max-width:none!important}
+#view-home .dl-side-details .dl-side-left,#view-home .dl-side-details .dl-side-right{visibility:visible!important}
+.dl-side-details .dl-side-left,.dl-side-details .dl-side-right{margin:0!important;padding:10px 0!important}
+.dl-side-details .dl-side-left>*,.dl-side-details .dl-side-right>*{max-width:100%!important}
+.dl-side-details .dl-side-left .surface-card,.dl-side-details .dl-side-right .surface-card{background:#111915!important;border:1px solid #24352d!important;border-radius:14px!important}
+#view-home .dl-top-grid>.dl-quick-grid{align-self:stretch}
+#view-home .dl-top-grid>.dl-quick-grid .dl-cta-card{height:100%}
+#view-home .dl-top-grid>.surface-card{min-width:0}
+#view-home .dl-top-grid>.surface-card .flex.items-center.justify-between.gap-2.flex-wrap{align-items:flex-start!important}
+#view-home .dl-top-grid>.surface-card .flex.items-center.justify-between.gap-2.flex-wrap .level-chip{font-size:11px!important}
+#view-home .dl-top-grid>.surface-card .grid.grid-cols-3{margin-top:4px}
+#view-home .dl-home-section-label{scroll-margin-top:100px}
+/* Secondary screens retain their existing exercise logic, with consistent dark surfaces */
+#view-home~section:not(#view-home){color:#ecf4ef}
+section[id^="view-"]:not(#view-home){max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
+section[id^="view-"]:not(#view-home) .surface-card,section[id^="view-"]:not(#view-home) .htr-card{border-radius:20px!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(52,168,102,.45)!important;outline-offset:2px!important}
+@media(max-width:760px){
+ main{padding:18px 14px 108px!important}
+ .dl-dashboard-intro{align-items:flex-start;flex-direction:column;gap:9px}
+ .dl-dashboard-intro .dl-level-note{white-space:normal}
+ .dl-top-grid{grid-template-columns:1fr!important}
+ .dl-quick-grid{grid-template-columns:1fr 1fr!important}
+ .dl-cta-card{min-height:132px!important;padding:15px!important}
+ .dl-cta-title{font-size:16px!important}
+ .dl-cta-sub{font-size:11px!important}
+ #home-panel-practice,#home-panel-exam,#home-panel-review,#home-panel-games{grid-template-columns:1fr!important}
+ .mode-card{min-height:88px!important;padding:14px!important}
+ .mode-title{font-size:14px!important}
+ .home-seg-3{top:64px!important}
+ #home-adaptive-strip{align-items:flex-start!important;flex-direction:column!important}
+ #home-adaptive-strip button{width:100%!important}
+}
+@media(max-width:390px){
+ .dl-quick-grid{grid-template-columns:1fr!important}
+ .dl-cta-card{min-height:112px!important}
+ .home-seg-btn{font-size:11px!important;padding:11px 4px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.mode-card,.dl-cta-card{transition:none!important}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1288,9 +1438,9 @@ body.auth-locked > .dl-desktop-grid {
 <div id="auth-gate-overlay">
   <div class="gate-card space-y-5">
     <div class="text-center space-y-2">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0C2438] border border-[#1E4F7A] text-3xl shadow-lg">🇩🇪</div>
-      <h1 class="text-2xl font-black text-white tracking-tight">DeutschLab <span class="text-sky-400">A1–A2</span></h1>
-      <p class="text-xs font-semibold text-gray-300 leading-relaxed">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#132a1e] border border-[#25523b] text-3xl shadow-lg">🇩🇪</div>
+      <h1 class="text-2xl font-black text-white tracking-tight">DeutschLab <span style="color:#6ee7b7">A1–A2</span></h1>
+      <p class="text-xs font-semibold leading-relaxed" style="color:#94a89d">
         Uygulamaya devam etmek için giriş yap.<br>
         <span class="text-emerald-300">İlk girişte hesabın otomatik oluşturulur</span>; sonraki tüm girişlerde bu şifreyi kullanırsın.
       </p>
@@ -1301,7 +1451,7 @@ body.auth-locked > .dl-desktop-grid {
         <label for="gate-username-input" class="text-[10px] font-black uppercase tracking-wider text-gray-400">Kullanıcı Adı</label>
         <input id="gate-username-input" type="text" placeholder="Örn: Arda" maxlength="32" autocomplete="username"
           onkeydown="if(event.key==='Enter') document.getElementById('gate-password-input')?.focus()"
-          style="width:100%;padding:12px 14px;border-radius:12px;background:#0B111E;border:1px solid #2C3B55;color:#fff;font-weight:700;font-size:14px;box-sizing:border-box;" />
+          style="width:100%;padding:12px 14px;border-radius:12px;background:#101713;border:1px solid #2a3d34;color:#ecf4ef;font-weight:700;font-size:14px;box-sizing:border-box;" />
       </div>
 
       <div class="space-y-1">
@@ -1309,7 +1459,7 @@ body.auth-locked > .dl-desktop-grid {
         <div class="gate-pw-wrap">
           <input id="gate-password-input" type="password" placeholder="En az 4 karakter" maxlength="64" autocomplete="current-password"
             onkeydown="if(event.key==='Enter') gateSubmitLogin()"
-            style="width:100%;padding:12px 42px 12px 14px;border-radius:12px;background:#0B111E;border:1px solid #2C3B55;color:#fff;font-weight:700;font-size:14px;box-sizing:border-box;" />
+            style="width:100%;padding:12px 42px 12px 14px;border-radius:12px;background:#101713;border:1px solid #2a3d34;color:#ecf4ef;font-weight:700;font-size:14px;box-sizing:border-box;" />
           <button type="button" onclick="toggleGatePwVisibility()" class="gate-eye-btn" title="Şifreyi göster/gizle">👁️</button>
         </div>
       </div>
@@ -1317,7 +1467,7 @@ body.auth-locked > .dl-desktop-grid {
       <div id="gate-auth-msg" class="hidden text-[11px] font-bold rounded-xl px-3 py-2 border"></div>
 
       <button id="gate-submit-btn" type="button" onclick="gateSubmitLogin()"
-        class="w-full py-3 rounded-2xl bg-[#0EA5E9] hover:bg-[#38BDF8] border-b-4 border-[#0284C7] text-white font-black text-sm shadow-lg transition active:translate-y-0.5">
+        style="background:#2e9e60;border-bottom:4px solid #1f7244;color:#ffffff;" onmouseover="this.style.background='#34b86f'" onmouseout="this.style.background='#2e9e60'" class="w-full py-3 rounded-2xl font-black text-sm shadow-lg transition active:translate-y-0.5">
         Giriş Yap / Kayıt Ol
       </button>
     </div>
@@ -1562,6 +1712,13 @@ body.auth-locked > .dl-desktop-grid {
         </div>
         <span class="mode-icon">🗂️</span>
       </button>
+      <button onclick="showView('mistakes')" class="mode-card mode-slate">
+        <div class="min-w-0">
+          <div class="mode-title flex items-center gap-2">Yanlış Yaptıklarım <span id="home-mistake-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-[#36171B] border border-[#6E262E] text-red-300">0</span></div>
+          <div class="mode-sub">Yanlış yaptığın soruları tekrar çöz ve pekiştir</div>
+        </div>
+        <span class="mode-icon">🔁</span>
+      </button>
     </div>
 
     <!-- SEKME 2: SINAV (Sadece Sınavlar) -->
@@ -1726,7 +1883,7 @@ body.auth-locked > .dl-desktop-grid {
             <div class="text-[10px] font-bold text-gray-400">Hemen tekrar çöz</div>
           </div>
         </div>
-        <span id="home-mistake-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-[#36171B] border border-[#6E262E] text-red-300">0</span>
+        <span class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-[#36171B] border border-[#6E262E] text-red-300">0</span>
       </div>
       <div id="home-mistakes-preview" class="space-y-1.5 text-[11px] font-bold text-gray-400">Henüz yanlış kayıt yok 🎉</div>
       <button type="button" onclick="showView('mistakes')" class="w-full py-2 rounded-xl bg-[#7F1D1D] border-b-4 border-[#450A0A] text-white font-black text-xs hover:brightness-110">Tüm Yanlışlarımı Aç</button>
@@ -1877,7 +2034,7 @@ Kontrol Et
 <h2 class="text-lg sm:text-xl font-black text-gray-100">A2 Hikâyeler</h2>
 <span class="text-xs font-extrabold text-teal-300 bg-[#0D2B28] border border-[#1A5952] px-2.5 py-1 rounded-xl">Çeviri + Quiz</span>
 </div>
-<div class="surface-card rounded-2xl p-4 text-xs sm:text-sm font-bold text-gray-300 leading-relaxed">
+<div class="surface-card rounded-2xl p-4 text-xs sm:text-sm font-bold leading-relaxed" style="color:#94a89d">
 Bir hikâye seç. Her cümleyi Türkçeye çevirirken <span class="text-teal-300 font-black">bilmediğin kelimenin üstüne dokun</span>: okunuşunu dinleyip anlamını görebilirsin. Hikâye bitince Almanca anlama soruları açılır!
 </div>
 <div class="flex gap-2 flex-wrap">
@@ -2091,7 +2248,7 @@ Devam Et →
   <!-- Firebase kurulum uyarısı (bağlı değilse görünür) -->
   <div id="vs-fb-setup" class="hidden vs-panel space-y-2.5 border-[#6E4D14]" style="border-color:#6E4D14;background:#231D12;">
     <div class="text-xs font-black text-amber-300">Canlı VS için Firebase bağlantısı gerekli (1 kez)</div>
-    <p class="text-[11px] font-semibold text-gray-300 leading-relaxed">
+    <p class="text-[11px] font-semibold leading-relaxed" style="color:#94a89d">
       İki telefondan birbirinize istek göndermek ve aynı 15 soruyu görmek için ücretsiz <strong>Firebase Realtime Database</strong> adresini yapıştırıp kaydet:
     </p>
     <div class="flex gap-1.5">
@@ -5877,7 +6034,7 @@ if (!d) return m.explanation ? `<div class="text-[11px] font-semibold text-gray-
 return `<div class="text-[11px] bg-[#14171E] p-2.5 rounded-xl border border-[#2A303D] space-y-1">` +
 `<div><span class="inline-block px-1.5 py-0.5 rounded bg-[#36171B] border border-[#6E262E] text-[10px] font-black uppercase text-red-300 mr-1">${escapeHtml(d.category)}</span>` +
 `<span class="font-bold text-amber-200">${escapeHtml(d.summary)}</span></div>` +
-`<div class="font-semibold text-gray-300 leading-relaxed"><strong class="text-gray-100">Neden böyle?</strong> ${escapeHtml(d.why)}</div>` +
+`<div class="font-semibold leading-relaxed" style="color:#94a89d"><strong class="text-gray-100">Neden böyle?</strong> ${escapeHtml(d.why)}</div>` +
 `</div>`;
 })()}
 </div>`;
@@ -7348,7 +7505,7 @@ ${item.options.map(opt => `
 else if (goetheTab === 'hoeren') {
 const items = GOETHE_HOEREN.filter(matchesLevel);
 const list = items.length ? items : GOETHE_HOEREN;
-container.innerHTML = `<div class="surface-sub rounded-2xl p-3 text-xs font-bold text-gray-300 leading-relaxed">🎧 Her görevde önce <strong class="text-sky-300">Dinle</strong> butonuna basarak sesli anonsu/diyaloğu dinle, ardından doğru cevabı seç. Metni (transkript) yalnızca cevap verdikten sonra açabilirsin!</div>` + list.map(item => `
+container.innerHTML = `<div class="surface-sub rounded-2xl p-3 text-xs font-bold leading-relaxed" style="color:#94a89d">🎧 Her görevde önce <strong class="text-sky-300">Dinle</strong> butonuna basarak sesli anonsu/diyaloğu dinle, ardından doğru cevabı seç. Metni (transkript) yalnızca cevap verdikten sonra açabilirsin!</div>` + list.map(item => `
 <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3" id="gh-card-${item.id}">
 <div class="flex items-center justify-between gap-2 flex-wrap">
 <div class="flex items-center gap-2">
@@ -8352,7 +8509,7 @@ function buildNoteCardHtml(n) {
       <span class="note-chev">▼</span>
     </button>
     <div class="note-body space-y-3 pt-3">
-      <p class="text-xs sm:text-sm font-semibold text-gray-300 leading-relaxed">${escapeHtml(n.summary)}</p>
+      <p class="text-xs sm:text-sm font-semibold leading-relaxed" style="color:#94a89d">${escapeHtml(n.summary)}</p>
       <div class="note-rule-box space-y-1.5 text-xs font-bold text-sky-100">
         <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">Kural &amp; Formül</div>
         ${(n.formulas || []).map(f => `<div class="leading-snug">• ${escapeHtml(f)}</div>`).join('')}
@@ -15579,5 +15736,69 @@ if (document.readyState === 'loading') {
   <button type="button" class="de-kbd-key" onmousedown="event.preventDefault();insertActiveDeChar('Ü')">Ü</button>
 </div>
 
+<script>
+
+/* DeutschLab dashboard information architecture */
+(function(){
+ function buildDashboard(){
+  const home=document.getElementById('view-home');
+  const center=home&&home.querySelector('.dl-center-col');
+  if(!center||center.dataset.redesigned==='1')return;
+  const children=[...center.children];
+  const welcome=children.find(el=>el.classList.contains('surface-card'));
+  const adaptive=document.getElementById('home-adaptive-strip');
+  const quick=center.querySelector('.dl-quick-grid');
+  const tabs=center.querySelector('.home-seg-3');
+  const translate=center.querySelector('.htr-card');
+  const left=home.querySelector('.dl-side-left');
+  const right=home.querySelector('.dl-side-right');
+  if(!welcome||!tabs||!quick)return;
+  center.dataset.redesigned='1';
+  const intro=document.createElement('div');
+  intro.className='dl-dashboard-intro';
+  intro.innerHTML='<div><div class="dl-kicker">DEUTSCHLAB · A1–A2</div><h2>Almanca öğrenme yolculuğun</h2><p>Bugün küçük bir adım at, her gün biraz daha ilerle.</p></div><div class="dl-level-note">🇩🇪 Goethe öğrenme rotası</div>';
+  center.insertBefore(intro,center.firstChild);
+  const top=document.createElement('div');
+  top.className='dl-top-grid';
+  center.insertBefore(top,welcome);
+  top.appendChild(welcome);
+  top.appendChild(quick);
+  const label=document.createElement('div');
+  label.className='dl-home-section-label';
+  label.innerHTML='<h3>Çalışma alanını seç</h3><span>İstediğin zaman kategori değiştirebilirsin</span>';
+  center.insertBefore(label,tabs);
+  const sideDetails=document.createElement('details');
+  sideDetails.className='dl-side-details';
+  sideDetails.innerHTML='<summary>🏆 Sıralama</summary>';
+  if(left)sideDetails.appendChild(left);
+  center.appendChild(sideDetails);
+  if(translate){
+   const tools=document.createElement('details');
+   tools.className='dl-utility-details';
+   tools.innerHTML='<summary>🌐 Hızlı çeviri ve fiil analiz aracını aç</summary>';
+   tools.appendChild(translate);
+   center.appendChild(tools);
+  }
+  const panels=['practice','exam','review','games'];
+  const names={practice:'Pratik ve öğrenme',exam:'Goethe sınav hazırlığı',review:'Tekrar ve gelişim',games:'Oyunlarla Almanca'};
+  panels.forEach(name=>{
+   const panel=document.getElementById('home-panel-'+name);
+   if(panel)panel.setAttribute('aria-label',names[name]);
+  });
+  const updateHeading=()=>{
+   const active=document.querySelector('.home-seg-btn.home-seg-active');
+   const key=active&&active.getAttribute('data-htab');
+   const h=label.querySelector('h3');
+   if(h&&names[key])h.textContent=names[key];
+  };
+  document.querySelectorAll('[data-htab]').forEach(btn=>btn.addEventListener('click',()=>setTimeout(updateHeading,0)));
+  updateHeading();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildDashboard);
+ else buildDashboard();
+ setTimeout(buildDashboard,250);
+})();
+
+</script>
 </body>
 </html>
