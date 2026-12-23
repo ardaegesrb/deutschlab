@@ -616,7 +616,7 @@ main {
 }
 .home-seg-3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.4rem;
   padding: 0.32rem;
   border-radius: 1rem;
@@ -854,6 +854,144 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   }
 }
 
+
+/* === GÜNLÜK WORDLE (DE) === */
+.wd-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 7px;
+  max-width: 310px;
+  margin: 0 auto;
+}
+.wd-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.wd-tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 2px solid #2A3446;
+  background: #0F1520;
+  color: #F8FAFC;
+  font-size: 1.45rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  user-select: none;
+  transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.wd-tile.wd-filled {
+  border-color: #64748B;
+  transform: scale(1.04);
+}
+.wd-tile.wd-correct {
+  background: #16A34A;
+  border-color: #22C55E;
+  color: #FFFFFF;
+}
+.wd-tile.wd-present {
+  background: #D97706;
+  border-color: #F59E0B;
+  color: #FFFFFF;
+}
+.wd-tile.wd-absent {
+  background: #1E293B;
+  border-color: #334155;
+  color: #94A3B8;
+}
+.wd-kb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.wd-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.wd-key {
+  min-width: 28px;
+  flex: 1 1 0;
+  max-width: 42px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #1E2636;
+  color: #F1F5F9;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+.wd-key:active { transform: scale(0.94); }
+.wd-key-wide { flex: 1.55 1 0; max-width: 68px; font-size: 0.7rem; }
+.wd-key.wd-correct { background: #16A34A; border-color: #22C55E; color: #fff; }
+.wd-key.wd-present { background: #D97706; border-color: #F59E0B; color: #fff; }
+.wd-key.wd-absent { background: #0F172A; border-color: #1E293B; color: #64748B; }
+.wd-conj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 520px) {
+  .wd-conj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.wd-conj-cell {
+  background: #0B111C;
+  border: 1px solid #223047;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+@keyframes wdShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.wd-shake { animation: wdShake 0.32s ease; }
+
+
+/* === ANA SAYFA SABİT VS İSTEK BİLDİRİMİ === */
+.vs-home-banner {
+  border-radius: 1.05rem;
+  border: 1.5px solid #8B5CF6;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.55) 0%, rgba(17, 24, 39, 0.96) 100%);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.22);
+  padding: 0.85rem 0.95rem;
+}
+.vs-home-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.8rem;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+@keyframes vsPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.vs-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #A855F7;
+  display: inline-block;
+  animation: vsPulse 1.4s ease-in-out infinite;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -923,6 +1061,18 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 
   <!-- ORTA SÜTUN: ANA ÇALIŞMA ALANI -->
   <div class="dl-center-col">
+    <!-- SABİT VS / DÜELLO İSTEK BİLDİRİMİ -->
+    <div id="home-vs-invite-banner" class="hidden vs-home-banner space-y-2" role="alert" aria-live="polite">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="vs-live-dot"></span>
+          <span class="text-xs sm:text-sm font-black text-purple-100">⚔️ Gelen Düello İsteği!</span>
+          <span id="home-vs-invite-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-600/40 border border-purple-400/60 text-purple-100">0</span>
+        </div>
+        <button type="button" onclick="showView('vs')" class="text-[10px] font-extrabold text-purple-200 hover:text-white underline">Düello Sayfası →</button>
+      </div>
+      <div id="home-vs-invite-list" class="space-y-1.5"></div>
+    </div>
     <!-- Hoş Geldin Kartı -->
 <div class="surface-card rounded-3xl p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1025,6 +1175,7 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
       <button type="button" onclick="setHomeTab('practice')" data-htab="practice" class="home-seg-btn home-seg-active">🎯<br>Pratik</button>
       <button type="button" onclick="setHomeTab('exam')" data-htab="exam" class="home-seg-btn">🎓<br>Sınav</button>
       <button type="button" onclick="setHomeTab('review')" data-htab="review" class="home-seg-btn">🔁<br>Tekrar</button>
+      <button type="button" onclick="setHomeTab('games')" data-htab="games" class="home-seg-btn">🎮<br>Oyun</button>
     </div>
 
     <!-- SEKME 1: PRATİK (Tüm pratik + Listening + Hikâye & Çeviri + Kelimelerim) -->
@@ -1165,6 +1316,20 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
           <div class="mode-sub">7 günlük grafik ve mod doğruluğu</div>
         </div>
         <span class="mode-icon">📊</span>
+      </button>
+    </div>
+
+    <!-- SEKME 4: OYUN (Günlük Wordle DE) -->
+    <div id="home-panel-games" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="showView('wordle')" class="mode-card mode-emerald">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Günlük Wordle</span>
+            <span id="home-wordle-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#122E1E] border border-[#1F5C38] text-emerald-300">5 Harf</span>
+          </div>
+          <div class="mode-sub">Her gün yeni 5 harfli Almanca kelime</div>
+        </div>
+        <span class="mode-icon">🟩</span>
       </button>
     </div>
   </div>
@@ -1755,6 +1920,35 @@ Ana Sayfa
   </div>
 </section>
 
+
+<!-- GÜNLÜK ALMANCA WORDLE -->
+<section id="view-wordle" class="hidden max-w-xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-extrabold text-xs hover:bg-[#232D40]">← Ana Sayfa</button>
+    <div class="text-center">
+      <div class="text-sm sm:text-base font-black text-gray-100">🟩 Günlük Wordle (DE)</div>
+      <div id="wd-date-label" class="text-[10px] font-bold text-emerald-300">5 Harfli Almanca Kelime</div>
+    </div>
+    <div class="flex items-center gap-1.5 text-[10px] font-black">
+      <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-sky-300" title="Toplam Oyun">🎮 <span id="wd-stat-played">0</span></span>
+      <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-amber-300" title="Seri">🔥 <span id="wd-stat-streak">0</span></span>
+    </div>
+  </div>
+
+  <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="text-center text-[11px] font-bold text-gray-400">
+      6 denemede bugünün 5 harfli Almanca kelimesini bul • <span class="text-emerald-300">Yeşil</span> doğru yer, <span class="text-amber-300">Sarı</span> farklı yer
+    </div>
+
+    <div id="wd-grid" class="wd-grid" aria-label="Wordle oyun tahtası"></div>
+
+    <!-- SONUÇ KARTI (KELİME BİLGİSİ, FİİL ÇEKİMİ & ÖRNEK CÜMLE) -->
+    <div id="wd-result-card" class="hidden rounded-2xl bg-[#0D131F] border border-[#26354F] p-4 space-y-3"></div>
+
+    <div id="wd-keyboard" class="wd-kb" aria-label="Almanca klavye"></div>
+  </div>
+</section>
+
 </main>
 <!-- ALT SABİT NAVİGASYON -->
 <nav id="bottom-nav" aria-label="Alt Menü">
@@ -1891,6 +2085,10 @@ Devam Et
         <button onclick="logoutAccount()" class="px-2.5 py-1 rounded-lg bg-[#2B1416] border border-[#5B272D] text-red-300 font-extrabold text-[11px] hover:bg-[#3A191D]">Çıkış</button>
       </div>
       <div id="account-active-summary" class="grid grid-cols-2 gap-1.5 text-xs font-bold text-gray-200"></div>
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#1F5C38]/60">
+        <div id="fb-sync-status" class="text-[10px] font-bold text-emerald-200/90 truncate">Bulut senkronizasyonu hazır.</div>
+        <button type="button" onclick="if(activeUsername){fbPullUser(activeUsername,true);}" class="px-2 py-1 rounded-lg bg-[#0D1A13] border border-[#1F5C38] text-emerald-300 font-extrabold text-[10px] shrink-0 hover:bg-[#14281D]">🔄 Eşitle</button>
+      </div>
     </div>
 
     <div id="account-saved-list-wrap" class="hidden space-y-2">
@@ -4581,7 +4779,7 @@ activeHomeTab = tab;
 document.querySelectorAll('[data-htab]').forEach(btn => {
 btn.className = btn.getAttribute('data-htab') === tab ? 'home-seg-btn home-seg-active' : 'home-seg-btn';
 });
-['practice', 'exam', 'review'].forEach(t => {
+['practice', 'exam', 'review', 'games'].forEach(t => {
 const p = document.getElementById('home-panel-' + t);
 if (p) p.classList.toggle('hidden', t !== tab);
 });
@@ -4591,7 +4789,7 @@ stopGermanSpeech();
 if (typeof stopSprechenMic === 'function') stopSprechenMic();
 hideFeedbackDrawer();
 if (viewName !== 'mock-exam' && typeof stopMockTimer === 'function') stopMockTimer();
-['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay'].forEach(v => {
+['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay', 'wordle'].forEach(v => {
 const el = document.getElementById(`view-${v}`);
 if (el) el.classList.add('hidden');
 });
@@ -10365,7 +10563,7 @@ function _startVsBgPoll() {
   if (vsState.bgTimer) clearInterval(vsState.bgTimer);
   vsState.bgTimer = setInterval(() => {
     if (getVsBaseUrl() && getMyVsName()) pollVsRooms();
-  }, 12000);
+  }, 6000);
 }
 if (document.readyState === 'loading') {
   window.addEventListener('DOMContentLoaded', _startVsBgPoll);
@@ -10774,7 +10972,11 @@ async function loadLeaderboard() {
     }).join('');
     targets.forEach(el => { el.innerHTML = markup; });
   } catch (e) {
-    targets.forEach(el => { el.innerHTML = 'Sıralama şu an yüklenemedi.'; });
+    const msg = String((e && e.message) || '');
+    const text = (msg.includes('401') || msg.includes('403'))
+      ? `Firebase izin hatası (${msg}): Veritabanı Rules süresi dolmuş olabilir.`
+      : 'Sıralama şu an yüklenemedi.';
+    targets.forEach(el => { el.innerHTML = text; });
   }
 }
 
@@ -11080,7 +11282,7 @@ function sendRoleplayMessage() {
     speakGerman(nextTurn.npc);
   } else {
     _rpState.messages.push({ role: 'fb', warn: false, html: '🎉 <strong>Senaryo tamamlandı!</strong> +25 XP kazandın. Yukarıdan başka bir senaryo seçebilir veya tekrar oynayabilirsin.' });
-    if (typeof awardActivityXp === 'function') awardActivityXp('story', 'A2', 1);
+    if (typeof awardActivityXp === 'function') awardActivityXp('story', 'A1', 'medium', 'Konuşma Simülasyonu');
   }
   renderRoleplayChat();
 }
@@ -11555,6 +11757,521 @@ setTimeout(() => {
     fbPullUser(activeUsername, true);
   }
 }, 250);
+
+
+/* =========================================================
+   GÜNLÜK ALMANCA WORDLE (5 HARFLİ, FİİL ÇEKİMLİ & ÖRNEK CÜMLELİ)
+   ========================================================= */
+const WORDLE_STORAGE_KEY = 'deutschlab_wordle_v1';
+const WORDLE_DE_WORDS = [{"word": "GEHEN", "type": "Fiil", "isVerb": true, "tr": "gitmek, yürümek", "perfekt": "ist gegangen", "conj": {"ich": "gehe", "du": "gehst", "er/sie/es": "geht", "wir": "gehen", "ihr": "geht", "sie/Sie": "gehen"}, "exDe": "Ich gehe jeden Tag zu Fuß zur Arbeit.", "exTr": "Her gün işe yürüyerek gidiyorum."}, {"word": "HABEN", "type": "Fiil", "isVerb": true, "tr": "sahip olmak, -ı/-i olmak", "perfekt": "hat gehabt", "conj": {"ich": "habe", "du": "hast", "er/sie/es": "hat", "wir": "haben", "ihr": "habt", "sie/Sie": "haben"}, "exDe": "Wir haben heute viel Zeit für Deutsch.", "exTr": "Bugün Almanca için çok zamanımız var."}, {"word": "LEBEN", "type": "Fiil", "isVerb": true, "tr": "yaşamak", "perfekt": "hat gelebt", "conj": {"ich": "lebe", "du": "lebst", "er/sie/es": "lebt", "wir": "leben", "ihr": "lebt", "sie/Sie": "leben"}, "exDe": "Meine Tante lebt seit fünf Jahren in Berlin.", "exTr": "Teyzem beş yıldır Berlin'de yaşıyor."}, {"word": "LESEN", "type": "Fiil", "isVerb": true, "tr": "okumak", "perfekt": "hat gelesen", "conj": {"ich": "lese", "du": "liest", "er/sie/es": "liest", "wir": "lesen", "ihr": "lest", "sie/Sie": "lesen"}, "exDe": "Abends lese ich gern ein spannendes Buch.", "exTr": "Akşamları heyecanlı bir kitap okumayı severim."}, {"word": "ESSEN", "type": "Fiil", "isVerb": true, "tr": "yemek yemek", "perfekt": "hat gegessen", "conj": {"ich": "esse", "du": "isst", "er/sie/es": "isst", "wir": "essen", "ihr": "esst", "sie/Sie": "essen"}, "exDe": "Was isst du normalerweise zum Frühstück?", "exTr": "Kahvaltıda normalde ne yersin?"}, {"word": "GEBEN", "type": "Fiil", "isVerb": true, "tr": "vermek", "perfekt": "hat gegeben", "conj": {"ich": "gebe", "du": "gibst", "er/sie/es": "gibt", "wir": "geben", "ihr": "gebt", "sie/Sie": "geben"}, "exDe": "Kannst du mir bitte dein Heft geben?", "exTr": "Bana lütfen defterini verebilir misin?"}, {"word": "SEHEN", "type": "Fiil", "isVerb": true, "tr": "görmek, izlemek", "perfekt": "hat gesehen", "conj": {"ich": "sehe", "du": "siehst", "er/sie/es": "sieht", "wir": "sehen", "ihr": "seht", "sie/Sie": "sehen"}, "exDe": "Siehst du den Zug dort drüben?", "exTr": "Şuradaki treni görüyor musun?"}, {"word": "SAGEN", "type": "Fiil", "isVerb": true, "tr": "söylemek, demek", "perfekt": "hat gesagt", "conj": {"ich": "sage", "du": "sagst", "er/sie/es": "sagt", "wir": "sagen", "ihr": "sagt", "sie/Sie": "sagen"}, "exDe": "Kannst du das bitte noch einmal sagen?", "exTr": "Bunu lütfen bir kez daha söyleyebilir misin?"}, {"word": "HOLEN", "type": "Fiil", "isVerb": true, "tr": "getirmek, gidip almak", "perfekt": "hat geholt", "conj": {"ich": "hole", "du": "holst", "er/sie/es": "holt", "wir": "holen", "ihr": "holt", "sie/Sie": "holen"}, "exDe": "Ich hole kurz frisches Brot vom Bäcker.", "exTr": "Fırından hemen taze ekmek alıp geliyorum."}, {"word": "REDEN", "type": "Fiil", "isVerb": true, "tr": "konuşmak, sohbet etmek", "perfekt": "hat geredet", "conj": {"ich": "rede", "du": "redest", "er/sie/es": "redet", "wir": "reden", "ihr": "redet", "sie/Sie": "reden"}, "exDe": "Wir reden oft über unsere Pläne.", "exTr": "Planlarımız hakkında sık sık konuşuruz."}, {"word": "RUFEN", "type": "Fiil", "isVerb": true, "tr": "çağırmak, seslenmek", "perfekt": "hat gerufen", "conj": {"ich": "rufe", "du": "rufst", "er/sie/es": "ruft", "wir": "rufen", "ihr": "ruft", "sie/Sie": "rufen"}, "exDe": "Die Mutter ruft ihre Kinder zum Essen.", "exTr": "Anne çocuklarını yemeğe çağırıyor."}, {"word": "MALEN", "type": "Fiil", "isVerb": true, "tr": "resim yapmak, boyamak", "perfekt": "hat gemalt", "conj": {"ich": "male", "du": "malst", "er/sie/es": "malt", "wir": "malen", "ihr": "malt", "sie/Sie": "malen"}, "exDe": "Das Kind malt ein großes Haus mit Garten.", "exTr": "Çocuk bahçeli büyük bir ev çiziyor."}, {"word": "BADEN", "type": "Fiil", "isVerb": true, "tr": "banyo yapmak, yüzmek", "perfekt": "hat gebadet", "conj": {"ich": "bade", "du": "badest", "er/sie/es": "badet", "wir": "baden", "ihr": "badet", "sie/Sie": "baden"}, "exDe": "Im Sommer baden wir gern im Meer.", "exTr": "Yazın denizde yüzmeyi severiz."}, {"word": "BAUEN", "type": "Fiil", "isVerb": true, "tr": "inşa etmek, yapmak", "perfekt": "hat gebaut", "conj": {"ich": "baue", "du": "baust", "er/sie/es": "baut", "wir": "bauen", "ihr": "baut", "sie/Sie": "bauen"}, "exDe": "Sie bauen ein neues Haus neben dem Park.", "exTr": "Parkın yanına yeni bir ev inşa ediyorlar."}, {"word": "HÖREN", "type": "Fiil", "isVerb": true, "tr": "duymak, dinlemek", "perfekt": "hat gehört", "conj": {"ich": "höre", "du": "hörst", "er/sie/es": "hört", "wir": "hören", "ihr": "hört", "sie/Sie": "hören"}, "exDe": "Ich höre morgens gern ruhige Musik.", "exTr": "Sabahları sakin müzik dinlemeyi severim."}, {"word": "LÖSEN", "type": "Fiil", "isVerb": true, "tr": "çözmek (sorun/görev)", "perfekt": "hat gelöst", "conj": {"ich": "löse", "du": "löst", "er/sie/es": "löst", "wir": "lösen", "ihr": "löst", "sie/Sie": "lösen"}, "exDe": "Zusammen können wir das Problem lösen.", "exTr": "Birlikte bu sorunu çözebiliriz."}, {"word": "MÖGEN", "type": "Modal Fiil", "isVerb": true, "tr": "sevmek, hoşlanmak", "perfekt": "hat gemocht", "conj": {"ich": "mag", "du": "magst", "er/sie/es": "mag", "wir": "mögen", "ihr": "mögt", "sie/Sie": "mögen"}, "exDe": "Ich mag Kaffee ohne Zucker.", "exTr": "Şekersiz kahveyi severim."}, {"word": "LEGEN", "type": "Fiil", "isVerb": true, "tr": "koymak (yatay)", "perfekt": "hat gelegt", "conj": {"ich": "lege", "du": "legst", "er/sie/es": "legt", "wir": "legen", "ihr": "legt", "sie/Sie": "legen"}, "exDe": "Bitte leg das Buch auf den Tisch.", "exTr": "Lütfen kitabı masanın üzerine koy."}, {"word": "RATEN", "type": "Fiil", "isVerb": true, "tr": "tavsiye etmek, tahmin etmek", "perfekt": "hat geraten", "conj": {"ich": "rate", "du": "rätst", "er/sie/es": "rät", "wir": "raten", "ihr": "ratet", "sie/Sie": "raten"}, "exDe": "Ich rate dir, früh ins Bett zu gehen.", "exTr": "Sana erken yatmanı tavsiye ederim."}, {"word": "LOBEN", "type": "Fiil", "isVerb": true, "tr": "övmek, takdir etmek", "perfekt": "hat gelobt", "conj": {"ich": "lobe", "du": "lobst", "er/sie/es": "lobt", "wir": "loben", "ihr": "lobt", "sie/Sie": "loben"}, "exDe": "Die Lehrerin lobt die guten Ergebnisse.", "exTr": "Öğretmen güzel sonuçları övüyor."}, {"word": "LÜGEN", "type": "Fiil", "isVerb": true, "tr": "yalan söylemek", "perfekt": "hat gelogen", "conj": {"ich": "lüge", "du": "lügst", "er/sie/es": "lügt", "wir": "lügen", "ihr": "lügt", "sie/Sie": "lügen"}, "exDe": "Man soll seinen Freunden nicht lügen.", "exTr": "İnsan arkadaşlarına yalan söylememeli."}, {"word": "HEBEN", "type": "Fiil", "isVerb": true, "tr": "kaldırmak", "perfekt": "hat gehoben", "conj": {"ich": "hebe", "du": "hebst", "er/sie/es": "hebt", "wir": "heben", "ihr": "hebt", "sie/Sie": "heben"}, "exDe": "Er kann die schwere Kiste allein heben.", "exTr": "Ağır kutuyu tek başına kaldırabilir."}, {"word": "NÄHEN", "type": "Fiil", "isVerb": true, "tr": "dikiş dikmek", "perfekt": "hat genäht", "conj": {"ich": "nähe", "du": "nähst", "er/sie/es": "näht", "wir": "nähen", "ihr": "näht", "sie/Sie": "nähen"}, "exDe": "Oma näht einen Knopf an meinen Mantel.", "exTr": "Büyükanne paltoma bir düğme dikiyor."}, {"word": "WAGEN", "type": "Fiil", "isVerb": true, "tr": "cesaret etmek", "perfekt": "hat gewagt", "conj": {"ich": "wage", "du": "wagst", "er/sie/es": "wagt", "wir": "wagen", "ihr": "wagt", "sie/Sie": "wagen"}, "exDe": "Sie wagt endlich einen neuen Anfang.", "exTr": "Sonunda yeni bir başlangıca cesaret ediyor."}, {"word": "TISCH", "type": "İsim (der)", "isVerb": false, "tr": "masa", "exDe": "Der Kaffee steht schon auf dem Tisch.", "exTr": "Kahve çoktan masanın üzerinde duruyor."}, {"word": "STUHL", "type": "İsim (der)", "isVerb": false, "tr": "sandalye", "exDe": "Dieser Stuhl ist sehr bequem.", "exTr": "Bu sandalye çok rahat."}, {"word": "APFEL", "type": "İsim (der)", "isVerb": false, "tr": "elma", "exDe": "Ich esse jeden Morgen einen frischen Apfel.", "exTr": "Her sabah taze bir elma yerim."}, {"word": "LAMPE", "type": "İsim (die)", "isVerb": false, "tr": "lamba", "exDe": "Die Lampe im Wohnzimmer ist sehr hell.", "exTr": "Oturma odasındaki lamba çok parlak."}, {"word": "SONNE", "type": "İsim (die)", "isVerb": false, "tr": "güneş", "exDe": "Heute scheint die Sonne den ganzen Tag.", "exTr": "Bugün güneş bütün gün parlıyor."}, {"word": "REGEN", "type": "İsim (der)", "isVerb": false, "tr": "yağmur", "exDe": "Nimm einen Schirm mit, es gibt Regen.", "exTr": "Yanına şemsiye al, yağmur var."}, {"word": "WOLKE", "type": "İsim (die)", "isVerb": false, "tr": "bulut", "exDe": "Es gibt keine einzige Wolke am Himmel.", "exTr": "Gökyüzünde tek bir bulut bile yok."}, {"word": "BLUME", "type": "İsim (die)", "isVerb": false, "tr": "çiçek", "exDe": "Diese rote Blume riecht wunderbar.", "exTr": "Bu kırmızı çiçek harika kokuyor."}, {"word": "STADT", "type": "İsim (die)", "isVerb": false, "tr": "şehir, kent", "exDe": "Hamburg ist eine schöne Stadt im Norden.", "exTr": "Hamburg kuzeyde güzel bir şehirdir."}, {"word": "MARKT", "type": "İsim (der)", "isVerb": false, "tr": "pazar, çarşı", "exDe": "Auf dem Markt kaufen wir frisches Gemüse.", "exTr": "Pazardan taze sebze alıyoruz."}, {"word": "PREIS", "type": "İsim (der)", "isVerb": false, "tr": "fiyat, ödül", "exDe": "Der Preis für dieses Ticket ist fair.", "exTr": "Bu biletin fiyatı uygun."}, {"word": "HOTEL", "type": "İsim (das)", "isVerb": false, "tr": "otel", "exDe": "Unser Hotel liegt direkt neben dem Bahnhof.", "exTr": "Otelimiz tam tren istasyonunun yanında."}, {"word": "MUSIK", "type": "İsim (die)", "isVerb": false, "tr": "müzik", "exDe": "Ohne Musik macht die Party keinen Spaß.", "exTr": "Müzik olmadan parti eğlenceli olmuyor."}, {"word": "SPORT", "type": "İsim (der)", "isVerb": false, "tr": "spor", "exDe": "Zweimal pro Woche mache ich Sport.", "exTr": "Haftada iki kez spor yaparım."}, {"word": "SPIEL", "type": "İsim (das)", "isVerb": false, "tr": "oyun, maç", "exDe": "Das Spiel beginnt um zwanzig Uhr.", "exTr": "Maç saat yirmide başlıyor."}, {"word": "BRIEF", "type": "İsim (der)", "isVerb": false, "tr": "mektup", "exDe": "Ich habe gestern einen Brief bekommen.", "exTr": "Dün bir mektup aldım."}, {"word": "HANDY", "type": "İsim (das)", "isVerb": false, "tr": "cep telefonu", "exDe": "Mein Handy liegt auf dem Sofa.", "exTr": "Telefonum kanepenin üzerinde duruyor."}, {"word": "TASSE", "type": "İsim (die)", "isVerb": false, "tr": "fincan", "exDe": "Ich trinke eine Tasse heißen Tee.", "exTr": "Bir fincan sıcak çay içiyorum."}, {"word": "GLÜCK", "type": "İsim (das)", "isVerb": false, "tr": "şans, mutluluk", "exDe": "Viel Glück bei der Prüfung morgen!", "exTr": "Yarınki sınavda bol şans!"}, {"word": "TRAUM", "type": "İsim (der)", "isVerb": false, "tr": "rüya, hayal", "exDe": "Ein Studium in München ist mein Traum.", "exTr": "Münih'te okumak benim hayalim."}, {"word": "NACHT", "type": "İsim (die)", "isVerb": false, "tr": "gece", "exDe": "In der Nacht ist die Straße ganz ruhig.", "exTr": "Geceleyin sokak tamamen sakin."}, {"word": "ABEND", "type": "İsim (der)", "isVerb": false, "tr": "akşam", "exDe": "Heute Abend gehen wir ins Kino.", "exTr": "Bu akşam sinemaya gidiyoruz."}, {"word": "WOCHE", "type": "İsim (die)", "isVerb": false, "tr": "hafta", "exDe": "Nächste Woche habe ich endlich Urlaub.", "exTr": "Gelecek hafta sonunda tatilim var."}, {"word": "MONAT", "type": "İsim (der)", "isVerb": false, "tr": "ay", "exDe": "Ein Monat hat meistens dreißig Tage.", "exTr": "Bir ay genellikle otuz gün sürer."}, {"word": "BERUF", "type": "İsim (der)", "isVerb": false, "tr": "meslek", "exDe": "Was sind Sie von Beruf?", "exTr": "Mesleğiniz nedir?"}, {"word": "FIRMA", "type": "İsim (die)", "isVerb": false, "tr": "şirket, firma", "exDe": "Er arbeitet bei einer großen Firma.", "exTr": "Büyük bir şirkette çalışıyor."}, {"word": "KLEIN", "type": "Sıfat", "isVerb": false, "tr": "küçük", "exDe": "Die Wohnung ist klein, aber sehr gemütlich.", "exTr": "Daire küçük ama çok şirin."}, {"word": "STARK", "type": "Sıfat", "isVerb": false, "tr": "güçlü, sert", "exDe": "Dieser Kaffee ist mir ein bisschen zu stark.", "exTr": "Bu kahve bana biraz fazla sert."}, {"word": "TEUER", "type": "Sıfat", "isVerb": false, "tr": "pahalı", "exDe": "Die Schuhe sind leider zu teuer.", "exTr": "Ayakkabılar maalesef çok pahalı."}, {"word": "LEISE", "type": "Sıfat", "isVerb": false, "tr": "sessiz, alçak sesli", "exDe": "Sei bitte leise, das Baby schläft.", "exTr": "Lütfen sessiz ol, bebek uyuyor."}, {"word": "HEUTE", "type": "Zarf", "isVerb": false, "tr": "bugün", "exDe": "Heute lerne ich fünf neue Wörter.", "exTr": "Bugün beş yeni kelime öğreniyorum."}, {"word": "JETZT", "type": "Zarf", "isVerb": false, "tr": "şimdi", "exDe": "Ich muss jetzt leider losgehen.", "exTr": "Maalesef şimdi çıkmam gerekiyor."}, {"word": "IMMER", "type": "Zarf", "isVerb": false, "tr": "her zaman, daima", "exDe": "Sie kommt immer pünktlich zum Unterricht.", "exTr": "Derse her zaman vaktinde gelir."}, {"word": "UNTEN", "type": "Zarf", "isVerb": false, "tr": "aşağıda", "exDe": "Dein Fahrrad steht unten vor der Tür.", "exTr": "Bisikletin aşağıda kapının önünde."}, {"word": "SCHÖN", "type": "Sıfat", "isVerb": false, "tr": "güzel, hoş", "exDe": "Wir hatten gestern einen sehr schönen Tag.", "exTr": "Dün çok güzel bir gün geçirdik."}, {"word": "BLOND", "type": "Sıfat", "isVerb": false, "tr": "sarışın", "exDe": "Meine Schwester hat blonde Haare.", "exTr": "Kız kardeşimin sarı saçları var."}, {"word": "BREIT", "type": "Sıfat", "isVerb": false, "tr": "geniş", "exDe": "Die Straße ist hier sehr breit.", "exTr": "Cadde burada çok geniş."}, {"word": "GLATT", "type": "Sıfat", "isVerb": false, "tr": "kaygan, düz", "exDe": "Vorsicht, im Winter ist der Weg oft glatt!", "exTr": "Dikkat, kışın yol sık sık kaygan olur!"}, {"word": "KRAFT", "type": "İsim (die)", "isVerb": false, "tr": "güç, kuvvet", "exDe": "Nach der Pause habe ich wieder Kraft.", "exTr": "Moladan sonra tekrar gücüm var."}, {"word": "VOGEL", "type": "İsim (der)", "isVerb": false, "tr": "kuş", "exDe": "Ein kleiner Vogel singt auf dem Baum.", "exTr": "Küçük bir kuş ağacın üstünde şarkı söylüyor."}, {"word": "KATZE", "type": "İsim (die)", "isVerb": false, "tr": "kedi", "exDe": "Unsere Katze schläft den ganzen Nachmittag.", "exTr": "Kedimiz bütün öğleden sonra uyuyor."}, {"word": "PFERD", "type": "İsim (das)", "isVerb": false, "tr": "at", "exDe": "Das Pferd läuft schnell über die Wiese.", "exTr": "At çayırda hızlıca koşuyor."}, {"word": "FISCH", "type": "İsim (der)", "isVerb": false, "tr": "balık", "exDe": "Freitags essen wir oft Fisch mit Reis.", "exTr": "Cumaları sık sık pilavlı balık yeriz."}, {"word": "MILCH", "type": "İsim (die)", "isVerb": false, "tr": "süt", "exDe": "Möchtest du deinen Kaffee mit Milch?", "exTr": "Kahveni sütlü mü istersin?"}, {"word": "HONIG", "type": "İsim (der)", "isVerb": false, "tr": "bal", "exDe": "Zum Tee nehme ich einen Löffel Honig.", "exTr": "Çaya bir kaşık bal alırım."}, {"word": "SALAT", "type": "İsim (der)", "isVerb": false, "tr": "salata", "exDe": "Ich bestelle einen großen Salat ohne Zwiebeln.", "exTr": "Soğansız büyük bir salata sipariş ediyorum."}, {"word": "SUPPE", "type": "İsim (die)", "isVerb": false, "tr": "çorba", "exDe": "Die warme Suppe schmeckt heute besonders gut.", "exTr": "Sıcak çorba bugün özellikle çok güzel."}, {"word": "NUDEL", "type": "İsim (die)", "isVerb": false, "tr": "makarna, erişte", "exDe": "Die Kinder essen am liebsten Nudeln.", "exTr": "Çocuklar en çok makarna yemeyi sever."}, {"word": "PIZZA", "type": "İsim (die)", "isVerb": false, "tr": "pizza", "exDe": "Am Freitagabend backen wir selbst Pizza.", "exTr": "Cuma akşamı kendimiz pizza pişiriyoruz."}, {"word": "JACKE", "type": "İsim (die)", "isVerb": false, "tr": "ceket, mont", "exDe": "Es ist kalt, zieh deine warme Jacke an!", "exTr": "Hava soğuk, sıcak ceketini giy!"}, {"word": "MÜTZE", "type": "İsim (die)", "isVerb": false, "tr": "bere, şapka", "exDe": "Im Winter trage ich immer eine Mütze.", "exTr": "Kışın her zaman bere takarım."}, {"word": "KREIS", "type": "İsim (der)", "isVerb": false, "tr": "daire, çember", "exDe": "Bitte setzt euch in einen Kreis.", "exTr": "Lütfen bir daire şeklinde oturun."}, {"word": "PLATZ", "type": "İsim (der)", "isVerb": false, "tr": "yer, meydan", "exDe": "Ist dieser Platz noch frei?", "exTr": "Bu yer hâlâ boş mu?"}, {"word": "PUNKT", "type": "İsim (der)", "isVerb": false, "tr": "nokta, puan", "exDe": "Ich komme Punkt acht Uhr.", "exTr": "Tam saat sekizde geliyorum."}, {"word": "GRUND", "type": "İsim (der)", "isVerb": false, "tr": "sebep, neden", "exDe": "Das ist ein guter Grund zum Feiern.", "exTr": "Bu kutlamak için iyi bir sebep."}, {"word": "PAUSE", "type": "İsim (die)", "isVerb": false, "tr": "mola, teneffüs", "exDe": "Um elf Uhr machen wir eine kurze Pause.", "exTr": "Saat on birde kısa bir mola veriyoruz."}, {"word": "STOFF", "type": "İsim (der)", "isVerb": false, "tr": "kumaş, konu/madde", "exDe": "Wir haben heute viel Stoff wiederholt.", "exTr": "Bugün çok fazla konu tekrar ettik."}, {"word": "STERN", "type": "İsim (der)", "isVerb": false, "tr": "yıldız", "exDe": "Heute Nacht sieht man viele Sterne.", "exTr": "Bu gece çok sayıda yıldız görünüyor."}, {"word": "WÄNDE", "type": "İsim (çoğul, die)", "isVerb": false, "tr": "duvarlar", "exDe": "Die Wände im Zimmer sind weiß gestrichen.", "exTr": "Odadaki duvarlar beyaza boyanmış."}, {"word": "KÜCHE", "type": "İsim (die)", "isVerb": false, "tr": "mutfak", "exDe": "Wir sitzen gern zusammen in der Küche.", "exTr": "Mutfakta birlikte oturmayı severiz."}, {"word": "BLICK", "type": "İsim (der)", "isVerb": false, "tr": "bakış, manzara", "exDe": "Vom Balkon hat man einen tollen Blick.", "exTr": "Balkondan harika bir manzara var."}, {"word": "STÜCK", "type": "İsim (das)", "isVerb": false, "tr": "parça, dilim", "exDe": "Ich hätte gern ein Stück Kuchen.", "exTr": "Bir dilim pasta rica ediyorum."}, {"word": "FROHE", "type": "Sıfat", "isVerb": false, "tr": "mutlu, neşeli", "exDe": "Ich wünsche dir frohe Feiertage!", "exTr": "Sana mutlu bayramlar dilerim!"}, {"word": "WEICH", "type": "Sıfat", "isVerb": false, "tr": "yumuşak", "exDe": "Das neue Kissen ist wunderbar weich.", "exTr": "Yeni yastık harika derecede yumuşak."}, {"word": "BLASS", "type": "Sıfat", "isVerb": false, "tr": "solgun, soluk", "exDe": "Du siehst heute ein wenig blass aus.", "exTr": "Bugün biraz solgun görünüyorsun."}, {"word": "DICHT", "type": "Sıfat", "isVerb": false, "tr": "yoğun, sık", "exDe": "Der Nebel ist heute Morgen sehr dicht.", "exTr": "Bu sabah sis çok yoğun."}];
+
+let _wdTimer = null;
+
+function _wdTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function _wdUpperDe(s) {
+  return String(s || '').replace(/ß/g, 'ẞ').toUpperCase();
+}
+
+function _wdDisplayChar(ch) {
+  return ch === 'ẞ' ? 'ß' : ch;
+}
+
+function _wdHashDay(dayStr) {
+  let h = 2166136261;
+  for (let i = 0; i < dayStr.length; i++) {
+    h ^= dayStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0);
+}
+
+function getDailyWordleEntry() {
+  const dayKey = _wdTodayKey();
+  const idx = _wdHashDay('DL_DE_WORDLE_' + dayKey) % WORDLE_DE_WORDS.length;
+  return { dayKey, idx, item: WORDLE_DE_WORDS[idx], target: _wdUpperDe(WORDLE_DE_WORDS[idx].word) };
+}
+
+function loadWordleState() {
+  const { dayKey } = getDailyWordleEntry();
+  const saved = safeParseJSON(safeStorageGet(WORDLE_STORAGE_KEY), null);
+  const defStats = { played: 0, won: 0, streak: 0, maxStreak: 0, lastWinDay: null };
+  if (saved && saved.dayKey === dayKey) {
+    return {
+      dayKey,
+      guesses: Array.isArray(saved.guesses) ? saved.guesses.slice(0, 6) : [],
+      current: String(saved.current || '').slice(0, 5),
+      status: saved.status || 'playing', // 'playing' | 'won' | 'lost'
+      stats: { ...defStats, ...(saved.stats || {}) }
+    };
+  }
+  return {
+    dayKey,
+    guesses: [],
+    current: '',
+    status: 'playing',
+    stats: { ...defStats, ...((saved && saved.stats) || {}) }
+  };
+}
+
+let _wdState = null;
+
+function saveWordleState() {
+  if (!_wdState) return;
+  safeStorageSet(WORDLE_STORAGE_KEY, JSON.stringify(_wdState));
+  updateHomeWordleBadge();
+}
+
+function _wdScoreGuess(guess, target) {
+  const res = ['absent', 'absent', 'absent', 'absent', 'absent'];
+  const gArr = Array.from(guess);
+  const tArr = Array.from(target);
+  const counts = {};
+  tArr.forEach(ch => { counts[ch] = (counts[ch] || 0) + 1; });
+  for (let i = 0; i < 5; i++) {
+    if (gArr[i] === tArr[i]) {
+      res[i] = 'correct';
+      counts[gArr[i]]--;
+    }
+  }
+  for (let i = 0; i < 5; i++) {
+    if (res[i] !== 'correct' && counts[gArr[i]] > 0) {
+      res[i] = 'present';
+      counts[gArr[i]]--;
+    }
+  }
+  return res;
+}
+
+function updateHomeWordleBadge() {
+  const el = document.getElementById('home-wordle-badge');
+  if (!el) return;
+  const st = _wdState && _wdState.dayKey === _wdTodayKey() ? _wdState : loadWordleState();
+  if (st.status === 'won') {
+    el.textContent = `Çözüldü ${st.guesses.length}/6 ✓`;
+    el.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-[#122E1E] border border-[#22C55E] text-emerald-300';
+  } else if (st.status === 'lost') {
+    el.textContent = 'Yarın Yeni';
+    el.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2E1E12] border border-[#F59E0B] text-amber-300';
+  } else if (st.guesses.length > 0) {
+    el.textContent = `${st.guesses.length}/6 Deneme`;
+    el.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-[#11273A] border border-[#38BDF8] text-sky-300';
+  } else {
+    el.textContent = '5 Harf';
+    el.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-[#122E1E] border border-[#1F5C38] text-emerald-300';
+  }
+}
+
+function _wdCountdownText() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const diff = Math.max(0, Math.floor((next - now) / 1000));
+  const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+  const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+  const s = String(diff % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function renderWordleResult() {
+  const card = document.getElementById('wd-result-card');
+  if (!card || !_wdState) return;
+  if (_wdState.status === 'playing') {
+    card.classList.add('hidden');
+    card.innerHTML = '';
+    if (_wdTimer) { clearInterval(_wdTimer); _wdTimer = null; }
+    return;
+  }
+
+  const { item, dayKey } = getDailyWordleEntry();
+  const won = _wdState.status === 'won';
+  const conjHtml = item.isVerb && item.conj ? `
+    <div class="space-y-1.5 pt-1">
+      <div class="text-[11px] font-black uppercase tracking-wider text-sky-300">Fiil Çekimleri (Präsens)</div>
+      <div class="wd-conj-grid">
+        ${Object.entries(item.conj).map(([subj, form]) =>
+          `<div class="wd-conj-cell"><span class="text-gray-400 font-bold">${escapeHtml(subj)}</span> <span class="text-gray-100 font-black">${escapeHtml(form)}</span></div>`
+        ).join('')}
+      </div>
+      ${item.perfekt ? `<div class="text-[11px] font-bold text-indigo-300 pt-0.5">Perfekt: <span class="font-black text-indigo-200">${escapeHtml(item.perfekt)}</span></div>` : ''}
+    </div>` : '';
+
+  const displayWord = item.isVerb ? item.word.toLowerCase() : (item.type.startsWith('İsim') ? item.word[0] + item.word.slice(1).toLowerCase() : item.word.toLowerCase());
+
+  card.classList.remove('hidden');
+  card.innerHTML = `
+    <div class="flex items-start justify-between gap-2 flex-wrap">
+      <div>
+        <div class="text-xs font-black ${won ? 'text-emerald-300' : 'text-amber-300'}">
+          ${won ? `🎉 Tebrikler! ${_wdState.guesses.length}/6 denemede buldun!` : 'Bu sefer olmadı — yarın yeni kelime!'}
+        </div>
+        <div class="flex items-center gap-2 mt-1 flex-wrap">
+          <span class="text-xl font-black text-white tracking-wide">${escapeHtml(displayWord)}</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#162235] border border-[#2B3F5E] text-sky-200">${escapeHtml(item.type)}</span>
+          <button type="button" onclick="speakGerman('${escapeHtml(displayWord)}')" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#122922] border border-[#1F5442] text-emerald-300">🔊 Dinle</button>
+        </div>
+        <div class="text-sm font-extrabold text-emerald-300 mt-1">Türkçesi: ${escapeHtml(item.tr)}</div>
+      </div>
+      <button type="button" onclick="copyWordleResult()" class="px-2.5 py-1.5 rounded-xl bg-[#1A2436] border border-[#2E405C] text-[11px] font-extrabold text-sky-200 hover:bg-[#23314A]">📋 Paylaş</button>
+    </div>
+
+    ${conjHtml}
+
+    <div class="rounded-xl bg-[#101929] border border-[#22324A] p-3 space-y-1">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Örnek Cümle</div>
+        <button type="button" onclick="speakGerman('${escapeHtml(item.exDe).replace(/'/g, "\\'")}')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#122922] border border-[#1F5442] text-emerald-300">🔊 Dinle</button>
+      </div>
+      <div class="text-xs sm:text-sm font-extrabold text-gray-100">${escapeHtml(item.exDe)}</div>
+      <div class="text-[11px] font-semibold text-gray-400">${escapeHtml(item.exTr)}</div>
+    </div>
+
+    <div class="text-center text-[11px] font-bold text-gray-400 pt-1">
+      Yeni kelimeye kalan süre: <span id="wd-countdown" class="font-black text-sky-300">${_wdCountdownText()}</span> • #${escapeHtml(dayKey)}
+    </div>
+  `;
+
+  if (_wdTimer) clearInterval(_wdTimer);
+  _wdTimer = setInterval(() => {
+    const el = document.getElementById('wd-countdown');
+    if (!el) { clearInterval(_wdTimer); _wdTimer = null; return; }
+    el.textContent = _wdCountdownText();
+  }, 1000);
+}
+
+function copyWordleResult() {
+  if (!_wdState) return;
+  const { dayKey, target } = getDailyWordleEntry();
+  const rows = _wdState.guesses.map(g =>
+    _wdScoreGuess(g, target).map(st => st === 'correct' ? '🟩' : (st === 'present' ? '🟨' : '⬛')).join('')
+  ).join('\n');
+  const txt = `DeutschLab Wordle ${dayKey} (${_wdState.status === 'won' ? _wdState.guesses.length : 'X'}/6)\n${rows}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Sonuç kopyalandı! 📋')).catch(() => showToast('Kopyalanamadı.'));
+  } else {
+    showToast('Kopyalama desteklenmiyor.');
+  }
+}
+
+function renderWordleView() {
+  if (!_wdState || _wdState.dayKey !== _wdTodayKey()) _wdState = loadWordleState();
+  const { dayKey, target } = getDailyWordleEntry();
+  const dateLbl = document.getElementById('wd-date-label');
+  if (dateLbl) dateLbl.textContent = `Günlük 5 Harf • ${dayKey}`;
+  const playedEl = document.getElementById('wd-stat-played');
+  const streakEl = document.getElementById('wd-stat-streak');
+  if (playedEl) playedEl.textContent = String(_wdState.stats.played || 0);
+  if (streakEl) streakEl.textContent = String(_wdState.stats.streak || 0);
+
+  const grid = document.getElementById('wd-grid');
+  if (grid) {
+    const rowsHtml = [];
+    for (let r = 0; r < 6; r++) {
+      let rowClass = 'wd-row';
+      let tilesHtml = '';
+      if (r < _wdState.guesses.length) {
+        const g = _wdState.guesses[r];
+        const scores = _wdScoreGuess(g, target);
+        const gArr = Array.from(g);
+        for (let c = 0; c < 5; c++) {
+          tilesHtml += `<div class="wd-tile wd-${scores[c]}">${escapeHtml(_wdDisplayChar(gArr[c] || ''))}</div>`;
+        }
+      } else if (r === _wdState.guesses.length && _wdState.status === 'playing') {
+        rowClass = 'wd-row wd-active-row';
+        const cArr = Array.from(_wdState.current);
+        for (let c = 0; c < 5; c++) {
+          const ch = cArr[c] || '';
+          tilesHtml += `<div class="wd-tile ${ch ? 'wd-filled' : ''}">${escapeHtml(_wdDisplayChar(ch))}</div>`;
+        }
+      } else {
+        for (let c = 0; c < 5; c++) {
+          tilesHtml += `<div class="wd-tile"></div>`;
+        }
+      }
+      rowsHtml.push(`<div class="${rowClass}">${tilesHtml}</div>`);
+    }
+    grid.innerHTML = rowsHtml.join('');
+  }
+
+  // Klavye harf renklerini hesapla (correct > present > absent)
+  const keyRank = {};
+  const rankVal = { absent: 1, present: 2, correct: 3 };
+  _wdState.guesses.forEach(g => {
+    const scores = _wdScoreGuess(g, target);
+    const gArr = Array.from(g);
+    for (let i = 0; i < 5; i++) {
+      const ch = gArr[i];
+      const st = scores[i];
+      if (!keyRank[ch] || rankVal[st] > rankVal[keyRank[ch]]) keyRank[ch] = st;
+    }
+  });
+
+  const kbRows = [
+    ['Q','W','E','R','T','Z','U','I','O','P','Ü'],
+    ['A','S','D','F','G','H','J','K','L','Ö','Ä'],
+    ['ENTER','Y','X','C','V','B','N','M','ẞ','BACK']
+  ];
+  const kb = document.getElementById('wd-keyboard');
+  if (kb) {
+    kb.innerHTML = kbRows.map(row =>
+      `<div class="wd-kb-row">${row.map(k => {
+        if (k === 'ENTER') return `<button type="button" class="wd-key wd-key-wide text-emerald-300" onclick="wordleKeyPress('ENTER')">GİR</button>`;
+        if (k === 'BACK') return `<button type="button" class="wd-key wd-key-wide text-amber-300" onclick="wordleKeyPress('BACK')">⌫</button>`;
+        const cls = keyRank[k] ? `wd-${keyRank[k]}` : '';
+        return `<button type="button" class="wd-key ${cls}" onclick="wordleKeyPress('${k}')">${_wdDisplayChar(k)}</button>`;
+      }).join('')}</div>`
+    ).join('');
+  }
+
+  renderWordleResult();
+  updateHomeWordleBadge();
+}
+
+function wordleKeyPress(key) {
+  if (!_wdState || _wdState.dayKey !== _wdTodayKey()) _wdState = loadWordleState();
+  if (_wdState.status !== 'playing') return;
+
+  if (key === 'BACK') {
+    _wdState.current = Array.from(_wdState.current).slice(0, -1).join('');
+    renderWordleView();
+    return;
+  }
+
+  if (key === 'ENTER') {
+    const len = Array.from(_wdState.current).length;
+    if (len < 5) {
+      const row = document.querySelector('#wd-grid .wd-active-row');
+      if (row) {
+        row.classList.remove('wd-shake');
+        void row.offsetWidth;
+        row.classList.add('wd-shake');
+      }
+      showToast('Lütfen 5 harfli bir kelime yaz.');
+      return;
+    }
+    const { target, dayKey, item } = getDailyWordleEntry();
+    const guess = _wdUpperDe(_wdState.current);
+    _wdState.guesses.push(guess);
+    _wdState.current = '';
+
+    if (guess === target) {
+      _wdState.status = 'won';
+      _wdState.stats.played = (_wdState.stats.played || 0) + 1;
+      _wdState.stats.won = (_wdState.stats.won || 0) + 1;
+      const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
+      const yKey = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, '0')}-${String(yDate.getDate()).padStart(2, '0')}`;
+      _wdState.stats.streak = (_wdState.stats.lastWinDay === yKey) ? ((_wdState.stats.streak || 0) + 1) : 1;
+      _wdState.stats.maxStreak = Math.max(_wdState.stats.maxStreak || 0, _wdState.stats.streak);
+      _wdState.stats.lastWinDay = dayKey;
+      const xpGain = Math.max(20, 55 - (_wdState.guesses.length * 5));
+      if (typeof stats !== 'undefined') {
+        stats.xp = (Number(stats.xp) || 0) + xpGain;
+        if (typeof saveStats === 'function') saveStats();
+        if (typeof updateStatsUI === 'function') updateStatsUI();
+      }
+      showToast(`🎉 Doğru! +${xpGain} Puan • ${item.tr}`);
+      if (typeof loadLeaderboard === 'function') setTimeout(loadLeaderboard, 900);
+    } else if (_wdState.guesses.length >= 6) {
+      _wdState.status = 'lost';
+      _wdState.stats.played = (_wdState.stats.played || 0) + 1;
+      _wdState.stats.streak = 0;
+      showToast(`Bugünün kelimesi: ${item.word} (${item.tr})`);
+    }
+
+    saveWordleState();
+    renderWordleView();
+    return;
+  }
+
+  const normalized = _wdUpperDe(key);
+  if (Array.from(_wdState.current).length < 5 && /^[A-ZÄÖÜẞ]$/.test(normalized)) {
+    _wdState.current += normalized;
+    renderWordleView();
+  }
+}
+
+// Fiziksel klavye desteği (sadece Wordle açıkken)
+document.addEventListener('keydown', (e) => {
+  const v = document.getElementById('view-wordle');
+  if (!v || v.classList.contains('hidden')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea') return;
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    wordleKeyPress('ENTER');
+  } else if (e.key === 'Backspace') {
+    e.preventDefault();
+    wordleKeyPress('BACK');
+  } else if (e.key.length === 1 && /^[a-zA-ZäöüÄÖÜßẞ]$/.test(e.key)) {
+    wordleKeyPress(e.key);
+  }
+});
+
+// showView kancası: wordle açılınca tahtayı çiz
+const _origShowViewWd = showView;
+showView = function(viewName) {
+  _origShowViewWd(viewName);
+  if (viewName === 'wordle') renderWordleView();
+  if (viewName === 'home') updateHomeWordleBadge();
+};
+
+setTimeout(updateHomeWordleBadge, 150);
+
+
+/* =========================================================
+   VS / DÜELLO ARKA PLAN KONTROLÜ & ANA SAYFA SABİT BİLDİRİMİ
+   ========================================================= */
+let _vsPollInFlight = false;
+let _vsNotifiedIds = new Set();
+
+function renderHomeVsBanner(incoming) {
+  const banner = document.getElementById('home-vs-invite-banner');
+  const listEl = document.getElementById('home-vs-invite-list');
+  const cntEl = document.getElementById('home-vs-invite-count');
+  const items = Array.isArray(incoming) ? incoming : [];
+
+  if (cntEl) cntEl.textContent = String(items.length);
+  if (!banner || !listEl) return;
+
+  if (items.length === 0) {
+    banner.classList.add('hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  banner.classList.remove('hidden');
+  listEl.innerHTML = items.map(r => {
+    const qCount = Array.isArray(r.questions) ? r.questions.length : 15;
+    const rid = escapeHtml(String(r.id || ''));
+    return `<div class="vs-home-banner-row">
+      <div class="min-w-0">
+        <div class="text-xs sm:text-[13px] font-black text-white truncate">@${escapeHtml(r.from)} sana düello gönderdi!</div>
+        <div class="text-[10px] font-bold text-purple-200/80">${qCount} soruluk canlı yarışma • Kabul veya reddetmeden kapanmaz</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="acceptVsFromHome('${rid}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-black text-[11px]">⚔️ Kabul Et</button>
+        <button type="button" onclick="declineVsChallenge('${rid}')" class="px-2.5 py-1.5 rounded-xl bg-[#2B1416] hover:bg-[#3A1B1F] border border-[#6E262E] text-red-200 font-black text-[11px]">Reddet</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function acceptVsFromHome(roomId) {
+  const me = getMyVsName();
+  if (!me) { openAccountModal(); return; }
+  showView('vs');
+  await acceptVsChallenge(roomId);
+}
+
+async function pollVsRooms() {
+  if (_vsPollInFlight) return;
+  const base = getVsBaseUrl();
+  const me = getMyVsName();
+  if (!base) return;
+
+  _vsPollInFlight = true;
+  try {
+    const raw = await vsFetchJson('deutschlab_vs/rooms', 'GET');
+    const rooms = (raw && typeof raw === 'object')
+      ? Object.entries(raw).map(([id, r]) => (r && typeof r === 'object') ? { ...r, id: r.id || id } : null).filter(Boolean)
+      : [];
+
+    // 1) Gelen bekleyen VS istekleri (ana sayfa + düello lobisi)
+    const incoming = me
+      ? rooms.filter(r => r.status === 'pending' && r.to === me)
+          .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+      : [];
+
+    // Yeni gelen istek için tek seferlik toast uyarısı
+    incoming.forEach(r => {
+      if (r.id && !_vsNotifiedIds.has(r.id)) {
+        _vsNotifiedIds.add(r.id);
+        if (typeof showToast === 'function') showToast(`⚔️ @${r.from} sana Düello isteği gönderdi!`);
+      }
+    });
+
+    // Sabit ana sayfa bildirimini güncelle
+    renderHomeVsBanner(incoming);
+
+    // Düello lobisi gelen istekler listesini güncelle
+    const lobbyIn = document.getElementById('vs-incoming-list');
+    if (lobbyIn) {
+      if (incoming.length === 0) {
+        lobbyIn.innerHTML = 'Şu an gelen istek yok.';
+      } else {
+        lobbyIn.innerHTML = incoming.map(r => {
+          const rid = escapeHtml(String(r.id || ''));
+          const qCount = Array.isArray(r.questions) ? r.questions.length : 15;
+          return `<div class="rounded-xl p-2.5 bg-[#1B1730] border border-[#5B21B6] flex items-center justify-between gap-2 flex-wrap">
+            <div class="min-w-0">
+              <div class="text-xs font-black text-white">@${escapeHtml(r.from)}</div>
+              <div class="text-[10px] font-bold text-purple-200">${qCount} soruluk düello</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="acceptVsChallenge('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 border border-emerald-400 text-white text-[11px] font-black">Kabul Et</button>
+              <button type="button" onclick="declineVsChallenge('${rid}')" class="px-2.5 py-1 rounded-lg bg-[#2B1416] border border-[#6E262E] text-red-200 text-[11px] font-black">Reddet</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // 2) Giden istek durumu (karşı taraf kabul ederse maçı otomatik başlat)
+    const outBox = document.getElementById('vs-outgoing-box');
+    const outTxt = document.getElementById('vs-outgoing-text');
+    if (vsState.outgoingRoomId && !vsState.inMatch) {
+      const outRoom = rooms.find(r => r.id === vsState.outgoingRoomId);
+      if (outRoom) {
+        if (outRoom.status === 'pending') {
+          if (outBox) outBox.classList.remove('hidden');
+          if (outTxt) outTxt.textContent = `@${outRoom.to} yanıtı bekleniyor...`;
+        } else if (outRoom.status === 'active' && Array.isArray(outRoom.questions)) {
+          if (outBox) outBox.classList.add('hidden');
+          showView('vs');
+          startVsMatch(outRoom);
+        } else if (outRoom.status === 'declined') {
+          if (outBox) outBox.classList.add('hidden');
+          if (typeof showToast === 'function') showToast(`@${outRoom.to} isteğini reddetti.`);
+          vsState.outgoingRoomId = null;
+        } else if (outRoom.status === 'cancelled') {
+          if (outBox) outBox.classList.add('hidden');
+          vsState.outgoingRoomId = null;
+        }
+      }
+    }
+
+    // 3) Aktif maç varsa sonuç kontrolü
+    if (vsState.activeRoomId) {
+      const actRoom = rooms.find(r => r.id === vsState.activeRoomId);
+      if (actRoom && typeof maybeFinalizeVsRoom === 'function') {
+        try { await maybeFinalizeVsRoom(actRoom); } catch (e) {}
+      }
+    }
+
+    // 4) İstatistik / geçmiş tablosu
+    if (typeof renderVsStats === 'function') renderVsStats(rooms);
+  } catch (e) {
+    // Sessiz geç (ağ kopuksa sonraki turda tekrar dener)
+  } finally {
+    _vsPollInFlight = false;
+  }
+}
+
+// Sayfa açılışında, sekmeye dönünce ve ana sayfaya gelince hemen kontrol et
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && getVsBaseUrl() && getMyVsName()) {
+    pollVsRooms();
+  }
+});
+setTimeout(() => {
+  if (getVsBaseUrl() && getMyVsName()) pollVsRooms();
+}, 600);
 
 </script>
 
