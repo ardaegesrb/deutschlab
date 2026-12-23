@@ -1216,12 +1216,77 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
   color: #FFFFFF !important;
 }
 
+
+/* === ZORUNLU GİRİŞ EKRANI (TAM EKRAN KİLİDİ) === */
+#auth-gate-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 2147483000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at top, #14223A 0%, #090E18 58%, #060911 100%) !important;
+  overflow-y: auto;
+}
+#auth-gate-overlay.hidden {
+  display: none !important;
+}
+#auth-gate-overlay .gate-card {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 24px;
+  background: #111827;
+  border: 2px solid #2A3955;
+  padding: 24px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  box-sizing: border-box;
+}
+#auth-gate-overlay .gate-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+#auth-gate-overlay .gate-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 16px;
+  line-height: 1;
+}
+body.auth-locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+body.auth-locked > header,
+body.auth-locked > main,
+body.auth-locked > nav,
+body.auth-locked > #bottom-nav,
+body.auth-locked > #de-kbd-float,
+body.auth-locked > .dl-desktop-grid {
+  display: none !important;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- ZORUNLU GİRİŞ / KAYIT EKRANI (HESAPSIZ GİRİŞ ENGELLENİR) -->
-<div id="auth-gate-overlay" class="fixed inset-0 z-[9999] flex items-center justify-center p-4" style="background:radial-gradient(circle at top,#14223A 0%,#090E18 58%,#060911 100%);">
-  <div class="w-full max-w-sm rounded-3xl bg-[#111827]/95 border-2 border-[#2A3955] p-6 shadow-2xl space-y-5">
+<div id="auth-gate-overlay">
+  <div class="gate-card space-y-5">
     <div class="text-center space-y-2">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0C2438] border border-[#1E4F7A] text-3xl shadow-lg">🇩🇪</div>
       <h1 class="text-2xl font-black text-white tracking-tight">DeutschLab <span class="text-sky-400">A1–A2</span></h1>
@@ -1236,16 +1301,16 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
         <label for="gate-username-input" class="text-[10px] font-black uppercase tracking-wider text-gray-400">Kullanıcı Adı</label>
         <input id="gate-username-input" type="text" placeholder="Örn: Arda" maxlength="32" autocomplete="username"
           onkeydown="if(event.key==='Enter') document.getElementById('gate-password-input')?.focus()"
-          class="w-full px-3.5 py-3 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white font-bold text-sm focus:outline-none focus:border-sky-400" />
+          style="width:100%;padding:12px 14px;border-radius:12px;background:#0B111E;border:1px solid #2C3B55;color:#fff;font-weight:700;font-size:14px;box-sizing:border-box;" />
       </div>
 
       <div class="space-y-1">
         <label for="gate-password-input" class="text-[10px] font-black uppercase tracking-wider text-gray-400">Şifre</label>
-        <div class="relative flex items-center">
+        <div class="gate-pw-wrap">
           <input id="gate-password-input" type="password" placeholder="En az 4 karakter" maxlength="64" autocomplete="current-password"
             onkeydown="if(event.key==='Enter') gateSubmitLogin()"
-            class="w-full pl-3.5 pr-11 py-3 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white font-bold text-sm focus:outline-none focus:border-sky-400" />
-          <button type="button" onclick="toggleGatePwVisibility()" class="absolute right-2.5 text-sm text-gray-400 hover:text-white px-1 py-1" title="Şifreyi göster/gizle">👁️</button>
+            style="width:100%;padding:12px 42px 12px 14px;border-radius:12px;background:#0B111E;border:1px solid #2C3B55;color:#fff;font-weight:700;font-size:14px;box-sizing:border-box;" />
+          <button type="button" onclick="toggleGatePwVisibility()" class="gate-eye-btn" title="Şifreyi göster/gizle">👁️</button>
         </div>
       </div>
 
@@ -1262,6 +1327,8 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
     </div>
   </div>
 </div>
+<script>try{if(!localStorage.getItem('deutschlab_active_user_v1')){document.body.classList.add('auth-locked');}else{document.getElementById('auth-gate-overlay').classList.add('hidden');}}catch(e){}</script>
+
 
 <!-- ÜST BAR (HEADER) -->
 <header class="bg-[#161921]/95 backdrop-blur border-b-2 border-[#262B36] sticky top-0 z-30">
@@ -15329,6 +15396,7 @@ function syncAuthGate() {
   const loggedIn = !!(typeof activeUsername !== 'undefined' && activeUsername);
   gate.classList.toggle('hidden', loggedIn);
   try {
+    document.body.classList.toggle('auth-locked', !loggedIn);
     document.body.style.overflow = loggedIn ? '' : 'hidden';
   } catch (e) {}
   if (!loggedIn) {
