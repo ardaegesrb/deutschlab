@@ -1010,6 +1010,212 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
  main .grid.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
  main button.level-chip,main button.htr-chip,main button.de-kbd-key{min-height:32px}
 }
+
+/* === KELİME TÜRETME (WORTKETTE) === */
+.wc-target-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #0B1120;
+  font-size: 1.35rem;
+  font-weight: 900;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+}
+.wc-chain-item {
+  border-radius: 16px;
+  background: #0F172A;
+  border: 1px solid #243248;
+  padding: 12px 14px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.wc-chain-item.wc-latest {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: #131B2C;
+}
+.wc-last-char {
+  color: #FBBF24;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+@keyframes wcShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.wc-shake { animation: wcShake 0.35s ease; }
+
+/* === ARTIKEL BLITZ (DER · DIE · DAS) === */
+.ab-card {
+  border-radius: 22px;
+  background: linear-gradient(180deg, #111A2B 0%, #0D1422 100%);
+  border: 1.5px solid #26354F;
+  padding: 26px 18px;
+  text-align: center;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+}
+.ab-card.ab-ok {
+  border-color: #22C55E;
+  background: linear-gradient(180deg, rgba(22, 163, 74, 0.2) 0%, #0D1422 100%);
+  transform: scale(1.015);
+}
+.ab-card.ab-bad {
+  border-color: #EF4444;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.2) 0%, #0D1422 100%);
+  animation: wcShake 0.32s ease;
+}
+.ab-btn {
+  border-radius: 16px;
+  padding: 15px 10px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+  transition: transform 0.08s ease, filter 0.12s ease;
+  cursor: pointer;
+}
+.ab-btn:active { transform: scale(0.95); }
+.ab-btn-der {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7DD3FC;
+}
+.ab-btn-die {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #FDA4AF;
+}
+.ab-btn-das {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6EE7B7;
+}
+.ab-pill-active {
+  background: #0EA5E9 !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+}
+
+
+/* === HARF AVI (BOGGLE DE 4x4) === */
+.bg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+.bg-tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 2px solid #2A364F;
+  background: linear-gradient(180deg, #162033 0%, #0F1726 100%);
+  color: #F8FAFC;
+  font-size: 1.4rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.bg-tile:active { transform: scale(0.93); }
+.bg-tile.bg-selected {
+  background: linear-gradient(135deg, #9333EA, #6366F1);
+  border-color: #C084FC;
+  color: #FFFFFF;
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.42);
+}
+.bg-tile .bg-order {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.85);
+}
+
+/* === ADAM ASMACA (GALGENMÄNNCHEN DE) === */
+.hm-word-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+}
+.hm-slot {
+  min-width: 28px;
+  height: 40px;
+  border-bottom: 3px solid #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  text-transform: uppercase;
+  padding: 0 3px;
+}
+.hm-slot.hm-revealed {
+  border-bottom-color: #22C55E;
+  color: #86EFAC;
+}
+.hm-slot.hm-missed {
+  border-bottom-color: #EF4444;
+  color: #FCA5A5;
+}
+.hm-key {
+  min-width: 26px;
+  flex: 1 1 0;
+  max-width: 38px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #1B2436;
+  color: #F1F5F9;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, background 0.14s ease;
+}
+.hm-key:active { transform: scale(0.92); }
+.hm-key.hm-ok {
+  background: #15803D;
+  border-color: #22C55E;
+  color: #FFFFFF;
+}
+.hm-key.hm-bad {
+  background: #1E293B;
+  border-color: #334155;
+  color: #64748B;
+  opacity: 0.55;
+}
+.hm-part {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.hm-part.hm-show {
+  opacity: 1;
+}
+.mg-tab-active {
+  background: #7C3AED !important;
+  border-color: #A78BFA !important;
+  color: #FFFFFF !important;
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1102,6 +1308,15 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 <span class="level-chip opacity-75" title="B1 kuru geçtiğinde eklenecek">B1 🔒</span>
 </div>
 </div>
+<div id="home-minigame-invite-banner" class="hidden rounded-2xl bg-[#1A142D] border border-purple-500/50 p-3 space-y-2 shadow-lg">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 text-xs font-black text-purple-200">
+      <span>🎮</span><span>Gelen Oyun İstekleri</span>
+      <span id="home-mg-invite-count" class="px-1.5 py-0.5 rounded-full bg-purple-600 text-white text-[10px]">0</span>
+    </div>
+  </div>
+  <div id="home-mg-invite-list" class="space-y-1.5"></div>
+</div>
 <div class="flex items-center justify-between gap-4">
 <div class="space-y-1">
 <h1 class="text-xl sm:text-2xl font-black text-gray-100">Bugün ne çalışalım?</h1>
@@ -1187,13 +1402,6 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 </div>
 <span class="mode-icon">🛠️</span>
 </button>
-<button onclick="startQuiz('artikel')" class="mode-card mode-sky">
-<div class="min-w-0">
-<div class="mode-title">Artikel (der / die / das)</div>
-<div class="mode-sub">Renkli ipucu ve ek kuralları</div>
-</div>
-<span class="mode-icon">🏷️</span>
-</button>
 <button onclick="startQuiz('kasus')" class="mode-card mode-orange">
 <div class="min-w-0">
 <div class="mode-title">Dativ / Akkusativ &amp; Edat</div>
@@ -1222,7 +1430,7 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
         </div>
         <span class="mode-icon">🎧</span>
       </button>
-      <button onclick="showView('stories')" class="mode-card mode-teal">
+      <button onclick="showView('stories')" class="mode-card mode-teal sm:col-span-2">
         <div class="min-w-0">
           <div class="mode-title">Hikâye &amp; Çeviri</div>
           <div class="mode-sub">Kelimeye basıp dinle, çevir &amp; çöz</div>
@@ -1298,7 +1506,7 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
       </button>
     </div>
 
-    <!-- SEKME 4: OYUN (Günlük Wordle DE) -->
+    <!-- SEKME 4: OYUN (3 Oyun: Wordle, Kelime Türetme, Artikel Blitz) -->
     <div id="home-panel-games" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
       <button onclick="showView('wordle')" class="mode-card mode-emerald">
         <div class="min-w-0">
@@ -1309,6 +1517,50 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
           <div class="mode-sub">Her gün yeni 5 harfli Almanca kelime</div>
         </div>
         <span class="mode-icon">🟩</span>
+      </button>
+
+      <button onclick="showView('wordchain')" class="mode-card mode-amber">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Kelime Türetme</span>
+            <span id="home-wordchain-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2E2009] border border-[#5C3D12] text-amber-300">Wortkette</span>
+          </div>
+          <div class="mode-sub">Son harfle yeni kelime türet • Türkçe &amp; örnek</div>
+        </div>
+        <span class="mode-icon">🔗</span>
+      </button>
+
+      <button onclick="showView('boggle')" class="mode-card mode-purple">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Harf Avı (4×4)</span>
+            <span id="home-boggle-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#241638] border border-[#4D2E7A] text-purple-300">Bot · VS</span>
+          </div>
+          <div class="mode-sub">Izgaradan kelime avla • Bota veya arkadaşına karşı</div>
+        </div>
+        <span class="mode-icon">🔠</span>
+      </button>
+
+      <button onclick="showView('hangman')" class="mode-card mode-rose">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Adam Asmaca</span>
+            <span id="home-hangman-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#33131E] border border-[#6E263D] text-rose-300">Bot · VS</span>
+          </div>
+          <div class="mode-sub">Kelimeyi kurtar veya arkadaşına kelime gizle</div>
+        </div>
+        <span class="mode-icon">🪢</span>
+      </button>
+
+      <button onclick="showView('artikelblitz')" class="mode-card mode-sky sm:col-span-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Artikel Blitz</span>
+            <span id="home-artikelblitz-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0C2438] border border-[#1D4E7A] text-sky-300">der · die · das</span>
+          </div>
+          <div class="mode-sub">60 sn hızlı tur veya 3 can klasik • Kombo &amp; anında Türkçe</div>
+        </div>
+        <span class="mode-icon">⚡</span>
       </button>
     </div>
   <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
@@ -1964,6 +2216,422 @@ Ana Sayfa
     <div id="wd-result-card" class="hidden rounded-2xl bg-[#0D131F] border border-[#26354F] p-4 space-y-3"></div>
 
     <div id="wd-keyboard" class="wd-kb" aria-label="Almanca klavye"></div>
+  </div>
+</section>
+
+<!-- KELİME TÜRETME (WORTKETTE) -->
+<section id="view-wordchain" class="hidden max-w-xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-extrabold text-xs hover:bg-[#232D40]">← Ana Sayfa</button>
+    <div class="text-center">
+      <div class="text-sm sm:text-base font-black text-gray-100">🔗 Kelime Türetme (DE)</div>
+      <div class="text-[10px] font-bold text-amber-300">Son harfle yeni Almanca kelime türet</div>
+    </div>
+    <div class="flex items-center gap-1.5 text-[10px] font-black">
+      <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-amber-300" title="Zincir">🔗 <span id="wc-stat-chain">0</span></span>
+      <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-emerald-300" title="Rekor">🏆 <span id="wc-stat-best">0</span></span>
+    </div>
+  </div>
+
+  <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <!-- Aktif başlangıç kelimesi & hedef harf -->
+    <div id="wc-current-card" class="rounded-2xl bg-[#0D131F] border border-[#2C3A52] p-4 space-y-2.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-black uppercase tracking-wider text-gray-400">Aktif Kelime</span>
+            <span id="wc-cur-type" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#1B263B] border border-[#2E405E] text-sky-300">İsim</span>
+          </div>
+          <div id="wc-cur-word" class="text-2xl sm:text-3xl font-black text-white mt-0.5 break-words">—</div>
+          <div id="wc-cur-tr" class="text-xs sm:text-sm font-bold text-emerald-300 mt-0.5">—</div>
+        </div>
+        <div class="flex flex-col items-center shrink-0 gap-1">
+          <span class="text-[9px] font-black uppercase tracking-wider text-amber-300">Hedef Harf</span>
+          <div id="wc-target-letter" class="wc-target-pill">A</div>
+        </div>
+      </div>
+      <div id="wc-cur-example" class="rounded-xl bg-[#131C2E] border border-[#24324A] px-3 py-2 text-xs text-gray-300 space-y-0.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="wc-cur-ex-de" class="font-semibold text-gray-100">—</span>
+          <button type="button" onclick="wcSpeakCurrent()" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#1D2B42] border border-[#2F4568] text-sky-300 hover:bg-[#243550]" title="Dinle">🔊</button>
+        </div>
+        <div id="wc-cur-ex-tr" class="text-[11px] text-gray-400"></div>
+      </div>
+    </div>
+
+    <!-- Giriş alanı -->
+    <div id="wc-input-wrap" class="space-y-2.5">
+      <div class="flex gap-2">
+        <input id="wc-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+          placeholder="Hedef harfle başlayan Almanca kelime..."
+          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white font-bold text-sm focus:outline-none focus:border-amber-400"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();wcSubmitWord();}" />
+        <button id="wc-submit-btn" type="button" onclick="wcSubmitWord()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B1120] font-black text-sm shrink-0 transition">Gönder</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="wcInsertChar('ä')" class="px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2D3C56] text-gray-100 font-black text-xs hover:bg-[#24314A]">ä</button>
+          <button type="button" onclick="wcInsertChar('ö')" class="px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2D3C56] text-gray-100 font-black text-xs hover:bg-[#24314A]">ö</button>
+          <button type="button" onclick="wcInsertChar('ü')" class="px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2D3C56] text-gray-100 font-black text-xs hover:bg-[#24314A]">ü</button>
+          <button type="button" onclick="wcInsertChar('ß')" class="px-2.5 py-1 rounded-lg bg-[#1A2436] border border-[#2D3C56] text-gray-100 font-black text-xs hover:bg-[#24314A]">ß</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="wcShowHint()" class="px-2.5 py-1 rounded-lg bg-[#1B263B] border border-[#2E405E] text-sky-300 font-extrabold text-[11px] hover:bg-[#24324D]">💡 İpucu</button>
+          <button type="button" onclick="wcStartNewGame()" class="px-2.5 py-1 rounded-lg bg-[#1B263B] border border-[#2E405E] text-gray-200 font-extrabold text-[11px] hover:bg-[#24324D]">🔄 Yeni Kelime</button>
+        </div>
+      </div>
+      <div id="wc-status-msg" class="text-[11px] font-bold text-gray-400 min-h-[16px]"></div>
+    </div>
+
+    <!-- Zincir geçmişi -->
+    <div class="space-y-2 pt-1">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400">Kelime Zinciri</span>
+        <span id="wc-xp-earned" class="text-[11px] font-black text-amber-300">+0 XP</span>
+      </div>
+      <div id="wc-chain-list" class="space-y-2 max-h-[340px] overflow-y-auto pr-0.5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIKEL BLITZ (DER · DIE · DAS) -->
+<section id="view-artikelblitz" class="hidden max-w-xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-extrabold text-xs hover:bg-[#232D40]">← Ana Sayfa</button>
+    <div class="text-center">
+      <div class="text-sm sm:text-base font-black text-gray-100">⚡ Artikel Blitz</div>
+      <div class="text-[10px] font-bold text-sky-300">der · die · das hızlı seçmece</div>
+    </div>
+    <div class="flex items-center gap-1.5 text-[10px] font-black">
+      <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-emerald-300" title="En İyi Skor">🏆 <span id="ab-stat-best">0</span></span>
+    </div>
+  </div>
+
+  <!-- Giriş / Mod Seçimi -->
+  <div id="ab-intro" class="surface-card rounded-3xl p-5 space-y-4">
+    <div class="text-center space-y-1">
+      <div class="text-3xl">⚡</div>
+      <div class="text-base font-black text-white">Doğru artikeli saniyeler içinde yakala!</div>
+      <div class="text-xs text-gray-400">Her 3 doğru üst üste <span class="text-amber-300 font-black">kombo çarpanını</span> artırır. Klavyeden <span class="font-black text-gray-200">1 / 2 / 3</span> veya ok tuşlarını kullanabilirsin.</div>
+    </div>
+
+    <div class="space-y-2">
+      <div class="text-[10px] font-black uppercase tracking-wider text-gray-400">Seviye</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="ab-lvl-all" onclick="abSetLevel('all')" class="ab-pill-active px-3 py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">Tümü</button>
+        <button type="button" id="ab-lvl-A1" onclick="abSetLevel('A1')" class="px-3 py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">A1</button>
+        <button type="button" id="ab-lvl-A2" onclick="abSetLevel('A2')" class="px-3 py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">A2</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+      <button type="button" onclick="abStart('timed')" class="mode-card mode-sky">
+        <div class="min-w-0 text-left">
+          <div class="mode-title">60 sn Hızlı Tur</div>
+          <div class="mode-sub">Süre bitmeden maksimum skor</div>
+        </div>
+        <span class="mode-icon">⏱️</span>
+      </button>
+      <button type="button" onclick="abStart('lives')" class="mode-card mode-rose">
+        <div class="min-w-0 text-left">
+          <div class="mode-title">3 Can Klasik</div>
+          <div class="mode-sub">Süre yok • 3 yanlışta oyun biter</div>
+        </div>
+        <span class="mode-icon">❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Aktif Oyun Ekranı -->
+  <div id="ab-play" class="hidden surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="flex items-center justify-between gap-2 text-xs font-black">
+      <span id="ab-hud-mode" class="px-2.5 py-1 rounded-xl bg-[#111A2B] border border-[#25354F] text-sky-300">⏱️ 60s</span>
+      <span class="px-2.5 py-1 rounded-xl bg-[#111A2B] border border-[#25354F] text-white">Skor: <span id="ab-hud-score" class="text-emerald-300">0</span></span>
+      <span id="ab-hud-combo" class="px-2.5 py-1 rounded-xl bg-[#2A1F0B] border border-[#5B4112] text-amber-300">x1</span>
+    </div>
+
+    <div id="ab-timer-bar-wrap" class="w-full h-2 rounded-full bg-[#111A2B] overflow-hidden border border-[#23324A]">
+      <div id="ab-timer-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-200" style="width:100%"></div>
+    </div>
+
+    <div id="ab-card" class="ab-card space-y-2">
+      <div class="flex items-center justify-center gap-2">
+        <span id="ab-word-lvl" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#1A263B] border border-[#2C3F5E] text-gray-300">A1</span>
+        <button type="button" onclick="abSpeakCurrent()" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#1A263B] border border-[#2C3F5E] text-sky-300 hover:bg-[#23334F]" title="Dinle">🔊 Dinle</button>
+      </div>
+      <div id="ab-word-de" class="text-3xl sm:text-4xl font-black text-white tracking-tight">—</div>
+      <div id="ab-word-tr" class="text-sm font-bold text-gray-400 min-h-[20px]">Anlamı görmek için cevapla</div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2.5">
+      <button type="button" onclick="abAnswer('der')" class="ab-btn ab-btn-der">der<span class="block text-[9px] font-bold opacity-70 mt-0.5">1</span></button>
+      <button type="button" onclick="abAnswer('die')" class="ab-btn ab-btn-die">die<span class="block text-[9px] font-bold opacity-70 mt-0.5">2</span></button>
+      <button type="button" onclick="abAnswer('das')" class="ab-btn ab-btn-das">das<span class="block text-[9px] font-bold opacity-70 mt-0.5">3</span></button>
+    </div>
+
+    <div id="ab-feedback" class="text-center text-xs font-extrabold min-h-[18px] text-gray-300"></div>
+
+    <div class="flex justify-center pt-1">
+      <button type="button" onclick="abStopToIntro()" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-300 font-bold text-[11px] hover:bg-[#232D40]">Turu Bitir</button>
+    </div>
+  </div>
+
+  <!-- Tur Sonu Özeti -->
+  <div id="ab-summary" class="hidden surface-card rounded-3xl p-5 space-y-4">
+    <div class="text-center space-y-1">
+      <div id="ab-sum-emoji" class="text-4xl">🎉</div>
+      <div class="text-lg font-black text-white">Tur Tamamlandı!</div>
+      <div id="ab-sum-sub" class="text-xs text-gray-400">Harika refleks!</div>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div class="text-[10px] font-bold text-gray-400">SKOR</div>
+        <div id="ab-sum-score" class="text-xl font-black text-emerald-300">0</div>
+      </div>
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div class="text-[10px] font-bold text-gray-400">DOĞRU</div>
+        <div id="ab-sum-acc" class="text-xl font-black text-sky-300">0/0</div>
+      </div>
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div class="text-[10px] font-bold text-gray-400">KAZANILAN</div>
+        <div id="ab-sum-xp" class="text-xl font-black text-amber-300">+0 XP</div>
+      </div>
+    </div>
+    <div id="ab-sum-mistakes" class="hidden space-y-2">
+      <div class="text-[11px] font-black uppercase tracking-wider text-rose-300">Yanlış Yapılanlar</div>
+      <div id="ab-sum-mistakes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[200px] overflow-y-auto"></div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" onclick="abRestartSame()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-sm">Tekrar Oyna</button>
+      <button type="button" onclick="abStopToIntro()" class="px-4 py-2.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-black text-sm">Mod Seç</button>
+    </div>
+  </div>
+</section>
+
+<!-- HARF AVI (BOGGLE DE 4x4) -->
+<section id="view-boggle" class="hidden max-w-xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-extrabold text-xs hover:bg-[#232D40]">← Ana Sayfa</button>
+    <div class="text-center">
+      <div class="text-sm sm:text-base font-black text-gray-100">🔠 Harf Avı (4×4)</div>
+      <div class="text-[10px] font-bold text-purple-300">Komşu harfleri bağla • Bota veya Arkadaşına Karşı</div>
+    </div>
+    <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-emerald-300 text-[10px] font-black" title="En İyi Skor">🏆 <span id="bg-stat-best">0</span></span>
+  </div>
+
+  <!-- Giriş / Mod Seçimi -->
+  <div id="bg-intro" class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="text-center space-y-1">
+      <div class="text-3xl">🔠</div>
+      <div class="text-base font-black text-white">90 saniyede en çok Almanca kelimeyi avla!</div>
+      <div class="text-xs text-gray-400">Komşu harflere sırayla dokunarak <b>3+ harfli</b> gerçek Almanca kelimeler oluştur. Uzun kelimeler çok daha fazla puan getirir!</div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" id="bg-tab-bot" onclick="bgSelectLobbyTab('bot')" class="mg-tab-active py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">🤖 Bota Karşı</button>
+      <button type="button" id="bg-tab-vs" onclick="bgSelectLobbyTab('vs')" class="py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">⚔️ Arkadaşına Karşı</button>
+    </div>
+
+    <!-- Bot paneli -->
+    <div id="bg-lobby-bot" class="space-y-3">
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-black uppercase tracking-wider text-gray-400">Bot Zorluğu</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="bg-diff-easy" onclick="bgSetDiff('easy')" class="py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">Kolay</button>
+          <button type="button" id="bg-diff-med" onclick="bgSetDiff('med')" class="mg-tab-active py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">Orta</button>
+          <button type="button" id="bg-diff-hard" onclick="bgSetDiff('hard')" class="py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">Zor</button>
+        </div>
+      </div>
+      <button type="button" onclick="bgStartBot()" class="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-black text-sm shadow-lg transition">🚀 Bota Karşı Başla (90 sn)</button>
+    </div>
+
+    <!-- Online VS paneli -->
+    <div id="bg-lobby-vs" class="hidden space-y-3">
+      <div class="rounded-2xl bg-[#0D131F] border border-[#26354F] p-3.5 space-y-2.5">
+        <div class="text-xs font-black text-purple-200">Arkadaşına aynı 4×4 tahtayı gönder</div>
+        <div class="flex gap-2">
+          <input id="bg-vs-target" type="text" placeholder="Arkadaşının kullanıcı adı..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-purple-400" />
+          <button type="button" onclick="bgCreateOnlineRoom()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black shrink-0">İstek At</button>
+        </div>
+        <div id="bg-vs-status" class="text-[11px] font-bold text-gray-400 min-h-[16px]"></div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase tracking-wider text-gray-400">Gelen Harf Avı İstekleri</span>
+          <button type="button" onclick="pollMiniGameRooms()" class="text-[10px] font-black text-sky-300 hover:underline">↻ Yenile</button>
+        </div>
+        <div id="bg-vs-incoming" class="space-y-1.5 text-xs text-gray-400">Henüz istek yok.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aktif Oyun Ekranı -->
+  <div id="bg-play" class="hidden surface-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+    <div class="grid grid-cols-3 gap-2 text-center text-xs font-black">
+      <div class="rounded-xl bg-[#0F172A] border border-[#243248] py-1.5 px-2">
+        <div class="text-[9px] text-gray-400">SEN</div>
+        <div id="bg-score-me" class="text-base text-emerald-300">0</div>
+      </div>
+      <div class="rounded-xl bg-[#1A142D] border border-purple-500/50 py-1.5 px-2 flex flex-col justify-center">
+        <div class="text-[9px] text-purple-200">SÜRE</div>
+        <div id="bg-timer" class="text-base text-white">90s</div>
+      </div>
+      <div class="rounded-xl bg-[#0F172A] border border-[#243248] py-1.5 px-2">
+        <div id="bg-opp-label" class="text-[9px] text-gray-400 truncate">BOT</div>
+        <div id="bg-score-opp" class="text-base text-rose-300">0</div>
+      </div>
+    </div>
+
+    <div id="bg-current-word-bar" class="rounded-xl bg-[#0B111E] border border-[#283650] px-3 py-2 flex items-center justify-between gap-2 min-h-[42px]">
+      <span id="bg-cur-word" class="text-base font-black tracking-wider text-purple-200">Harflere dokun...</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="bgClearPath()" class="px-2 py-1 rounded-lg bg-[#1A2230] border border-[#2C374C] text-gray-300 text-[10px] font-black">Temizle</button>
+        <button type="button" onclick="bgSubmitPath()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black">Bul ✓</button>
+      </div>
+    </div>
+
+    <div id="bg-grid" class="bg-grid" aria-label="4x4 harf ızgarası"></div>
+
+    <div id="bg-feedback" class="text-center text-xs font-extrabold min-h-[16px] text-gray-300"></div>
+
+    <div class="grid grid-cols-2 gap-2 pt-1">
+      <div class="rounded-2xl bg-[#0D131F] border border-[#243248] p-2.5 space-y-1 max-h-[140px] overflow-y-auto">
+        <div class="text-[10px] font-black text-emerald-300">Senin Kelimelerin (<span id="bg-my-count">0</span>)</div>
+        <div id="bg-my-words" class="space-y-1 text-[11px]"></div>
+      </div>
+      <div class="rounded-2xl bg-[#0D131F] border border-[#243248] p-2.5 space-y-1 max-h-[140px] overflow-y-auto">
+        <div id="bg-opp-words-title" class="text-[10px] font-black text-rose-300">Rakip (<span id="bg-opp-count">0</span>)</div>
+        <div id="bg-opp-words" class="space-y-1 text-[11px]"></div>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <button type="button" onclick="bgStopToIntro()" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-300 font-bold text-[11px]">Oyundan Çık</button>
+    </div>
+  </div>
+
+  <!-- Sonuç Özeti -->
+  <div id="bg-summary" class="hidden surface-card rounded-3xl p-5 space-y-4">
+    <div class="text-center space-y-1">
+      <div id="bg-sum-emoji" class="text-4xl">🏆</div>
+      <div id="bg-sum-title" class="text-lg font-black text-white">Kazandın!</div>
+      <div id="bg-sum-sub" class="text-xs text-gray-400">Harika kelime avı!</div>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div class="text-[10px] font-bold text-gray-400">SEN</div>
+        <div id="bg-sum-me" class="text-xl font-black text-emerald-300">0</div>
+      </div>
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div id="bg-sum-opp-lbl" class="text-[10px] font-bold text-gray-400">BOT</div>
+        <div id="bg-sum-opp" class="text-xl font-black text-rose-300">0</div>
+      </div>
+      <div class="rounded-2xl bg-[#0F172A] border border-[#243248] p-3">
+        <div class="text-[10px] font-bold text-gray-400">XP</div>
+        <div id="bg-sum-xp" class="text-xl font-black text-amber-300">+0</div>
+      </div>
+    </div>
+    <div id="bg-sum-missed-wrap" class="space-y-1.5">
+      <div class="text-[10px] font-black uppercase tracking-wider text-purple-300">Bu Tahtada Kaçan Kelimeler</div>
+      <div id="bg-sum-missed" class="flex flex-wrap gap-1.5 max-h-[120px] overflow-y-auto"></div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" onclick="bgStartBot()" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-sm">Yeni Tahta (Bot)</button>
+      <button type="button" onclick="bgStopToIntro()" class="px-4 py-2.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-black text-sm">Lobi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADAM ASMACA (GALGENMÄNNCHEN DE) -->
+<section id="view-hangman" class="hidden max-w-xl mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-200 font-extrabold text-xs hover:bg-[#232D40]">← Ana Sayfa</button>
+    <div class="text-center">
+      <div class="text-sm sm:text-base font-black text-gray-100">🪢 Adam Asmaca (DE)</div>
+      <div class="text-[10px] font-bold text-rose-300">Bot Seri &amp; Arkadaşına Kelime Gizle</div>
+    </div>
+    <span class="px-2 py-1 rounded-lg bg-[#151D2B] border border-[#263247] text-amber-300 text-[10px] font-black" title="En İyi Seri">🔥 <span id="hm-stat-best">0</span></span>
+  </div>
+
+  <!-- Lobi -->
+  <div id="hm-intro" class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="text-center space-y-1">
+      <div class="text-3xl">🪢</div>
+      <div class="text-base font-black text-white">6 hak bitmeden Almanca kelimeyi bul!</div>
+      <div class="text-xs text-gray-400">İster bota karşı seri yap, ister kendi seçtiğin bir Almanca kelimeyi arkadaşına gizleyip gönder!</div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" id="hm-tab-bot" onclick="hmSelectLobbyTab('bot')" class="mg-tab-active py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">🤖 Bota Karşı (Seri)</button>
+      <button type="button" id="hm-tab-vs" onclick="hmSelectLobbyTab('vs')" class="py-2 rounded-xl bg-[#161F30] border border-[#283650] text-xs font-black text-gray-200">⚔️ Arkadaşına Gizle</button>
+    </div>
+
+    <div id="hm-lobby-bot" class="space-y-3">
+      <button type="button" onclick="hmStartBot(true)" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm shadow-lg transition">🎯 Bota Karşı Oyna</button>
+    </div>
+
+    <div id="hm-lobby-vs" class="hidden space-y-3">
+      <div class="rounded-2xl bg-[#0D131F] border border-[#26354F] p-3.5 space-y-2.5">
+        <div class="text-xs font-black text-rose-200">Arkadaşına gizli bir Almanca kelime gönder</div>
+        <input id="hm-vs-target" type="text" placeholder="Arkadaşının kullanıcı adı..." class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-rose-400" />
+        <input id="hm-vs-word" type="text" placeholder="Gizlenecek Almanca kelime (3-12 harf)..." class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-rose-400" />
+        <input id="hm-vs-hint" type="text" placeholder="İpucu (opsiyonel, örn: yiyecek / fiil)..." class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-rose-400" />
+        <button type="button" onclick="hmSendOnlineChallenge()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">⚔️ Meydan Okuma Gönder</button>
+        <div id="hm-vs-status" class="text-[11px] font-bold text-gray-400 min-h-[16px]"></div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase tracking-wider text-gray-400">Gelen Adam Asmaca İstekleri</span>
+          <button type="button" onclick="pollMiniGameRooms()" class="text-[10px] font-black text-sky-300 hover:underline">↻ Yenile</button>
+        </div>
+        <div id="hm-vs-incoming" class="space-y-1.5 text-xs text-gray-400">Henüz istek yok.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aktif Oyun Ekranı -->
+  <div id="hm-play" class="hidden surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="flex items-center justify-between gap-2 text-xs font-black">
+      <span id="hm-hud-src" class="px-2.5 py-1 rounded-xl bg-[#111A2B] border border-[#25354F] text-rose-300">🤖 Bot</span>
+      <span class="px-2.5 py-1 rounded-xl bg-[#111A2B] border border-[#25354F] text-amber-300">Seri: <span id="hm-hud-streak">0</span></span>
+      <span class="px-2.5 py-1 rounded-xl bg-[#111A2B] border border-[#25354F] text-sky-300">Hak: <span id="hm-hud-lives">6</span>/6</span>
+    </div>
+
+    <!-- SVG Adam Asmaca -->
+    <div class="flex flex-col items-center">
+      <svg viewBox="0 0 180 140" class="w-44 h-36" aria-label="Adam asmaca çizimi">
+        <line x1="20" y1="130" x2="100" y2="130" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <line x1="45" y1="130" x2="45" y2="15" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <line x1="45" y1="15" x2="120" y2="15" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <line x1="120" y1="15" x2="120" y2="32" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+        <circle id="hm-p1" class="hm-part" cx="120" cy="45" r="13" fill="none" stroke="#FB7185" stroke-width="4"/>
+        <line id="hm-p2" class="hm-part" x1="120" y1="58" x2="120" y2="92" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+        <line id="hm-p3" class="hm-part" x1="120" y1="67" x2="98" y2="82" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+        <line id="hm-p4" class="hm-part" x1="120" y1="67" x2="142" y2="82" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+        <line id="hm-p5" class="hm-part" x1="120" y1="92" x2="102" y2="118" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+        <line id="hm-p6" class="hm-part" x1="120" y1="92" x2="138" y2="118" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div id="hm-hint-label" class="text-[11px] font-bold text-amber-300 mt-1"></div>
+    </div>
+
+    <div id="hm-slots" class="hm-word-slots"></div>
+
+    <!-- Sonuç bilgi kartı -->
+    <div id="hm-result" class="hidden rounded-2xl bg-[#0D131F] border border-[#26354F] p-3.5 text-center space-y-2">
+      <div id="hm-res-title" class="text-sm font-black text-emerald-300">Kazandın!</div>
+      <div id="hm-res-tr" class="text-xs font-bold text-white"></div>
+      <div id="hm-res-ex" class="text-[11px] text-gray-300 italic"></div>
+      <div class="flex justify-center gap-2 pt-1">
+        <button type="button" onclick="hmSpeakSecret()" class="px-3 py-1.5 rounded-xl bg-[#1A253A] border border-[#2C3E5B] text-sky-300 text-xs font-black">🔊 Dinle</button>
+        <button type="button" id="hm-next-btn" onclick="hmNextAction()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">Yeni Kelime →</button>
+      </div>
+    </div>
+
+    <div id="hm-keyboard" class="wd-kb" aria-label="Adam asmaca klavyesi"></div>
+
+    <div class="flex justify-center">
+      <button type="button" onclick="hmStopToIntro()" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-300 font-bold text-[11px]">Lobiye Dön</button>
+    </div>
   </div>
 </section>
 
@@ -4807,7 +5475,7 @@ stopGermanSpeech();
 if (typeof stopSprechenMic === 'function') stopSprechenMic();
 hideFeedbackDrawer();
 if (viewName !== 'mock-exam' && typeof stopMockTimer === 'function') stopMockTimer();
-['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay', 'wordle'].forEach(v => {
+['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay', 'wordle', 'wordchain', 'artikelblitz', 'boggle', 'hangman'].forEach(v => {
 const el = document.getElementById(`view-${v}`);
 if (el) el.classList.add('hidden');
 });
@@ -10304,6 +10972,15 @@ async function acceptVsChallenge(roomId) {
   const me = getMyVsName();
   if (!me) { openAccountModal(); return; }
   try {
+    const pre = await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'GET');
+    if (!pre || pre.status !== 'pending' || _isInviteExpired(pre)) {
+      if (pre && pre.status === 'pending') {
+        vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'PATCH', { status: 'expired', expiredAt: new Date().toISOString() }).catch(() => {});
+      }
+      showToast('Bu isteğin süresi doldu (1 dk) ve iptal edildi.');
+      pollVsRooms();
+      return;
+    }
     await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'PATCH', { status: 'active', acceptedAt: new Date().toISOString() });
     const room = await vsFetchJson(`deutschlab_vs/rooms/${roomId}`, 'GET');
     if (room && Array.isArray(room.questions)) {
@@ -12321,7 +12998,7 @@ function renderHomeVsBanner(incoming) {
     return `<div class="vs-home-banner-row">
       <div class="min-w-0">
         <div class="text-xs sm:text-[13px] font-black text-white truncate">@${escapeHtml(r.from)} sana düello gönderdi!</div>
-        <div class="text-[10px] font-bold text-purple-200/80">${qCount} soruluk canlı yarışma • Kabul veya reddetmeden kapanmaz</div>
+        <div class="text-[10px] font-bold text-purple-200/80">${qCount} soruluk canlı yarışma • ${_inviteRemainSec(r)}s kaldı</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" onclick="acceptVsFromHome('${rid}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-black text-[11px]">⚔️ Kabul Et</button>
@@ -12338,6 +13015,32 @@ async function acceptVsFromHome(roomId) {
   await acceptVsChallenge(roomId);
 }
 
+const INVITE_TTL_MS = 60 * 1000; // Tüm maç istekleri 1 dakika sonra otomatik iptal
+const _vsExpiredSentIds = new Set();
+
+function _parseInviteTs(val) {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val === 'string' && val.trim()) {
+    const n = Number(val);
+    if (Number.isFinite(n) && n > 1000000000000) return n;
+    const p = Date.parse(val);
+    if (!isNaN(p)) return p;
+  }
+  return 0;
+}
+
+function _isInviteExpired(room, nowMs) {
+  const ts = _parseInviteTs(room && room.createdAt);
+  if (!ts) return true;
+  return ((nowMs || Date.now()) - ts) >= INVITE_TTL_MS;
+}
+
+function _inviteRemainSec(room, nowMs) {
+  const ts = _parseInviteTs(room && room.createdAt);
+  if (!ts) return 0;
+  return Math.max(0, Math.ceil((INVITE_TTL_MS - ((nowMs || Date.now()) - ts)) / 1000));
+}
+
 async function pollVsRooms() {
   if (_vsPollInFlight) return;
   const base = getVsBaseUrl();
@@ -12351,10 +13054,19 @@ async function pollVsRooms() {
       ? Object.entries(raw).map(([id, r]) => (r && typeof r === 'object') ? { ...r, id: r.id || id } : null).filter(Boolean)
       : [];
 
-    // 1) Gelen bekleyen VS istekleri (ana sayfa + düello lobisi)
+    // 0) 1 dakikayı geçen tüm bekleyen VS isteklerini Firebase'de iptal et
+    const _nowVs = Date.now();
+    rooms.forEach(r => {
+      if (r && r.id && r.status === 'pending' && _isInviteExpired(r, _nowVs) && !_vsExpiredSentIds.has(r.id)) {
+        _vsExpiredSentIds.add(r.id);
+        vsFetchJson(`deutschlab_vs/rooms/${r.id}`, 'PATCH', { status: 'expired', expiredAt: new Date().toISOString() }).catch(() => {});
+      }
+    });
+
+    // 1) Gelen bekleyen ve süresi dolmamış (<= 1 dk) VS istekleri
     const incoming = me
-      ? rooms.filter(r => r.status === 'pending' && r.to === me)
-          .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+      ? rooms.filter(r => r.status === 'pending' && r.to === me && !_isInviteExpired(r, _nowVs))
+          .sort((a, b) => _parseInviteTs(b.createdAt) - _parseInviteTs(a.createdAt))
       : [];
 
     // Yeni gelen istek için tek seferlik toast uyarısı
@@ -12380,7 +13092,7 @@ async function pollVsRooms() {
           return `<div class="rounded-xl p-2.5 bg-[#1B1730] border border-[#5B21B6] flex items-center justify-between gap-2 flex-wrap">
             <div class="min-w-0">
               <div class="text-xs font-black text-white">@${escapeHtml(r.from)}</div>
-              <div class="text-[10px] font-bold text-purple-200">${qCount} soruluk düello</div>
+              <div class="text-[10px] font-bold text-purple-200">${qCount} soruluk düello • ${_inviteRemainSec(r)}s kaldı</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="acceptVsChallenge('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 border border-emerald-400 text-white text-[11px] font-black">Kabul Et</button>
@@ -12441,6 +13153,1763 @@ document.addEventListener('visibilitychange', () => {
 setTimeout(() => {
   if (getVsBaseUrl() && getMyVsName()) pollVsRooms();
 }, 600);
+
+
+
+/* =========================================================
+   KELİME TÜRETME (DE - WORTKETTE)
+   ========================================================= */
+const WC_BEST_KEY = 'dl_wordchain_best_v1';
+let _wcValidSetCache = null;
+let _wcInfoMapCache = null;
+let _wcStarterPoolCache = null;
+
+const wcState = {
+  chain: [],          // [{ word, displayWord, type, article, tr, exDe, exTr, isStarter }]
+  used: new Set(),
+  xpEarned: 0,
+  checking: false,
+  best: parseInt(safeStorageGet(WC_BEST_KEY) || '0', 10) || 0,
+  hintShownFor: ''
+};
+
+function _wcNormDe(str) {
+  return String(str || '').trim().replace(/ẞ/g, 'ß').toLowerCase();
+}
+function _wcCapDe(str) {
+  const s = String(str || '').trim();
+  if (!s) return '';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function _wcLastTargetChar(word) {
+  const chars = Array.from(_wcNormDe(word));
+  if (!chars.length) return 'a';
+  const last = chars[chars.length - 1];
+  return last;
+}
+function _wcFormatTargetLabel(ch) {
+  if (ch === 'ß') return 'S / ß';
+  return ch.toLocaleUpperCase('de-DE');
+}
+function _wcMatchesStart(wordNorm, targetChar) {
+  if (!wordNorm) return false;
+  if (targetChar === 'ß') {
+    return wordNorm.startsWith('s') || wordNorm.startsWith('ß');
+  }
+  return wordNorm.startsWith(targetChar);
+}
+function _wcEsc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function _wcBuildCaches() {
+  if (_wcValidSetCache && _wcInfoMapCache && _wcStarterPoolCache) return;
+  const vset = new Set();
+  const info = new Map();
+  const starters = [];
+
+  const registerInfo = (rawWord, meta) => {
+    const clean = String(rawWord || '').trim().replace(/^[^a-zA-ZäöüÄÖÜßẞ]+|[^a-zA-ZäöüÄÖÜßẞ]+$/g, '');
+    if (!/^[a-zA-ZäöüÄÖÜßẞ]{2,}$/.test(clean)) return;
+    const key = _wcNormDe(clean);
+    vset.add(key);
+    const existing = info.get(key);
+    if (!existing || (!existing.exDe && meta.exDe) || (!existing.tr && meta.tr)) {
+      info.set(key, {
+        word: key,
+        displayWord: meta.displayWord || (meta.type === 'noun' ? _wcCapDe(clean) : clean),
+        type: meta.type || (existing && existing.type) || 'word',
+        article: meta.article || (existing && existing.article) || '',
+        tr: meta.tr || (existing && existing.tr) || '',
+        exDe: meta.exDe || (existing && existing.exDe) || '',
+        exTr: meta.exTr || (existing && existing.exTr) || ''
+      });
+    }
+  };
+
+  // 1) WORDLE_DE_WORDS (en zengin örnek cümle + fiil bilgisi)
+  try {
+    if (typeof WORDLE_DE_WORDS !== 'undefined' && Array.isArray(WORDLE_DE_WORDS)) {
+      WORDLE_DE_WORDS.forEach(item => {
+        if (!item || !item.word) return;
+        const isVerb = item.type === 'verb';
+        const art = item.article || '';
+        const disp = isVerb ? _wcNormDe(item.word) : (art ? `${art} ${_wcCapDe(item.word)}` : _wcCapDe(item.word));
+        const meta = {
+          displayWord: disp,
+          type: isVerb ? 'verb' : (art ? 'noun' : (item.type || 'word')),
+          article: art,
+          tr: item.tr || '',
+          exDe: item.exampleDe || (item.example && item.example.de) || '',
+          exTr: item.exampleTr || (item.example && item.example.tr) || ''
+        };
+        registerInfo(item.word, meta);
+        starters.push(_wcNormDe(item.word));
+      });
+    }
+  } catch (e) {}
+
+  // 2) DEFAULT_WORDS (235 isim + 167 fiil + sıfatlar)
+  try {
+    if (typeof DEFAULT_WORDS !== 'undefined' && Array.isArray(DEFAULT_WORDS)) {
+      DEFAULT_WORDS.forEach(w => {
+        if (!w || !w.de) return;
+        const base = String(w.de).trim().split(/\s+/)[0];
+        const isNoun = w.type === 'noun';
+        const isVerb = w.type === 'verb';
+        const art = isNoun ? (w.article || '') : '';
+        const disp = isNoun ? (art ? `${art} ${_wcCapDe(base)}` : _wcCapDe(base)) : _wcNormDe(base);
+        const exDe = w.exampleDe || (isNoun && art
+          ? `Das ist ${art === 'der' ? 'ein' : (art === 'die' ? 'eine' : 'ein')} ${_wcCapDe(base)}.`
+          : (isVerb ? `Ich möchte heute ${_wcNormDe(base)}.` : `Das Wort „${base}“ ist sehr nützlich.`));
+        const exTr = w.exampleTr || (w.tr
+          ? (isNoun ? `Bu bir ${w.tr}.` : (isVerb ? `Bugün ${w.tr} istiyorum.` : `„${w.tr}“ kelimesi çok kullanışlıdır.`))
+          : '');
+        registerInfo(base, {
+          displayWord: disp,
+          type: w.type || 'word',
+          article: art,
+          tr: w.tr || '',
+          exDe,
+          exTr
+        });
+        if (/^[a-zA-ZäöüÄÖÜßẞ]{3,}$/.test(base) && (isNoun || isVerb) && w.tr) {
+          starters.push(_wcNormDe(base));
+        }
+      });
+    }
+  } catch (e) {}
+
+  // 3) Ek yerel kelimeler (sözlük kapsamını büyüt)
+  const addTokens = (str) => {
+    if (!str || typeof str !== 'string') return;
+    const tokens = str.match(/[a-zA-ZäöüÄÖÜßẞ]{2,}/g);
+    if (!tokens) return;
+    tokens.forEach(t => vset.add(_wcNormDe(t)));
+  };
+  try {
+    if (typeof words !== 'undefined' && Array.isArray(words)) {
+      words.forEach(w => { if (w) { addTokens(w.de); addTokens(w.exampleDe); } });
+    }
+    if (typeof A2_STORIES !== 'undefined' && Array.isArray(A2_STORIES)) {
+      A2_STORIES.forEach(st => { if (st && Array.isArray(st.sentences)) st.sentences.forEach(sn => addTokens(sn && sn.de)); });
+    }
+    if (typeof BUILD_EXERCISES !== 'undefined' && Array.isArray(BUILD_EXERCISES)) {
+      BUILD_EXERCISES.forEach(ex => { if (ex) { addTokens(ex.answer); addTokens(ex.sentence); } });
+    }
+  } catch (e) {}
+
+  _wcValidSetCache = vset;
+  _wcInfoMapCache = info;
+  _wcStarterPoolCache = Array.from(new Set(starters)).filter(k => info.has(k) && info.get(k).tr);
+}
+
+function _wcTypeLabel(type, article) {
+  if (type === 'verb') return 'Fiil';
+  if (type === 'noun') return article ? `İsim (${article})` : 'İsim';
+  if (type === 'adj' || type === 'adjective') return 'Sıfat';
+  if (type === 'adv' || type === 'adverb') return 'Zarf';
+  return 'Kelime';
+}
+
+async function _wcTranslateDeToTr(word) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=tr&dt=t&q=${encodeURIComponent(word)}`;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (timer) clearTimeout(timer);
+    if (!res.ok) return '';
+    const data = await res.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      return data[0].map(p => (p && p[0]) || '').join('').trim();
+    }
+    return '';
+  } catch (e) {
+    if (timer) clearTimeout(timer);
+    return '';
+  }
+}
+
+function wcInsertChar(ch) {
+  const inp = document.getElementById('wc-input');
+  if (!inp) return;
+  const start = inp.selectionStart != null ? inp.selectionStart : inp.value.length;
+  const end = inp.selectionEnd != null ? inp.selectionEnd : inp.value.length;
+  inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+  inp.focus();
+  try { inp.setSelectionRange(start + ch.length, start + ch.length); } catch (e) {}
+}
+
+function wcSpeakCurrent() {
+  if (!wcState.chain.length) return;
+  const cur = wcState.chain[wcState.chain.length - 1];
+  if (typeof speakGerman === 'function') speakGerman(cur.exDe || cur.displayWord || cur.word);
+}
+
+function wcSpeakWord(idx) {
+  const item = wcState.chain[idx];
+  if (!item || typeof speakGerman !== 'function') return;
+  speakGerman(item.exDe || item.displayWord || item.word);
+}
+
+function wcSetStatus(msg, tone) {
+  const el = document.getElementById('wc-status-msg');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'text-[11px] font-bold min-h-[16px] ' + (
+    tone === 'ok' ? 'text-emerald-300' :
+    tone === 'err' ? 'text-rose-300' :
+    tone === 'warn' ? 'text-amber-300' : 'text-gray-400'
+  );
+}
+
+function _wcShakeInput() {
+  const wrap = document.getElementById('wc-input-wrap');
+  if (!wrap) return;
+  wrap.classList.remove('wc-shake');
+  void wrap.offsetWidth;
+  wrap.classList.add('wc-shake');
+}
+
+function wcStartNewGame() {
+  _wcBuildCaches();
+  const pool = _wcStarterPoolCache;
+  if (!pool.length) return;
+  const pickKey = pool[Math.floor(Math.random() * pool.length)];
+  const meta = _wcInfoMapCache.get(pickKey);
+  wcState.chain = [{
+    word: meta.word,
+    displayWord: meta.displayWord,
+    type: meta.type,
+    article: meta.article,
+    tr: meta.tr,
+    exDe: meta.exDe,
+    exTr: meta.exTr,
+    isStarter: true
+  }];
+  wcState.used = new Set([meta.word]);
+  wcState.xpEarned = 0;
+  wcState.hintShownFor = '';
+  wcState.checking = false;
+  const _wcBtn = document.getElementById('wc-submit-btn');
+  if (_wcBtn) { _wcBtn.disabled = false; _wcBtn.textContent = 'Gönder'; }
+  wcSetStatus(`Başlangıç kelimesi hazır! „${_wcFormatTargetLabel(_wcLastTargetChar(meta.word))}“ harfi ile başlayan bir Almanca kelime yaz.`, '');
+  const inp = document.getElementById('wc-input');
+  if (inp) inp.value = '';
+  renderWordChainView();
+}
+
+function wcShowHint() {
+  _wcBuildCaches();
+  if (!wcState.chain.length) return;
+  const cur = wcState.chain[wcState.chain.length - 1];
+  const target = _wcLastTargetChar(cur.word);
+  const candidates = [];
+  _wcInfoMapCache.forEach((meta, key) => {
+    if (!wcState.used.has(key) && _wcMatchesStart(key, target) && meta.tr) {
+      candidates.push(meta);
+    }
+  });
+  if (!candidates.length) {
+    wcSetStatus('Bu harfle kayıtlı ipucu kalmadı, farklı bir Almanca kelime deneyebilir veya yeni kelime açabilirsin.', 'warn');
+    return;
+  }
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  const prefix = Array.from(pick.word).slice(0, 2).join('').toLocaleUpperCase('de-DE');
+  wcSetStatus(`💡 İpucu: „${prefix}...“ (${pick.tr})`, 'warn');
+}
+
+async function wcSubmitWord() {
+  if (wcState.checking) return;
+  _wcBuildCaches();
+  const inp = document.getElementById('wc-input');
+  const btn = document.getElementById('wc-submit-btn');
+  if (!inp || !wcState.chain.length) return;
+
+  const raw = inp.value.trim();
+  if (!raw) {
+    _wcShakeInput();
+    wcSetStatus('Bir Almanca kelime yazmalısın.', 'err');
+    return;
+  }
+  if (!/^[a-zA-ZäöüÄÖÜßẞ]+$/.test(raw) || Array.from(raw).length < 2) {
+    _wcShakeInput();
+    wcSetStatus('Sadece tek bir Almanca kelime (en az 2 harf) girebilirsin.', 'err');
+    return;
+  }
+
+  const key = _wcNormDe(raw);
+  const cur = wcState.chain[wcState.chain.length - 1];
+  const target = _wcLastTargetChar(cur.word);
+
+  if (!_wcMatchesStart(key, target)) {
+    _wcShakeInput();
+    wcSetStatus(`Kelime „${_wcFormatTargetLabel(target)}“ harfi ile başlamalı!`, 'err');
+    return;
+  }
+  if (wcState.used.has(key)) {
+    _wcShakeInput();
+    wcSetStatus('Bu kelime zincirde zaten kullanıldı! Başka bir kelime dene.', 'err');
+    return;
+  }
+
+  let valid = _wcValidSetCache.has(key);
+  if (!valid && typeof _wdIsValidGermanWordOnline === 'function') {
+    wcState.checking = true;
+    if (btn) { btn.disabled = true; btn.textContent = '...'; }
+    wcSetStatus('Sözlükten kontrol ediliyor...', '');
+    valid = await _wdIsValidGermanWordOnline(key);
+    wcState.checking = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'Gönder'; }
+    if (valid) _wcValidSetCache.add(key);
+  }
+
+  if (!valid) {
+    _wcShakeInput();
+    wcSetStatus('Geçerli bir Almanca kelime bulunamadı. Tekrar dene!', 'err');
+    return;
+  }
+
+  let meta = _wcInfoMapCache.get(key);
+  let tr = meta ? meta.tr : '';
+  let exDe = meta ? meta.exDe : '';
+  let exTr = meta ? meta.exTr : '';
+  let type = meta ? meta.type : (key.endsWith('en') ? 'verb' : 'word');
+  let article = meta ? meta.article : '';
+  let displayWord = meta ? meta.displayWord : (type === 'verb' ? key : _wcCapDe(raw));
+
+  if (!tr) {
+    tr = await _wcTranslateDeToTr(displayWord);
+  }
+  if (!exDe) {
+    if (type === 'verb') {
+      exDe = `Ich möchte heute ${key}.`;
+      exTr = tr ? `Bugün ${tr} istiyorum.` : '';
+    } else if (article) {
+      exDe = `Ich sehe ${article === 'der' ? 'einen' : (article === 'die' ? 'eine' : 'ein')} ${_wcCapDe(key)}.`;
+      exTr = tr ? `Bir ${tr} görüyorum.` : '';
+    } else {
+      exDe = `Das Wort „${displayWord}“ ist auf Deutsch sehr nützlich.`;
+      exTr = tr ? `„${tr}“ kelimesi Almancada çok kullanışlıdır.` : '';
+    }
+  }
+
+  wcState.chain.push({ word: key, displayWord, type, article, tr: tr || '(Çeviri bulunamadı)', exDe, exTr, isStarter: false });
+  wcState.used.add(key);
+
+  const userCount = wcState.chain.length - 1;
+  let pts = 5;
+  if (userCount % 5 === 0) pts += 10;
+  wcState.xpEarned += pts;
+  stats.xp = (Number(stats.xp) || 0) + pts;
+  saveStats();
+  try { updateStatsUI(); } catch (e) {}
+
+  if (userCount > wcState.best) {
+    wcState.best = userCount;
+    safeStorageSet(WC_BEST_KEY, String(wcState.best));
+  }
+
+  inp.value = '';
+  const nextChar = _wcFormatTargetLabel(_wcLastTargetChar(key));
+  wcSetStatus(`✓ +${pts} XP! Şimdi „${nextChar}“ harfi ile devam et.`, 'ok');
+  updateHomeGameBadges();
+  renderWordChainView();
+  inp.focus();
+}
+
+function renderWordChainView() {
+  _wcBuildCaches();
+  if (!wcState.chain.length) {
+    wcStartNewGame();
+    return;
+  }
+  const cur = wcState.chain[wcState.chain.length - 1];
+  const target = _wcLastTargetChar(cur.word);
+  const chainLen = wcState.chain.length - 1;
+
+  const chainEl = document.getElementById('wc-stat-chain');
+  const bestEl = document.getElementById('wc-stat-best');
+  const xpEl = document.getElementById('wc-xp-earned');
+  const curTypeEl = document.getElementById('wc-cur-type');
+  const curWordEl = document.getElementById('wc-cur-word');
+  const curTrEl = document.getElementById('wc-cur-tr');
+  const targetEl = document.getElementById('wc-target-letter');
+  const exDeEl = document.getElementById('wc-cur-ex-de');
+  const exTrEl = document.getElementById('wc-cur-ex-tr');
+
+  if (chainEl) chainEl.textContent = String(chainLen);
+  if (bestEl) bestEl.textContent = String(wcState.best);
+  if (xpEl) xpEl.textContent = `+${wcState.xpEarned} XP`;
+  if (curTypeEl) curTypeEl.textContent = _wcTypeLabel(cur.type, cur.article);
+
+  if (curWordEl) {
+    const disp = cur.displayWord || cur.word;
+    const chars = Array.from(disp);
+    if (chars.length >= 1) {
+      const head = _wcEsc(chars.slice(0, -1).join(''));
+      const tail = _wcEsc(chars[chars.length - 1]);
+      curWordEl.innerHTML = `${head}<span class="wc-last-char">${tail}</span>`;
+    } else {
+      curWordEl.textContent = disp;
+    }
+  }
+  if (curTrEl) curTrEl.textContent = cur.tr ? `🇹🇷 ${cur.tr}` : '';
+  if (targetEl) targetEl.textContent = _wcFormatTargetLabel(target);
+  if (exDeEl) exDeEl.textContent = cur.exDe || '';
+  if (exTrEl) exTrEl.textContent = cur.exTr || '';
+
+  const listEl = document.getElementById('wc-chain-list');
+  if (listEl) {
+    const items = wcState.chain.slice().reverse();
+    listEl.innerHTML = items.map((it, revIdx) => {
+      const origIdx = wcState.chain.length - 1 - revIdx;
+      const isLatest = revIdx === 0;
+      const stepLabel = it.isStarter ? 'Başlangıç' : `#${origIdx}`;
+      return `<div class="wc-chain-item ${isLatest ? 'wc-latest' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#1B263B] text-amber-300">${stepLabel}</span>
+              <span class="text-sm font-black text-white">${_wcEsc(it.displayWord)}</span>
+              <span class="text-[10px] font-bold text-gray-400">${_wcEsc(_wcTypeLabel(it.type, it.article))}</span>
+            </div>
+            <div class="text-xs font-bold text-emerald-300 mt-1">🇹🇷 ${_wcEsc(it.tr)}</div>
+            ${it.exDe ? `<div class="text-[11px] text-gray-300 mt-1 italic">${_wcEsc(it.exDe)}</div>` : ''}
+            ${it.exTr ? `<div class="text-[10px] text-gray-400">${_wcEsc(it.exTr)}</div>` : ''}
+          </div>
+          <button type="button" onclick="wcSpeakWord(${origIdx})" class="shrink-0 text-[11px] font-black px-2 py-1 rounded-lg bg-[#1A253A] border border-[#2C3E5B] text-sky-300 hover:bg-[#23334F]" title="Dinle">🔊</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+
+/* =========================================================
+   ARTIKEL BLITZ (DER · DIE · DAS)
+   ========================================================= */
+const AB_BEST_KEY = 'dl_artikelblitz_best_v1';
+let _abPoolCache = null;
+
+const abState = {
+  level: 'all',
+  mode: 'timed', // 'timed' | 'lives'
+  running: false,
+  locked: false,
+  score: 0,
+  correct: 0,
+  total: 0,
+  streak: 0,
+  combo: 1,
+  lives: 3,
+  timeLeft: 60,
+  timerId: null,
+  current: null,
+  deck: [],
+  mistakes: [],
+  best: parseInt(safeStorageGet(AB_BEST_KEY) || '0', 10) || 0
+};
+
+function _abGetPool() {
+  if (!_abPoolCache) {
+    const seen = new Set();
+    const arr = [];
+    const addNoun = (article, word, tr, level) => {
+      const a = String(article || '').trim().toLowerCase();
+      const w = String(word || '').trim().split(/\s+/)[0];
+      if (!['der', 'die', 'das'].includes(a) || !w) return;
+      const k = w.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k);
+      arr.push({ article: a, de: w, tr: String(tr || '').trim(), level: level === 'A2' ? 'A2' : 'A1' });
+    };
+    try {
+      if (typeof DEFAULT_WORDS !== 'undefined' && Array.isArray(DEFAULT_WORDS)) {
+        DEFAULT_WORDS.forEach(w => {
+          if (w && w.type === 'noun') addNoun(w.article, w.de, w.tr, w.level);
+        });
+      }
+      if (typeof WORDLE_DE_WORDS !== 'undefined' && Array.isArray(WORDLE_DE_WORDS)) {
+        WORDLE_DE_WORDS.forEach(w => {
+          if (w && w.article) addNoun(w.article, w.word, w.tr, w.level || 'A1');
+        });
+      }
+    } catch (e) {}
+    _abPoolCache = arr;
+  }
+  if (abState.level === 'all') return _abPoolCache.slice();
+  return _abPoolCache.filter(x => x.level === abState.level);
+}
+
+function _abShuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function abSetLevel(lvl) {
+  abState.level = lvl;
+  ['all', 'A1', 'A2'].forEach(id => {
+    const btn = document.getElementById(`ab-lvl-${id}`);
+    if (btn) btn.classList.toggle('ab-pill-active', id === lvl);
+  });
+}
+
+function _abClearTimer() {
+  if (abState.timerId) {
+    clearInterval(abState.timerId);
+    abState.timerId = null;
+  }
+}
+
+function abRenderBest() {
+  const el = document.getElementById('ab-stat-best');
+  if (el) el.textContent = String(abState.best);
+}
+
+function abShowScreen(name) {
+  ['intro', 'play', 'summary'].forEach(s => {
+    const el = document.getElementById(`ab-${s}`);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+  abRenderBest();
+}
+
+function abStopToIntro() {
+  _abClearTimer();
+  abState.running = false;
+  abState.locked = false;
+  abShowScreen('intro');
+}
+
+function abStart(mode) {
+  _abClearTimer();
+  const pool = _abGetPool();
+  if (!pool.length) {
+    if (typeof showToast === 'function') showToast('Bu seviye için isim bulunamadı.');
+    return;
+  }
+  abState.mode = mode || 'timed';
+  abState.running = true;
+  abState.locked = false;
+  abState.score = 0;
+  abState.correct = 0;
+  abState.total = 0;
+  abState.streak = 0;
+  abState.combo = 1;
+  abState.lives = 3;
+  abState.timeLeft = 60;
+  abState.deck = _abShuffle(pool.slice());
+  abState.mistakes = [];
+
+  const barWrap = document.getElementById('ab-timer-bar-wrap');
+  if (barWrap) barWrap.classList.toggle('hidden', abState.mode !== 'timed');
+
+  const fb = document.getElementById('ab-feedback');
+  if (fb) { fb.textContent = ''; fb.className = 'text-center text-xs font-extrabold min-h-[18px] text-gray-300'; }
+
+  abShowScreen('play');
+  abUpdateHud();
+  abNextWord();
+
+  if (abState.mode === 'timed') {
+    abState.timerId = setInterval(() => {
+      if (!abState.running) { _abClearTimer(); return; }
+      abState.timeLeft -= 1;
+      abUpdateHud();
+      if (abState.timeLeft <= 0) {
+        abFinish();
+      }
+    }, 1000);
+  }
+}
+
+function abRestartSame() {
+  abStart(abState.mode);
+}
+
+function abUpdateHud() {
+  const modeEl = document.getElementById('ab-hud-mode');
+  const scoreEl = document.getElementById('ab-hud-score');
+  const comboEl = document.getElementById('ab-hud-combo');
+  const barEl = document.getElementById('ab-timer-bar');
+  if (modeEl) {
+    modeEl.textContent = abState.mode === 'timed'
+      ? `⏱️ ${Math.max(0, abState.timeLeft)}s`
+      : ('❤️'.repeat(Math.max(0, abState.lives)) + '🖤'.repeat(Math.max(0, 3 - abState.lives)));
+  }
+  if (scoreEl) scoreEl.textContent = String(abState.score);
+  if (comboEl) comboEl.textContent = `x${abState.combo}${abState.streak >= 3 ? ' 🔥' : ''}`;
+  if (barEl && abState.mode === 'timed') {
+    const pct = Math.max(0, Math.min(100, (abState.timeLeft / 60) * 100));
+    barEl.style.width = pct + '%';
+  }
+}
+
+function abNextWord() {
+  if (!abState.deck.length) {
+    abState.deck = _abShuffle(_abGetPool());
+  }
+  abState.current = abState.deck.pop();
+  const card = document.getElementById('ab-card');
+  if (card) card.classList.remove('ab-ok', 'ab-bad');
+  const lvlEl = document.getElementById('ab-word-lvl');
+  const deEl = document.getElementById('ab-word-de');
+  const trEl = document.getElementById('ab-word-tr');
+  if (lvlEl) lvlEl.textContent = abState.current.level;
+  if (deEl) deEl.textContent = abState.current.de;
+  if (trEl) trEl.textContent = 'Anlamı görmek için cevapla';
+  abState.locked = false;
+}
+
+function abSpeakCurrent() {
+  if (!abState.current || typeof speakGerman !== 'function') return;
+  speakGerman(abState.current.de);
+}
+
+function abAnswer(choice) {
+  if (!abState.running || abState.locked || !abState.current) return;
+  abState.locked = true;
+  abState.total += 1;
+  const item = abState.current;
+  const ok = choice === item.article;
+
+  const card = document.getElementById('ab-card');
+  const trEl = document.getElementById('ab-word-tr');
+  const fb = document.getElementById('ab-feedback');
+
+  if (trEl) trEl.textContent = `🇹🇷 ${item.tr}`;
+
+  if (ok) {
+    abState.correct += 1;
+    abState.streak += 1;
+    abState.combo = Math.min(5, 1 + Math.floor(abState.streak / 3));
+    const gain = 10 * abState.combo;
+    abState.score += gain;
+    if (card) card.classList.add('ab-ok');
+    if (fb) {
+      fb.textContent = `✓ Doğru! ${item.article} ${item.de} (+${gain})`;
+      fb.className = 'text-center text-xs font-extrabold min-h-[18px] text-emerald-300';
+    }
+    abUpdateHud();
+    setTimeout(() => {
+      if (abState.running) abNextWord();
+    }, 340);
+  } else {
+    abState.streak = 0;
+    abState.combo = 1;
+    abState.mistakes.push(item);
+    if (abState.mode === 'lives') abState.lives -= 1;
+    if (card) card.classList.add('ab-bad');
+    if (fb) {
+      fb.textContent = `✗ Yanlış! Doğrusu: ${item.article} ${item.de} (${item.tr})`;
+      fb.className = 'text-center text-xs font-extrabold min-h-[18px] text-rose-300';
+    }
+    abUpdateHud();
+    setTimeout(() => {
+      if (!abState.running) return;
+      if (abState.mode === 'lives' && abState.lives <= 0) {
+        abFinish();
+      } else {
+        abNextWord();
+      }
+    }, 900);
+  }
+}
+
+function abFinish() {
+  _abClearTimer();
+  abState.running = false;
+  abState.locked = false;
+
+  const isNewBest = abState.score > abState.best;
+  if (isNewBest) {
+    abState.best = abState.score;
+    safeStorageSet(AB_BEST_KEY, String(abState.best));
+  }
+
+  const xp = Math.min(60, Math.round(abState.score / 10));
+  if (xp > 0) {
+    stats.xp = (Number(stats.xp) || 0) + xp;
+    saveStats();
+    try { updateStatsUI(); } catch (e) {}
+  }
+
+  const emojiEl = document.getElementById('ab-sum-emoji');
+  const subEl = document.getElementById('ab-sum-sub');
+  const scoreEl = document.getElementById('ab-sum-score');
+  const accEl = document.getElementById('ab-sum-acc');
+  const xpEl = document.getElementById('ab-sum-xp');
+  const mWrap = document.getElementById('ab-sum-mistakes');
+  const mList = document.getElementById('ab-sum-mistakes-list');
+
+  if (emojiEl) emojiEl.textContent = isNewBest ? '🏆' : (abState.correct >= 8 ? '🎉' : '⚡');
+  if (subEl) subEl.textContent = isNewBest ? 'Yeni rekor kırdın!' : (abState.mode === 'timed' ? '60 saniyelik tur tamamlandı.' : '3 can hakkın tamamlandı.');
+  if (scoreEl) scoreEl.textContent = String(abState.score);
+  if (accEl) accEl.textContent = `${abState.correct}/${abState.total}`;
+  if (xpEl) xpEl.textContent = `+${xp} XP`;
+
+  if (mWrap && mList) {
+    if (abState.mistakes.length) {
+      mWrap.classList.remove('hidden');
+      mList.innerHTML = abState.mistakes.map(m => {
+        const cls = m.article === 'der' ? 'text-sky-300' : (m.article === 'die' ? 'text-rose-300' : 'text-emerald-300');
+        return `<div class="rounded-xl bg-[#0F172A] border border-[#243248] px-3 py-1.5 text-xs flex items-center justify-between gap-2">
+          <span><b class="${cls}">${m.article}</b> <span class="text-white font-bold">${_wcEsc(m.de)}</span></span>
+          <span class="text-[11px] text-gray-400 truncate">${_wcEsc(m.tr)}</span>
+        </div>`;
+      }).join('');
+    } else {
+      mWrap.classList.add('hidden');
+    }
+  }
+
+  updateHomeGameBadges();
+  abShowScreen('summary');
+}
+
+// Klavye kısayolları: Artikel Blitz (1/2/3 veya ok tuşları)
+document.addEventListener('keydown', (e) => {
+  const view = document.getElementById('view-artikelblitz');
+  if (!view || view.classList.contains('hidden') || !abState.running) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  const am = document.getElementById('account-modal');
+  if (am && !am.classList.contains('hidden')) return;
+  if (e.key === '1' || e.key === 'ArrowLeft') { e.preventDefault(); abAnswer('der'); }
+  else if (e.key === '2' || e.key === 'ArrowDown') { e.preventDefault(); abAnswer('die'); }
+  else if (e.key === '3' || e.key === 'ArrowRight') { e.preventDefault(); abAnswer('das'); }
+});
+
+function updateHomeGameBadges() {
+  const wcBadge = document.getElementById('home-wordchain-badge');
+  if (wcBadge) wcBadge.textContent = wcState.best > 0 ? `Rekor: ${wcState.best}` : 'Wortkette';
+  const abBadge = document.getElementById('home-artikelblitz-badge');
+  if (abBadge) abBadge.textContent = abState.best > 0 ? `Rekor: ${abState.best}` : 'der · die · das';
+}
+
+// showView kancası: yeni oyunları açarken hazırla, çıkarken zamanlayıcıyı temizle
+const _origShowViewGames2 = showView;
+showView = function(viewName) {
+  if (viewName !== 'artikelblitz') _abClearTimer();
+  _origShowViewGames2(viewName);
+  if (viewName === 'wordchain') renderWordChainView();
+  if (viewName === 'artikelblitz') {
+    if (!abState.running) abShowScreen('intro');
+  }
+  if (viewName === 'home') updateHomeGameBadges();
+};
+
+setTimeout(updateHomeGameBadges, 180);
+
+
+
+/* =========================================================
+   PAYLAŞIMLI ONLINE MİNİ-OYUN (FIREBASE) YÖNETİMİ
+   ========================================================= */
+let _mgPollTimer = null;
+let _mgPollInFlight = false;
+
+function _mgBaseUrl() {
+  return (typeof getVsBaseUrl === 'function') ? getVsBaseUrl() : '';
+}
+function _mgMe() {
+  return (typeof getMyVsName === 'function') ? getMyVsName() : '';
+}
+function _mgEsc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function _mgNormUser(s) {
+  return String(s || '').trim().replace(/^@+/, '').toLowerCase();
+}
+
+async function _mgFetchJson(url, opts) {
+  const res = await fetch(url, opts);
+  if (!res.ok) return null;
+  return await res.json();
+}
+
+function _renderHomeMiniGameBanner(boggleInvites, hmInvites) {
+  const banner = document.getElementById('home-minigame-invite-banner');
+  const list = document.getElementById('home-mg-invite-list');
+  const cnt = document.getElementById('home-mg-invite-count');
+  const total = boggleInvites.length + hmInvites.length;
+  if (cnt) cnt.textContent = String(total);
+  if (!banner || !list) return;
+  if (total === 0) {
+    banner.classList.add('hidden');
+    list.innerHTML = '';
+    return;
+  }
+  banner.classList.remove('hidden');
+  const rows = [];
+  boggleInvites.forEach(r => {
+    const rid = _mgEsc(r.id);
+    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-purple-500/30 px-2.5 py-2">
+      <div class="min-w-0">
+        <div class="text-xs font-black text-white truncate">🔠 @${_mgEsc(r.from)} → Harf Avı (4×4)</div>
+        <div class="text-[10px] text-purple-200/80">90 sn aynı tahta • ${_inviteRemainSec(r)}s kaldı</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="bgAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Kabul Et</button>
+        <button type="button" onclick="bgDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+      </div>
+    </div>`);
+  });
+  hmInvites.forEach(r => {
+    const rid = _mgEsc(r.id);
+    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-rose-500/30 px-2.5 py-2">
+      <div class="min-w-0">
+        <div class="text-xs font-black text-white truncate">🪢 @${_mgEsc(r.from)} → Adam Asmaca</div>
+        <div class="text-[10px] text-rose-200/80">${r.hint ? `İpucu: ${_mgEsc(r.hint)}` : 'Gizli Almanca kelime'} • ${_inviteRemainSec(r)}s kaldı</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="hmAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Oyna</button>
+        <button type="button" onclick="hmDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+      </div>
+    </div>`);
+  });
+  list.innerHTML = rows.join('');
+}
+
+async function pollMiniGameRooms() {
+  const base = _mgBaseUrl();
+  const me = _mgNormUser(_mgMe());
+  if (!base || !me || _mgPollInFlight) return;
+  _mgPollInFlight = true;
+  try {
+    const [bgRaw, hmRaw] = await Promise.all([
+      _mgFetchJson(`${base}/deutschlab_minigames/boggle.json`).catch(() => null),
+      _mgFetchJson(`${base}/deutschlab_minigames/hangman.json`).catch(() => null)
+    ]);
+
+    const now = Date.now();
+    const bgInvites = [];
+    if (bgRaw && typeof bgRaw === 'object') {
+      Object.entries(bgRaw).forEach(([id, r]) => {
+        if (!r || typeof r !== 'object') return;
+        if (r.status === 'pending' && _isInviteExpired(r, now)) {
+          if (!_vsExpiredSentIds.has('bg_' + id)) {
+            _vsExpiredSentIds.add('bg_' + id);
+            fetch(`${base}/deutschlab_minigames/boggle/${id}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
+          }
+          return;
+        }
+        if (now - _parseInviteTs(r.createdAt) > 1000 * 60 * 60 * 24) return;
+        if (_mgNormUser(r.to) === me && r.status === 'pending') {
+          bgInvites.push({ ...r, id });
+        }
+        // Aktif online Harf Avı odasını güncelle
+        if (bgState.onlineRoomId === id && bgState.running) {
+          const isHost = _mgNormUser(r.from) === me;
+          const oppScore = isHost ? (r.toScore || 0) : (r.fromScore || 0);
+          const oppWords = isHost ? (Array.isArray(r.toWords) ? r.toWords : []) : (Array.isArray(r.fromWords) ? r.fromWords : []);
+          bgState.oppScore = oppScore;
+          bgState.oppWords = oppWords;
+          bgUpdateScoreUI();
+        }
+      });
+    }
+
+    const hmInvites = [];
+    if (hmRaw && typeof hmRaw === 'object') {
+      Object.entries(hmRaw).forEach(([id, r]) => {
+        if (!r || typeof r !== 'object') return;
+        if (r.status === 'pending' && _isInviteExpired(r, now)) {
+          if (!_vsExpiredSentIds.has('hm_' + id)) {
+            _vsExpiredSentIds.add('hm_' + id);
+            fetch(`${base}/deutschlab_minigames/hangman/${id}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
+          }
+          return;
+        }
+        if (now - _parseInviteTs(r.createdAt) > 1000 * 60 * 60 * 24) return;
+        if (_mgNormUser(r.to) === me && r.status === 'pending') {
+          hmInvites.push({ ...r, id });
+        }
+      });
+    }
+
+    _renderHomeMiniGameBanner(bgInvites, hmInvites);
+
+    // Boggle lobi gelen kutusu
+    const bgInEl = document.getElementById('bg-vs-incoming');
+    if (bgInEl) {
+      bgInEl.innerHTML = bgInvites.length ? bgInvites.map(r => {
+        const rid = _mgEsc(r.id);
+        return `<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-purple-500/40 px-3 py-2">
+          <span class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} seni bekliyor!</span>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="bgAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Kabul Et</button>
+            <button type="button" onclick="bgDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+          </div>
+        </div>`;
+      }).join('') : 'Henüz istek yok.';
+    }
+
+    // Hangman lobi gelen kutusu
+    const hmInEl = document.getElementById('hm-vs-incoming');
+    if (hmInEl) {
+      hmInEl.innerHTML = hmInvites.length ? hmInvites.map(r => {
+        const rid = _mgEsc(r.id);
+        return `<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-rose-500/40 px-3 py-2">
+          <div class="min-w-0">
+            <div class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} gizli kelime gönderdi!</div>
+            ${r.hint ? `<div class="text-[10px] text-amber-300">İpucu: ${_mgEsc(r.hint)}</div>` : ''}
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="hmAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Oyna</button>
+            <button type="button" onclick="hmDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+          </div>
+        </div>`;
+      }).join('') : 'Henüz istek yok.';
+    }
+  } catch (e) {
+  } finally {
+    _mgPollInFlight = false;
+  }
+}
+
+setTimeout(() => {
+  pollMiniGameRooms();
+  if (_mgPollTimer) clearInterval(_mgPollTimer);
+  _mgPollTimer = setInterval(pollMiniGameRooms, 7000);
+}, 1200);
+
+
+/* =========================================================
+   HARF AVI (BOGGLE DE 4x4) — BOT & ONLINE
+   ========================================================= */
+const BG_BEST_KEY = 'dl_boggle_best_v1';
+const BG_LETTERS_WEIGHTED = 'EEEEEEEEEEENNNNNNNNNIIIIIIISSSSSSSRRRRRRRAAAAAAATTTTTTTDDDDDHHHHHUUUUULLLLLCCCCGGGGMMMMMOOOBBBWWFFKKZZPPVVJJÄÖÜ';
+
+const bgState = {
+  grid: [],           // 16 uppercase German letters
+  path: [],           // selected tile indices [0..15]
+  allBoardWords: [],  // solvable real German words on current board
+  myWords: [],        // [{ word, pts, tr }]
+  myScore: 0,
+  oppWords: [],       // array of strings (or {word, pts})
+  oppScore: 0,
+  oppName: 'DeutschBot',
+  diff: 'med',
+  mode: 'bot',        // 'bot' | 'online'
+  onlineRoomId: null,
+  onlineIsHost: false,
+  timeLeft: 90,
+  running: false,
+  timerId: null,
+  botTimerId: null,
+  syncTimerId: null,
+  best: parseInt(safeStorageGet(BG_BEST_KEY) || '0', 10) || 0,
+  checking: false
+};
+
+function _bgScoreForLen(len) {
+  if (len >= 7) return 15;
+  if (len === 6) return 11;
+  if (len === 5) return 7;
+  if (len === 4) return 4;
+  return 2;
+}
+
+function _bgNeighbors(idx) {
+  const r = Math.floor(idx / 4), c = idx % 4;
+  const out = [];
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) out.push(nr * 4 + nc);
+    }
+  }
+  return out;
+}
+
+function _bgAreAdj(a, b) {
+  const ar = Math.floor(a / 4), ac = a % 4;
+  const br = Math.floor(b / 4), bc = b % 4;
+  return Math.abs(ar - br) <= 1 && Math.abs(ac - bc) <= 1 && a !== b;
+}
+
+function _bgGenerateGrid() {
+  _wcBuildCaches();
+  const grid = new Array(16).fill('');
+  // 2–3 garantili Almanca kelimeyi komşu yollara yerleştir
+  const shortPool = Array.from(_wcValidSetCache).filter(w => {
+    const chs = Array.from(w);
+    return chs.length >= 4 && chs.length <= 6 && !chs.includes('ß');
+  });
+  let placed = 0;
+  for (let attempt = 0; attempt < 25 && placed < 3; attempt++) {
+    const pick = shortPool[Math.floor(Math.random() * shortPool.length)];
+    if (!pick) break;
+    const letters = Array.from(pick).map(c => c.toLocaleUpperCase('de-DE'));
+    let start = Math.floor(Math.random() * 16);
+    if (grid[start] && grid[start] !== letters[0]) continue;
+    const used = new Set([start]);
+    const path = [start];
+    let ok = true;
+    for (let i = 1; i < letters.length; i++) {
+      const nbs = _bgNeighbors(path[path.length - 1]).filter(n => !used.has(n) && (!grid[n] || grid[n] === letters[i]));
+      if (!nbs.length) { ok = false; break; }
+      const nxt = nbs[Math.floor(Math.random() * nbs.length)];
+      used.add(nxt);
+      path.push(nxt);
+    }
+    if (ok) {
+      path.forEach((idx, i) => { grid[idx] = letters[i]; });
+      placed++;
+    }
+  }
+  for (let i = 0; i < 16; i++) {
+    if (!grid[i]) {
+      grid[i] = BG_LETTERS_WEIGHTED[Math.floor(Math.random() * BG_LETTERS_WEIGHTED.length)];
+    }
+  }
+  return grid;
+}
+
+function _bgSolveBoard(grid) {
+  _wcBuildCaches();
+  const dict = _wcValidSetCache;
+  // Prefix set oluştur
+  const prefixes = new Set();
+  const eligible = [];
+  dict.forEach(w => {
+    if (w.length >= 3 && w.length <= 8 && !w.includes('ß')) {
+      const up = w.toLocaleUpperCase('de-DE');
+      eligible.push(up);
+      for (let i = 1; i <= up.length; i++) prefixes.add(up.slice(0, i));
+    }
+  });
+  const wordSet = new Set(eligible);
+  const found = new Set();
+  const visited = new Array(16).fill(false);
+
+  const dfs = (idx, str) => {
+    if (!prefixes.has(str)) return;
+    if (str.length >= 3 && wordSet.has(str)) found.add(str);
+    if (str.length >= 8) return;
+    visited[idx] = true;
+    const nbs = _bgNeighbors(idx);
+    for (let i = 0; i < nbs.length; i++) {
+      const n = nbs[i];
+      if (!visited[n]) dfs(n, str + grid[n]);
+    }
+    visited[idx] = false;
+  };
+
+  for (let i = 0; i < 16; i++) dfs(i, grid[i]);
+  return Array.from(found).sort((a, b) => b.length - a.length || a.localeCompare(b, 'de'));
+}
+
+function bgSelectLobbyTab(tab) {
+  const bBtn = document.getElementById('bg-tab-bot');
+  const vBtn = document.getElementById('bg-tab-vs');
+  const bPan = document.getElementById('bg-lobby-bot');
+  const vPan = document.getElementById('bg-lobby-vs');
+  if (bBtn) bBtn.classList.toggle('mg-tab-active', tab === 'bot');
+  if (vBtn) vBtn.classList.toggle('mg-tab-active', tab === 'vs');
+  if (bPan) bPan.classList.toggle('hidden', tab !== 'bot');
+  if (vPan) vPan.classList.toggle('hidden', tab !== 'vs');
+  if (tab === 'vs') pollMiniGameRooms();
+}
+
+function bgSetDiff(d) {
+  bgState.diff = d;
+  ['easy', 'med', 'hard'].forEach(id => {
+    const btn = document.getElementById(`bg-diff-${id}`);
+    if (btn) btn.classList.toggle('mg-tab-active', id === d);
+  });
+}
+
+function _bgClearTimers() {
+  if (bgState.timerId) { clearInterval(bgState.timerId); bgState.timerId = null; }
+  if (bgState.botTimerId) { clearInterval(bgState.botTimerId); bgState.botTimerId = null; }
+  if (bgState.syncTimerId) { clearInterval(bgState.syncTimerId); bgState.syncTimerId = null; }
+}
+
+function bgShowScreen(s) {
+  ['intro', 'play', 'summary'].forEach(id => {
+    const el = document.getElementById(`bg-${id}`);
+    if (el) el.classList.toggle('hidden', id !== s);
+  });
+  const bestEl = document.getElementById('bg-stat-best');
+  if (bestEl) bestEl.textContent = String(bgState.best);
+}
+
+function bgStopToIntro() {
+  _bgClearTimers();
+  bgState.running = false;
+  bgState.onlineRoomId = null;
+  bgShowScreen('intro');
+}
+
+function _bgBeginMatch(grid, mode, oppName, roomId, isHost) {
+  _bgClearTimers();
+  bgState.grid = grid;
+  bgState.path = [];
+  bgState.allBoardWords = _bgSolveBoard(grid);
+  bgState.myWords = [];
+  bgState.myScore = 0;
+  bgState.oppWords = [];
+  bgState.oppScore = 0;
+  bgState.mode = mode;
+  bgState.oppName = oppName || 'DeutschBot';
+  bgState.onlineRoomId = roomId || null;
+  bgState.onlineIsHost = !!isHost;
+  bgState.timeLeft = 90;
+  bgState.running = true;
+  bgState.checking = false;
+
+  const oppLbl = document.getElementById('bg-opp-label');
+  const oppTitle = document.getElementById('bg-opp-words-title');
+  if (oppLbl) oppLbl.textContent = bgState.oppName.toUpperCase();
+  if (oppTitle) oppTitle.innerHTML = `${_mgEsc(bgState.oppName)} (<span id="bg-opp-count">0</span>)`;
+
+  const fb = document.getElementById('bg-feedback');
+  if (fb) { fb.textContent = ''; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-gray-300'; }
+
+  bgShowScreen('play');
+  bgRenderGrid();
+  bgUpdateScoreUI();
+
+  // 90 sn sayaç
+  bgState.timerId = setInterval(() => {
+    if (!bgState.running) { _bgClearTimers(); return; }
+    bgState.timeLeft -= 1;
+    const tEl = document.getElementById('bg-timer');
+    if (tEl) tEl.textContent = `${Math.max(0, bgState.timeLeft)}s`;
+    if (bgState.timeLeft <= 0) bgFinishMatch();
+  }, 1000);
+
+  // Online modda 3 sn'de bir rakip skorunu canlı senkronla
+  if (mode === 'online' && roomId) {
+    bgState.syncTimerId = setInterval(async () => {
+      if (!bgState.running || !bgState.onlineRoomId) return;
+      const base = _mgBaseUrl();
+      if (!base) return;
+      try {
+        const r = await _mgFetchJson(`${base}/deutschlab_minigames/boggle/${bgState.onlineRoomId}.json`);
+        if (!r || typeof r !== 'object') return;
+        const oppScore = bgState.onlineIsHost ? (r.toScore || 0) : (r.fromScore || 0);
+        const oppWords = bgState.onlineIsHost ? (Array.isArray(r.toWords) ? r.toWords : []) : (Array.isArray(r.fromWords) ? r.fromWords : []);
+        bgState.oppScore = oppScore;
+        bgState.oppWords = oppWords;
+        bgUpdateScoreUI();
+      } catch (e) {}
+    }, 3000);
+  }
+
+  // Bot otomatik kelime bulma
+  if (mode === 'bot') {
+    const intervalMs = bgState.diff === 'easy' ? 11000 : (bgState.diff === 'hard' ? 5200 : 7500);
+    const botPool = bgState.allBoardWords.slice().sort(() => Math.random() - 0.5);
+    let bIdx = 0;
+    const maxWords = bgState.diff === 'easy' ? 6 : (bgState.diff === 'hard' ? 15 : 10);
+    bgState.botTimerId = setInterval(() => {
+      if (!bgState.running || bIdx >= botPool.length || bgState.oppWords.length >= maxWords) return;
+      const w = botPool[bIdx++];
+      const pts = _bgScoreForLen(w.length);
+      bgState.oppWords.push(w);
+      bgState.oppScore += pts;
+      bgUpdateScoreUI();
+    }, intervalMs);
+  }
+}
+
+function bgStartBot() {
+  const grid = _bgGenerateGrid();
+  const label = bgState.diff === 'easy' ? 'Bot (Kolay)' : (bgState.diff === 'hard' ? 'Bot (Zor)' : 'Bot (Orta)');
+  _bgBeginMatch(grid, 'bot', label, null, false);
+}
+
+async function bgCreateOnlineRoom() {
+  const base = _mgBaseUrl();
+  const me = _mgMe();
+  const target = _mgNormUser(document.getElementById('bg-vs-target')?.value);
+  const stEl = document.getElementById('bg-vs-status');
+  if (!base || !me) {
+    if (stEl) stEl.textContent = 'Online oyun için önce hesabına giriş yapmalısın.';
+    return;
+  }
+  if (!target || target === _mgNormUser(me)) {
+    if (stEl) stEl.textContent = 'Geçerli bir arkadaş kullanıcı adı gir.';
+    return;
+  }
+  const grid = _bgGenerateGrid();
+  const roomId = `bg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const payload = {
+    id: roomId,
+    from: me,
+    to: target,
+    grid,
+    status: 'pending',
+    fromScore: 0,
+    toScore: 0,
+    fromWords: [],
+    toWords: [],
+    createdAt: Date.now()
+  };
+  try {
+    await fetch(`${base}/deutschlab_minigames/boggle/${roomId}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (stEl) stEl.textContent = `@${target} kullanıcısına Harf Avı isteği gönderildi!`;
+    if (typeof showToast === 'function') showToast(`Harf Avı isteği gönderildi → @${target}`);
+    _bgBeginMatch(grid, 'online', '@' + target, roomId, true);
+  } catch (e) {
+    if (stEl) stEl.textContent = 'Bağlantı hatası. Tekrar dene.';
+  }
+}
+
+async function bgAcceptRoom(roomId) {
+  const base = _mgBaseUrl();
+  if (!base) return;
+  try {
+    const r = await _mgFetchJson(`${base}/deutschlab_minigames/boggle/${roomId}.json`);
+    if (!r || !Array.isArray(r.grid)) { if (typeof showToast === 'function') showToast('Bu oyun isteği artık geçerli değil.'); return; }
+    if (r.status !== 'pending' || _isInviteExpired(r)) {
+      if (r.status === 'pending') fetch(`${base}/deutschlab_minigames/boggle/${roomId}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
+      if (typeof showToast === 'function') showToast('Bu isteğin süresi doldu (1 dk) ve iptal edildi.');
+      pollMiniGameRooms();
+      return;
+    }
+    await fetch(`${base}/deutschlab_minigames/boggle/${roomId}/status.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify('active')
+    });
+    showView('boggle');
+    _bgBeginMatch(r.grid, 'online', '@' + r.from, roomId, false);
+    pollMiniGameRooms();
+  } catch (e) {}
+}
+
+async function bgDeclineRoom(roomId) {
+  const base = _mgBaseUrl();
+  if (!base) return;
+  try {
+    await fetch(`${base}/deutschlab_minigames/boggle/${roomId}/status.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify('declined')
+    });
+    pollMiniGameRooms();
+  } catch (e) {}
+}
+
+function bgRenderGrid() {
+  const el = document.getElementById('bg-grid');
+  if (!el) return;
+  el.innerHTML = bgState.grid.map((ch, idx) => {
+    const pos = bgState.path.indexOf(idx);
+    const sel = pos !== -1;
+    return `<button type="button" onclick="bgTapTile(${idx})" class="bg-tile ${sel ? 'bg-selected' : ''}">
+      ${_mgEsc(ch)}${sel ? `<span class="bg-order">${pos + 1}</span>` : ''}
+    </button>`;
+  }).join('');
+  const curEl = document.getElementById('bg-cur-word');
+  if (curEl) {
+    curEl.textContent = bgState.path.length ? bgState.path.map(i => bgState.grid[i]).join('') : 'Harflere dokun...';
+  }
+}
+
+function bgTapTile(idx) {
+  if (!bgState.running) return;
+  const pos = bgState.path.indexOf(idx);
+  if (pos !== -1) {
+    if (pos === bgState.path.length - 1) bgState.path.pop();
+    else return;
+  } else {
+    if (bgState.path.length > 0 && !_bgAreAdj(bgState.path[bgState.path.length - 1], idx)) {
+      if (typeof showToast === 'function') showToast('Sadece komşu harfleri seçebilirsin!');
+      return;
+    }
+    bgState.path.push(idx);
+  }
+  bgRenderGrid();
+}
+
+function bgClearPath() {
+  bgState.path = [];
+  bgRenderGrid();
+}
+
+async function bgSubmitPath() {
+  if (!bgState.running || bgState.checking) return;
+  const word = bgState.path.map(i => bgState.grid[i]).join('');
+  const fb = document.getElementById('bg-feedback');
+  if (Array.from(word).length < 3) {
+    if (fb) { fb.textContent = 'En az 3 harfli kelime seçmelisin.'; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-amber-300'; }
+    return;
+  }
+  if (bgState.myWords.some(x => x.word === word)) {
+    if (fb) { fb.textContent = 'Bu kelimeyi zaten buldun!'; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-amber-300'; }
+    bgClearPath();
+    return;
+  }
+
+  _wcBuildCaches();
+  const key = _wcNormDe(word);
+  let valid = bgState.allBoardWords.includes(word) || _wcValidSetCache.has(key);
+  if (!valid && typeof _wdIsValidGermanWordOnline === 'function') {
+    bgState.checking = true;
+    if (fb) { fb.textContent = 'Kontrol ediliyor...'; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-gray-300'; }
+    valid = await _wdIsValidGermanWordOnline(key);
+    bgState.checking = false;
+  }
+
+  if (!valid) {
+    if (fb) { fb.textContent = `✗ „${word}“ geçerli bir Almanca kelime değil.`; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-rose-300'; }
+    bgClearPath();
+    return;
+  }
+
+  const pts = _bgScoreForLen(Array.from(word).length);
+  const meta = _wcInfoMapCache.get(key);
+  let tr = meta ? meta.tr : '';
+  if (!tr && typeof _wcTranslateDeToTr === 'function') {
+    tr = await _wcTranslateDeToTr(word.toLowerCase());
+  }
+  bgState.myWords.unshift({ word, pts, tr: tr || '' });
+  bgState.myScore += pts;
+  bgClearPath();
+  if (fb) { fb.textContent = `✓ ${word} (+${pts} puan)${tr ? ' • ' + tr : ''}`; fb.className = 'text-center text-xs font-extrabold min-h-[16px] text-emerald-300'; }
+  bgUpdateScoreUI();
+
+  if (bgState.mode === 'online' && bgState.onlineRoomId) {
+    const base = _mgBaseUrl();
+    const scoreKey = bgState.onlineIsHost ? 'fromScore' : 'toScore';
+    const wordsKey = bgState.onlineIsHost ? 'fromWords' : 'toWords';
+    try {
+      fetch(`${base}/deutschlab_minigames/boggle/${bgState.onlineRoomId}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [scoreKey]: bgState.myScore, [wordsKey]: bgState.myWords.map(x => x.word) })
+      });
+    } catch (e) {}
+  }
+}
+
+function bgUpdateScoreUI() {
+  const meEl = document.getElementById('bg-score-me');
+  const oppEl = document.getElementById('bg-score-opp');
+  const tEl = document.getElementById('bg-timer');
+  const myCnt = document.getElementById('bg-my-count');
+  const oppCnt = document.getElementById('bg-opp-count');
+  const myList = document.getElementById('bg-my-words');
+  const oppList = document.getElementById('bg-opp-words');
+  if (meEl) meEl.textContent = String(bgState.myScore);
+  if (oppEl) oppEl.textContent = String(bgState.oppScore);
+  if (tEl) tEl.textContent = `${Math.max(0, bgState.timeLeft)}s`;
+  if (myCnt) myCnt.textContent = String(bgState.myWords.length);
+  if (oppCnt) oppCnt.textContent = String(bgState.oppWords.length);
+  if (myList) {
+    myList.innerHTML = bgState.myWords.map(x =>
+      `<div class="flex justify-between gap-1"><span class="text-white font-bold">${_mgEsc(x.word)}${x.tr ? ` <span class="text-gray-400 font-normal">(${_mgEsc(x.tr)})</span>` : ''}</span><span class="text-emerald-300 font-black">+${x.pts}</span></div>`
+    ).join('');
+  }
+  if (oppList) {
+    oppList.innerHTML = bgState.oppWords.slice().reverse().map(w =>
+      `<div class="flex justify-between gap-1"><span class="text-gray-200 font-bold">${_mgEsc(w)}</span><span class="text-rose-300 font-black">+${_bgScoreForLen(Array.from(w).length)}</span></div>`
+    ).join('');
+  }
+}
+
+function bgFinishMatch() {
+  _bgClearTimers();
+  bgState.running = false;
+  bgState.checking = false;
+  if (bgState.mode === 'online' && bgState.onlineRoomId) {
+    const base = _mgBaseUrl();
+    const scoreKey = bgState.onlineIsHost ? 'fromScore' : 'toScore';
+    const wordsKey = bgState.onlineIsHost ? 'fromWords' : 'toWords';
+    const doneKey = bgState.onlineIsHost ? 'fromDone' : 'toDone';
+    try {
+      fetch(`${base}/deutschlab_minigames/boggle/${bgState.onlineRoomId}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [scoreKey]: bgState.myScore, [wordsKey]: bgState.myWords.map(x => x.word), [doneKey]: true })
+      });
+    } catch (e) {}
+  }
+  const won = bgState.myScore > bgState.oppScore;
+  const draw = bgState.myScore === bgState.oppScore;
+  const xp = Math.min(50, Math.max(5, Math.round(bgState.myScore * 1.2) + (won ? 15 : 0)));
+  stats.xp = (Number(stats.xp) || 0) + xp;
+  saveStats();
+  try { updateStatsUI(); } catch (e) {}
+  if (bgState.myScore > bgState.best) {
+    bgState.best = bgState.myScore;
+    safeStorageSet(BG_BEST_KEY, String(bgState.best));
+  }
+
+  document.getElementById('bg-sum-emoji').textContent = won ? '🏆' : (draw ? '🤝' : '🔥');
+  document.getElementById('bg-sum-title').textContent = won ? 'Kazandın!' : (draw ? 'Berabere!' : 'Güzel Deneme!');
+  document.getElementById('bg-sum-sub').textContent = `${bgState.myWords.length} kelime buldun.`;
+  document.getElementById('bg-sum-me').textContent = String(bgState.myScore);
+  document.getElementById('bg-sum-opp-lbl').textContent = bgState.oppName.toUpperCase();
+  document.getElementById('bg-sum-opp').textContent = String(bgState.oppScore);
+  document.getElementById('bg-sum-xp').textContent = `+${xp}`;
+
+  const foundSet = new Set(bgState.myWords.map(x => x.word));
+  const missed = bgState.allBoardWords.filter(w => !foundSet.has(w)).slice(0, 14);
+  const mEl = document.getElementById('bg-sum-missed');
+  if (mEl) {
+    _wcBuildCaches();
+    mEl.innerHTML = missed.length ? missed.map(w => {
+      const meta = _wcInfoMapCache.get(_wcNormDe(w));
+      return `<span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-[#161F30] border border-[#283650] text-purple-200">${_mgEsc(w)}${meta && meta.tr ? ` (${_mgEsc(meta.tr)})` : ''}</span>`;
+    }).join('') : '<span class="text-xs text-emerald-300 font-bold">Tüm kayıtlı kelimeleri buldun!</span>';
+  }
+  updateHomeMoreGameBadges();
+  bgShowScreen('summary');
+}
+
+
+/* =========================================================
+   ADAM ASMACA (GALGENMÄNNCHEN DE) — BOT & ONLINE
+   ========================================================= */
+const HM_BEST_KEY = 'dl_hangman_best_v1';
+const HM_KB_ROWS = [
+  ['Q','W','E','R','T','Z','U','I','O','P','Ü'],
+  ['A','S','D','F','G','H','J','K','L','Ö','Ä'],
+  ['Y','X','C','V','B','N','M','ß']
+];
+
+const hmState = {
+  secret: '',      // uppercase German word
+  display: '',
+  tr: '',
+  exDe: '',
+  hint: '',
+  guessed: new Set(),
+  wrongCount: 0,
+  streak: 0,
+  best: parseInt(safeStorageGet(HM_BEST_KEY) || '0', 10) || 0,
+  mode: 'bot',     // 'bot' | 'online'
+  roomId: null,
+  fromName: '',
+  finished: false
+};
+
+function _hmUpperKeepSz(str) {
+  return Array.from(_wcNormDe(str)).map(c => c === 'ß' ? 'ß' : c.toLocaleUpperCase('de-DE')).join('');
+}
+
+function hmSelectLobbyTab(tab) {
+  const bBtn = document.getElementById('hm-tab-bot');
+  const vBtn = document.getElementById('hm-tab-vs');
+  const bPan = document.getElementById('hm-lobby-bot');
+  const vPan = document.getElementById('hm-lobby-vs');
+  if (bBtn) bBtn.classList.toggle('mg-tab-active', tab === 'bot');
+  if (vBtn) vBtn.classList.toggle('mg-tab-active', tab === 'vs');
+  if (bPan) bPan.classList.toggle('hidden', tab !== 'bot');
+  if (vPan) vPan.classList.toggle('hidden', tab !== 'vs');
+  if (tab === 'vs') pollMiniGameRooms();
+}
+
+function hmShowScreen(s) {
+  ['intro', 'play'].forEach(id => {
+    const el = document.getElementById(`hm-${id}`);
+    if (el) el.classList.toggle('hidden', id !== s);
+  });
+  const bestEl = document.getElementById('hm-stat-best');
+  if (bestEl) bestEl.textContent = String(hmState.best);
+}
+
+function hmStopToIntro() {
+  hmShowScreen('intro');
+}
+
+function hmStartBot(resetStreak) {
+  _wcBuildCaches();
+  if (resetStreak) hmState.streak = 0;
+  const pool = _wcStarterPoolCache.filter(k => {
+    const len = Array.from(k).length;
+    return len >= 4 && len <= 10 && /^[a-zäöüß]+$/.test(k);
+  });
+  const pickKey = pool[Math.floor(Math.random() * pool.length)] || 'schule';
+  const meta = _wcInfoMapCache.get(pickKey) || { word: pickKey, displayWord: pickKey, type: 'noun', article: '', tr: '', exDe: '' };
+
+  hmState.secret = _hmUpperKeepSz(meta.word);
+  hmState.display = meta.displayWord || meta.word;
+  hmState.tr = meta.tr || '';
+  hmState.exDe = meta.exDe || '';
+  hmState.hint = _wcTypeLabel(meta.type, meta.article);
+  hmState.guessed = new Set();
+  hmState.wrongCount = 0;
+  hmState.mode = 'bot';
+  hmState.roomId = null;
+  hmState.fromName = 'Bot';
+  hmState.finished = false;
+
+  hmShowScreen('play');
+  hmRenderPlay();
+}
+
+async function hmSendOnlineChallenge() {
+  const base = _mgBaseUrl();
+  const me = _mgMe();
+  const target = _mgNormUser(document.getElementById('hm-vs-target')?.value);
+  const rawWord = String(document.getElementById('hm-vs-word')?.value || '').trim();
+  const hint = String(document.getElementById('hm-vs-hint')?.value || '').trim();
+  const stEl = document.getElementById('hm-vs-status');
+  if (!base || !me) {
+    if (stEl) stEl.textContent = 'Online istek için önce hesabına giriş yapmalısın.';
+    return;
+  }
+  if (!target || target === _mgNormUser(me)) {
+    if (stEl) stEl.textContent = 'Geçerli bir arkadaş kullanıcı adı gir.';
+    return;
+  }
+  if (!/^[a-zA-ZäöüÄÖÜßẞ]{3,12}$/.test(rawWord)) {
+    if (stEl) stEl.textContent = 'Kelime sadece harf içermeli ve 3-12 harf olmalı.';
+    return;
+  }
+  _wcBuildCaches();
+  const key = _wcNormDe(rawWord);
+  let valid = _wcValidSetCache.has(key);
+  if (!valid && typeof _wdIsValidGermanWordOnline === 'function') {
+    if (stEl) stEl.textContent = 'Kelime sözlükten kontrol ediliyor...';
+    valid = await _wdIsValidGermanWordOnline(key);
+  }
+  if (!valid) {
+    if (stEl) stEl.textContent = 'Geçerli bir Almanca kelime gir.';
+    return;
+  }
+
+  const roomId = `hm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const meta = _wcInfoMapCache.get(key);
+  const payload = {
+    id: roomId,
+    from: me,
+    to: target,
+    word: rawWord,
+    tr: (meta && meta.tr) || '',
+    hint: hint || (meta ? _wcTypeLabel(meta.type, meta.article) : ''),
+    status: 'pending',
+    createdAt: Date.now()
+  };
+  try {
+    await fetch(`${base}/deutschlab_minigames/hangman/${roomId}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (stEl) stEl.textContent = `✓ „${rawWord}“ kelimesi @${target} kullanıcısına gönderildi!`;
+    document.getElementById('hm-vs-word').value = '';
+    const hInp = document.getElementById('hm-vs-hint'); if (hInp) hInp.value = '';
+    if (typeof showToast === 'function') showToast(`Adam Asmaca isteği gönderildi → @${target}`);
+  } catch (e) {
+    if (stEl) stEl.textContent = 'Gönderilemedi, tekrar dene.';
+  }
+}
+
+async function hmAcceptRoom(roomId) {
+  const base = _mgBaseUrl();
+  if (!base) return;
+  try {
+    const r = await _mgFetchJson(`${base}/deutschlab_minigames/hangman/${roomId}.json`);
+    if (!r || !r.word) { if (typeof showToast === 'function') showToast('Bu oyun isteği artık geçerli değil.'); return; }
+    if (r.status !== 'pending' || _isInviteExpired(r)) {
+      if (r.status === 'pending') fetch(`${base}/deutschlab_minigames/hangman/${roomId}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
+      if (typeof showToast === 'function') showToast('Bu isteğin süresi doldu (1 dk) ve iptal edildi.');
+      pollMiniGameRooms();
+      return;
+    }
+    await fetch(`${base}/deutschlab_minigames/hangman/${roomId}/status.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify('active')
+    });
+    _wcBuildCaches();
+    const key = _wcNormDe(r.word);
+    const meta = _wcInfoMapCache.get(key);
+    hmState.secret = _hmUpperKeepSz(key);
+    hmState.display = (meta && meta.displayWord) || r.word;
+    hmState.tr = r.tr || (meta && meta.tr) || '';
+    hmState.exDe = (meta && meta.exDe) || '';
+    hmState.hint = r.hint || 'Arkadaşının gizli kelimesi';
+    hmState.guessed = new Set();
+    hmState.wrongCount = 0;
+    hmState.mode = 'online';
+    hmState.roomId = roomId;
+    hmState.fromName = '@' + r.from;
+    hmState.finished = false;
+
+    showView('hangman');
+    hmShowScreen('play');
+    hmRenderPlay();
+    pollMiniGameRooms();
+  } catch (e) {}
+}
+
+async function hmDeclineRoom(roomId) {
+  const base = _mgBaseUrl();
+  if (!base) return;
+  try {
+    await fetch(`${base}/deutschlab_minigames/hangman/${roomId}/status.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify('declined')
+    });
+    pollMiniGameRooms();
+  } catch (e) {}
+}
+
+function hmRenderPlay() {
+  document.getElementById('hm-hud-src').textContent = hmState.mode === 'online' ? `⚔️ ${hmState.fromName}` : '🤖 Bot';
+  document.getElementById('hm-hud-streak').textContent = String(hmState.streak);
+  document.getElementById('hm-hud-lives').textContent = String(Math.max(0, 6 - hmState.wrongCount));
+  document.getElementById('hm-hint-label').textContent = hmState.hint ? `İpucu: ${hmState.hint}` : '';
+
+  for (let i = 1; i <= 6; i++) {
+    const p = document.getElementById(`hm-p${i}`);
+    if (p) p.classList.toggle('hm-show', i <= hmState.wrongCount);
+  }
+
+  const chars = Array.from(hmState.secret);
+  const slotsEl = document.getElementById('hm-slots');
+  if (slotsEl) {
+    slotsEl.innerHTML = chars.map(ch => {
+      const shown = hmState.guessed.has(ch);
+      const cls = shown ? 'hm-revealed' : (hmState.finished ? 'hm-missed' : '');
+      return `<span class="hm-slot ${cls}">${(shown || hmState.finished) ? _mgEsc(ch) : ''}</span>`;
+    }).join('');
+  }
+
+  const kbEl = document.getElementById('hm-keyboard');
+  if (kbEl) {
+    kbEl.innerHTML = HM_KB_ROWS.map(row =>
+      `<div class="wd-kb-row">${row.map(k => {
+        const g = hmState.guessed.has(k);
+        const cls = g ? (chars.includes(k) ? 'hm-ok' : 'hm-bad') : '';
+        return `<button type="button" onclick="hmGuess('${k}')" class="hm-key ${cls}">${k}</button>`;
+      }).join('')}</div>`
+    ).join('');
+  }
+
+  const resEl = document.getElementById('hm-result');
+  if (resEl) resEl.classList.toggle('hidden', !hmState.finished);
+}
+
+async function hmGuess(ch) {
+  if (hmState.finished) return;
+  const letter = ch === 'ß' ? 'ß' : ch.toLocaleUpperCase('de-DE');
+  if (hmState.guessed.has(letter)) return;
+  hmState.guessed.add(letter);
+
+  const chars = Array.from(hmState.secret);
+  if (!chars.includes(letter)) {
+    hmState.wrongCount += 1;
+  }
+
+  const won = chars.every(c => hmState.guessed.has(c));
+  const lost = hmState.wrongCount >= 6;
+  if (won || lost) {
+    hmState.finished = true;
+    let pts = 0;
+    if (won) {
+      hmState.streak += 1;
+      pts = 10 + Math.max(0, 6 - hmState.wrongCount) * 2;
+      stats.xp = (Number(stats.xp) || 0) + pts;
+      saveStats();
+      try { updateStatsUI(); } catch (e) {}
+      if (hmState.streak > hmState.best) {
+        hmState.best = hmState.streak;
+        safeStorageSet(HM_BEST_KEY, String(hmState.best));
+      }
+    } else {
+      hmState.streak = 0;
+    }
+
+    if (!hmState.tr && typeof _wcTranslateDeToTr === 'function') {
+      hmState.tr = await _wcTranslateDeToTr(hmState.display);
+    }
+
+    const rTitle = document.getElementById('hm-res-title');
+    const rTr = document.getElementById('hm-res-tr');
+    const rEx = document.getElementById('hm-res-ex');
+    const nextBtn = document.getElementById('hm-next-btn');
+    if (rTitle) {
+      rTitle.textContent = won ? `🎉 Kurtardın! (+${pts} XP)` : `💀 Kaybettin! Kelime: ${hmState.display}`;
+      rTitle.className = `text-sm font-black ${won ? 'text-emerald-300' : 'text-rose-300'}`;
+    }
+    if (rTr) rTr.textContent = `${hmState.display}${hmState.tr ? ` — 🇹🇷 ${hmState.tr}` : ''}`;
+    if (rEx) rEx.textContent = hmState.exDe || '';
+    if (nextBtn) nextBtn.textContent = hmState.mode === 'online' ? 'Bota Geç →' : 'Yeni Kelime →';
+
+    if (hmState.mode === 'online' && hmState.roomId) {
+      const base = _mgBaseUrl();
+      try {
+        fetch(`${base}/deutschlab_minigames/hangman/${hmState.roomId}/status.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(won ? 'won' : 'lost')
+        });
+      } catch (e) {}
+    }
+    updateHomeMoreGameBadges();
+  }
+  hmRenderPlay();
+}
+
+function hmSpeakSecret() {
+  if (typeof speakGerman === 'function') speakGerman(hmState.exDe || hmState.display || hmState.secret);
+}
+
+function hmNextAction() {
+  hmStartBot(false);
+}
+
+document.addEventListener('keydown', (e) => {
+  const view = document.getElementById('view-hangman');
+  if (!view || view.classList.contains('hidden') || hmState.finished) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  const am = document.getElementById('account-modal');
+  if (am && !am.classList.contains('hidden')) return;
+  if (e.key.length === 1 && /^[a-zA-ZäöüÄÖÜßẞ]$/.test(e.key)) {
+    hmGuess(e.key);
+  }
+});
+
+function updateHomeMoreGameBadges() {
+  const bgB = document.getElementById('home-boggle-badge');
+  if (bgB) bgB.textContent = bgState.best > 0 ? `Rekor: ${bgState.best}` : 'Bot · VS';
+  const hmB = document.getElementById('home-hangman-badge');
+  if (hmB) hmB.textContent = hmState.best > 0 ? `Seri: ${hmState.best}` : 'Bot · VS';
+}
+
+const _origShowViewMoreGames = showView;
+showView = function(viewName) {
+  if (viewName !== 'boggle') _bgClearTimers();
+  _origShowViewMoreGames(viewName);
+  if (viewName === 'boggle') {
+    if (!bgState.running) bgShowScreen('intro');
+    pollMiniGameRooms();
+  }
+  if (viewName === 'hangman') {
+    if (!hmState.secret || hmState.finished) hmShowScreen('intro');
+    pollMiniGameRooms();
+  }
+  if (viewName === 'home') {
+    updateHomeMoreGameBadges();
+    pollMiniGameRooms();
+  }
+};
+
+setTimeout(updateHomeMoreGameBadges, 200);
 
 </script>
 
