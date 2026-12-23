@@ -1509,6 +1509,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <span>🗣️</span>
 <span id="tts-status-label" class="hidden sm:inline">DE</span>
 </button>
+<button type="button" onclick="openAdminModal()" id="admin-btn" class="hidden px-2 py-1 rounded-xl bg-[#162d22] border border-[#2e9e60] text-emerald-300 font-extrabold text-xs hover:bg-[#1e3d2e] items-center gap-1" title="Admin Paneli (Sadece arda)">
+<span>🛡️</span>
+<span class="hidden sm:inline">Admin</span>
+</button>
 <button onclick="openAccountModal()" id="account-btn" class="px-2 py-1 rounded-xl bg-[#11273A] border border-[#1E476E] text-sky-300 font-extrabold text-xs hover:bg-[#17314A] flex items-center gap-1" title="Hesap">
 <span>👤</span>
 <span id="account-btn-label" class="max-w-[90px] truncate">Hesap</span>
@@ -1558,6 +1562,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </div>
       <div id="home-vs-invite-list" class="space-y-1.5"></div>
     </div>
+    <div id="home-minigame-invite-banner" class="hidden rounded-2xl p-3.5 space-y-2 shadow-lg" style="background:linear-gradient(135deg,#27172b 0%,#151f1a 100%);border:1.5px solid #a855f7;" role="alert" aria-live="polite">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-black" style="color:#f3e8ff">
+      <span class="vs-live-dot"></span>
+      <span>🎮 Gelen Oyun İstekleri</span>
+      <span id="home-mg-invite-count" class="px-2 py-0.5 rounded-full text-[10px] font-black" style="background:#7e22ce;color:#fff">0</span>
+    </div>
+  </div>
+  <div id="home-mg-invite-list" class="space-y-1.5"></div>
+</div>
     <!-- Hoş Geldin Kartı -->
 <div class="surface-card rounded-3xl p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1569,15 +1583,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <span class="level-chip opacity-75" title="B1 kuru geçtiğinde eklenecek">B1 🔒</span>
 </div>
 </div>
-<div id="home-minigame-invite-banner" class="hidden rounded-2xl bg-[#1A142D] border border-purple-500/50 p-3 space-y-2 shadow-lg">
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex items-center gap-1.5 text-xs font-black text-purple-200">
-      <span>🎮</span><span>Gelen Oyun İstekleri</span>
-      <span id="home-mg-invite-count" class="px-1.5 py-0.5 rounded-full bg-purple-600 text-white text-[10px]">0</span>
-    </div>
-  </div>
-  <div id="home-mg-invite-list" class="space-y-1.5"></div>
-</div>
+
 <div class="flex items-center justify-between gap-4">
 <div class="space-y-1">
 <h1 class="text-xl sm:text-2xl font-black text-gray-100">Bugün ne çalışalım?</h1>
@@ -5901,6 +5907,9 @@ if (viewName === 'mistakes') renderMistakesList();
 if (viewName === 'stories') renderStoriesList();
 if (viewName === 'goethe') renderGoetheView();
 if (viewName === 'listening') initListeningView();
+if (typeof syncAdminButtonVisibility === 'function') syncAdminButtonVisibility();
+if (viewName === 'home' && typeof pollMiniGameRooms === 'function') { setTimeout(pollMiniGameRooms, 150); }
+if (typeof _lastMgBoggleInvites !== 'undefined' && typeof _renderHomeMiniGameBanner === 'function') { /* synced on next poll */ };
 if (viewName === 'vs') initVsView();
 else if (typeof stopVsPolling === 'function') stopVsPolling();
 if (viewName === 'notes') renderNotesView();
@@ -14523,47 +14532,80 @@ async function _mgFetchJson(url, opts) {
   return await res.json();
 }
 
+const _mgNotifiedIds = new Set();
+
 function _renderHomeMiniGameBanner(boggleInvites, hmInvites) {
   const banner = document.getElementById('home-minigame-invite-banner');
   const list = document.getElementById('home-mg-invite-list');
   const cnt = document.getElementById('home-mg-invite-count');
+  const globalBox = document.getElementById('mg-global-alert');
+  const globalList = document.getElementById('mg-global-alert-list');
+  const globalCnt = document.getElementById('mg-global-alert-count');
+  const bgBadge = document.getElementById('home-boggle-badge');
+  const hmBadge = document.getElementById('home-hangman-badge');
+
   const total = boggleInvites.length + hmInvites.length;
   if (cnt) cnt.textContent = String(total);
-  if (!banner || !list) return;
-  if (total === 0) {
-    banner.classList.add('hidden');
-    list.innerHTML = '';
-    return;
+  if (globalCnt) globalCnt.textContent = String(total);
+
+  // Oyun kartı rozetlerini canlı güncelle
+  if (bgBadge) {
+    bgBadge.textContent = boggleInvites.length ? `${boggleInvites.length} İstek!` : 'Bot · VS';
   }
-  banner.classList.remove('hidden');
+  if (hmBadge) {
+    hmBadge.textContent = hmInvites.length ? `${hmInvites.length} Kelime!` : 'Bot · VS';
+  }
+
   const rows = [];
   boggleInvites.forEach(r => {
     const rid = _mgEsc(r.id);
-    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-purple-500/30 px-2.5 py-2">
+    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2" style="background:#101713;border:1px solid #3c3461;">
       <div class="min-w-0">
-        <div class="text-xs font-black text-white truncate">🔠 @${_mgEsc(r.from)} → Harf Avı (4×4)</div>
-        <div class="text-[10px] text-purple-200/80">90 sn aynı tahta • ${_inviteRemainSec(r)}s kaldı</div>
+        <div class="text-xs font-black truncate" style="color:#ecf4ef">🔠 @${_mgEsc(r.from)} → Harf Avı (4×4)</div>
+        <div class="text-[10px]" style="color:#c4b5fd">90 sn aynı tahta • ${_inviteRemainSec(r)}s kaldı</div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="bgAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Kabul Et</button>
-        <button type="button" onclick="bgDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+        <button type="button" onclick="bgAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg text-white text-[10px] font-black" style="background:#2e9e60">Kabul Et</button>
+        <button type="button" onclick="bgDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#24332c;color:#cbd5e1">Reddet</button>
       </div>
     </div>`);
   });
   hmInvites.forEach(r => {
     const rid = _mgEsc(r.id);
-    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-rose-500/30 px-2.5 py-2">
+    rows.push(`<div class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2" style="background:#101713;border:1px solid #6e263d;">
       <div class="min-w-0">
-        <div class="text-xs font-black text-white truncate">🪢 @${_mgEsc(r.from)} → Adam Asmaca</div>
-        <div class="text-[10px] text-rose-200/80">${r.hint ? `İpucu: ${_mgEsc(r.hint)}` : 'Gizli Almanca kelime'} • ${_inviteRemainSec(r)}s kaldı</div>
+        <div class="text-xs font-black truncate" style="color:#ecf4ef">🪢 @${_mgEsc(r.from)} → Adam Asmaca</div>
+        <div class="text-[10px]" style="color:#fda4af">${r.hint ? `İpucu: ${_mgEsc(r.hint)}` : 'Gizli Almanca kelime'} • ${_inviteRemainSec(r)}s kaldı</div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="hmAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Oyna</button>
-        <button type="button" onclick="hmDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
+        <button type="button" onclick="hmAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg text-white text-[10px] font-black" style="background:#2e9e60">Oyna</button>
+        <button type="button" onclick="hmDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#24332c;color:#cbd5e1">Reddet</button>
       </div>
     </div>`);
   });
-  list.innerHTML = rows.join('');
+  const htmlRows = rows.join('');
+
+  if (banner && list) {
+    if (total === 0) {
+      banner.classList.add('hidden');
+      list.innerHTML = '';
+    } else {
+      banner.classList.remove('hidden');
+      list.innerHTML = htmlRows;
+    }
+  }
+
+  // Ana sayfa dışında bir ekrandayken de sağ altta yüzen bildirim göster
+  const homeVisible = !document.getElementById('view-home')?.classList.contains('hidden');
+  if (globalBox && globalList) {
+    if (total === 0 || homeVisible) {
+      globalBox.classList.add('hidden');
+      globalList.innerHTML = '';
+    } else {
+      globalBox.classList.remove('hidden');
+      globalList.innerHTML = htmlRows;
+    }
+  }
 }
 
 async function pollMiniGameRooms() {
@@ -14587,11 +14629,44 @@ async function pollMiniGameRooms() {
             _vsExpiredSentIds.add('bg_' + id);
             fetch(`${base}/deutschlab_minigames/boggle/${id}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
           }
+          if (bgState.waitingRoomId === id) {
+            const tgt = bgState.waitingTarget || r.to || '';
+            _bgStopWaiting();
+            const stEl = document.getElementById('bg-vs-status');
+            if (stEl) stEl.innerHTML = `<span style="color:#fbbf24">⏱️ @${_mgEsc(tgt)} 1 dk içinde kabul etmediği için istek iptal edildi.</span>`;
+            if (typeof showToast === 'function') showToast(`Harf Avı isteği zaman aşımına uğradı (@${tgt}).`);
+          }
           return;
+        }
+        // Bekleyen gönderen (host) kontrolü: karşıdaki kabul ettiğinde oyun başlasın!
+        if (bgState.waitingRoomId === id) {
+          const tgt = bgState.waitingTarget || r.to || '';
+          if (r.status === 'active') {
+            const g = Array.isArray(r.grid) ? r.grid : bgState.waitingGrid;
+            _bgStopWaiting();
+            const stEl = document.getElementById('bg-vs-status');
+            if (stEl) stEl.innerHTML = `<span style="color:#6ee7b7">✅ @${_mgEsc(tgt)} kabul etti! Oyun başlıyor...</span>`;
+            if (typeof showToast === 'function') showToast(`✅ @${tgt} kabul etti! Harf Avı başlıyor!`);
+            showView('boggle');
+            _bgBeginMatch(g, 'online', '@' + tgt, id, true);
+          } else if (r.status === 'declined') {
+            _bgStopWaiting();
+            const stEl = document.getElementById('bg-vs-status');
+            if (stEl) stEl.innerHTML = `<span style="color:#fca5a5">❌ @${_mgEsc(tgt)} Harf Avı isteğini reddetti.</span>`;
+            if (typeof showToast === 'function') showToast(`@${tgt} Harf Avı isteğini reddetti.`);
+          } else if (r.status === 'expired' || r.status === 'cancelled') {
+            _bgStopWaiting();
+            const stEl = document.getElementById('bg-vs-status');
+            if (stEl) stEl.innerHTML = `<span style="color:#fbbf24">⏱️ Harf Avı isteği iptal edildi.</span>`;
+          }
         }
         if (now - _parseInviteTs(r.createdAt) > 1000 * 60 * 60 * 24) return;
         if (_mgNormUser(r.to) === me && r.status === 'pending') {
           bgInvites.push({ ...r, id });
+          if (!_mgNotifiedIds.has('bg_' + id)) {
+            _mgNotifiedIds.add('bg_' + id);
+            if (typeof showToast === 'function') showToast(`🔠 @${r.from} seni Harf Avı (4×4) maçına çağırdı!`);
+          }
         }
         // Aktif online Harf Avı odasını güncelle
         if (bgState.onlineRoomId === id && bgState.running) {
@@ -14619,6 +14694,10 @@ async function pollMiniGameRooms() {
         if (now - _parseInviteTs(r.createdAt) > 1000 * 60 * 60 * 24) return;
         if (_mgNormUser(r.to) === me && r.status === 'pending') {
           hmInvites.push({ ...r, id });
+          if (!_mgNotifiedIds.has('hm_' + id)) {
+            _mgNotifiedIds.add('hm_' + id);
+            if (typeof showToast === 'function') showToast(`🪢 @${r.from} sana Adam Asmaca kelimesi gönderdi!`);
+          }
         }
       });
     }
@@ -14631,7 +14710,7 @@ async function pollMiniGameRooms() {
       bgInEl.innerHTML = bgInvites.length ? bgInvites.map(r => {
         const rid = _mgEsc(r.id);
         return `<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-purple-500/40 px-3 py-2">
-          <span class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} seni bekliyor!</span>
+          <span class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} seni bekliyor! (${_inviteRemainSec(r)}s)</span>
           <div class="flex gap-1 shrink-0">
             <button type="button" onclick="bgAcceptRoom('${rid}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">Kabul Et</button>
             <button type="button" onclick="bgDeclineRoom('${rid}')" class="px-2 py-1 rounded-lg bg-[#1E293B] text-gray-300 text-[10px] font-black">Reddet</button>
@@ -14647,7 +14726,7 @@ async function pollMiniGameRooms() {
         const rid = _mgEsc(r.id);
         return `<div class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] border border-rose-500/40 px-3 py-2">
           <div class="min-w-0">
-            <div class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} gizli kelime gönderdi!</div>
+            <div class="font-black text-white text-xs truncate">@${_mgEsc(r.from)} gizli kelime gönderdi! (${_inviteRemainSec(r)}s)</div>
             ${r.hint ? `<div class="text-[10px] text-amber-300">İpucu: ${_mgEsc(r.hint)}</div>` : ''}
           </div>
           <div class="flex gap-1 shrink-0">
@@ -14666,7 +14745,7 @@ async function pollMiniGameRooms() {
 setTimeout(() => {
   pollMiniGameRooms();
   if (_mgPollTimer) clearInterval(_mgPollTimer);
-  _mgPollTimer = setInterval(pollMiniGameRooms, 7000);
+  _mgPollTimer = setInterval(pollMiniGameRooms, 3000);
 }, 1200);
 
 
@@ -14695,8 +14774,51 @@ const bgState = {
   botTimerId: null,
   syncTimerId: null,
   best: parseInt(safeStorageGet(BG_BEST_KEY) || '0', 10) || 0,
+  waitingRoomId: null,
+  waitingTarget: '',
+  waitingGrid: null,
+  waitingCreatedAt: 0,
+  waitTimerId: null,
   checking: false
 };
+
+function _bgStopWaiting() {
+  if (bgState.waitTimerId) {
+    clearInterval(bgState.waitTimerId);
+    bgState.waitTimerId = null;
+  }
+  bgState.waitingRoomId = null;
+  bgState.waitingTarget = '';
+  bgState.waitingGrid = null;
+  bgState.waitingCreatedAt = 0;
+}
+
+function _bgRenderWaitingStatus() {
+  const stEl = document.getElementById('bg-vs-status');
+  if (!stEl || !bgState.waitingRoomId) return;
+  const remain = Math.max(0, Math.ceil((INVITE_TTL_MS - (Date.now() - bgState.waitingCreatedAt)) / 1000));
+  stEl.innerHTML = `<div class="mt-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2" style="background:#191e34;border:1px solid #4c5ea3;color:#e0e7ff;">
+    <span class="text-[11px] font-black">⏳ @${_mgEsc(bgState.waitingTarget)} kabul edince başlayacak • <b>${remain}s</b></span>
+    <button type="button" onclick="bgCancelWaitingRoom()" class="px-2.5 py-1 rounded-lg text-[10px] font-black" style="background:#3b1c24;border:1px solid #7f2d3f;color:#fecaca;">İptal</button>
+  </div>`;
+}
+
+async function bgCancelWaitingRoom() {
+  const rid = bgState.waitingRoomId;
+  const base = _mgBaseUrl();
+  _bgStopWaiting();
+  const stEl = document.getElementById('bg-vs-status');
+  if (stEl) stEl.innerHTML = `<span style="color:#fbbf24">İstek iptal edildi.</span>`;
+  if (rid && base) {
+    try {
+      await fetch(`${base}/deutschlab_minigames/boggle/${rid}/status.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify('cancelled')
+      });
+    } catch (e) {}
+  }
+}
 
 function _bgScoreForLen(len) {
   if (len >= 7) return 15;
@@ -14951,9 +15073,33 @@ async function bgCreateOnlineRoom() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    if (stEl) stEl.textContent = `@${target} kullanıcısına Harf Avı isteği gönderildi!`;
-    if (typeof showToast === 'function') showToast(`Harf Avı isteği gönderildi → @${target}`);
-    _bgBeginMatch(grid, 'online', '@' + target, roomId, true);
+    if (bgState.waitingRoomId) {
+      await bgCancelWaitingRoom();
+    }
+    bgState.waitingRoomId = roomId;
+    bgState.waitingTarget = target;
+    bgState.waitingGrid = grid;
+    bgState.waitingCreatedAt = payload.createdAt;
+    _bgRenderWaitingStatus();
+    if (bgState.waitTimerId) clearInterval(bgState.waitTimerId);
+    bgState.waitTimerId = setInterval(async () => {
+      if (!bgState.waitingRoomId) { _bgStopWaiting(); return; }
+      const remain = INVITE_TTL_MS - (Date.now() - bgState.waitingCreatedAt);
+      if (remain <= 0) {
+        const expId = bgState.waitingRoomId;
+        const expTgt = bgState.waitingTarget;
+        _bgStopWaiting();
+        const s = document.getElementById('bg-vs-status');
+        if (s) s.innerHTML = `<span style="color:#fbbf24">⏱️ @${_mgEsc(expTgt)} 1 dk içinde kabul etmediği için istek iptal edildi.</span>`;
+        if (typeof showToast === 'function') showToast(`Harf Avı isteği 1 dk dolduğu için iptal edildi.`);
+        fetch(`${base}/deutschlab_minigames/boggle/${expId}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('expired') }).catch(() => {});
+        return;
+      }
+      _bgRenderWaitingStatus();
+    }, 1000);
+    if (typeof logAdminEvent === 'function') logAdminEvent('Harf Avı İsteği', `@${me} → @${target}`);
+    if (typeof showToast === 'function') showToast(`⏳ @${target} bekleniyor... (1 dk içinde kabul edince başlayacak)`);
+    pollMiniGameRooms();
   } catch (e) {
     if (stEl) stEl.textContent = 'Bağlantı hatası. Tekrar dene.';
   }
@@ -15800,5 +15946,346 @@ if (document.readyState === 'loading') {
 })();
 
 </script>
+
+<!-- TÜM EKRANLARDA GÖRÜNÜR CANLI MİNİ OYUN BİLDİRİMİ (Adam Asmaca / Harf Avı) -->
+<div id="mg-global-alert" class="hidden fixed right-4 bottom-24 z-[1200] w-[min(340px,calc(100vw-32px))] rounded-2xl p-3 space-y-2 shadow-2xl" style="background:rgba(19,29,24,.97);border:1.5px solid #2e9e60;backdrop-filter:blur(12px);" role="alert" aria-live="polite">
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-[11px] font-black" style="color:#6ee7b7">🔔 Yeni Oyun İsteği</span>
+    <span id="mg-global-alert-count" class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#173225;color:#86efac">0</span>
+  </div>
+  <div id="mg-global-alert-list" class="space-y-1.5"></div>
+</div>
+
+<!-- ADMIN PANELİ MODALI (SADECE arda HESABI) -->
+<div id="admin-modal" class="hidden fixed inset-0 z-[2147482000] flex items-center justify-center p-3 sm:p-5" style="background:rgba(6,10,8,.82);backdrop-filter:blur(6px);" onclick="if(event.target===this) closeAdminModal()">
+  <div class="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl" style="background:#121b17;border:1.5px solid #26372f;color:#ecf4ef;">
+    <div class="flex items-center justify-between gap-3 px-5 py-4" style="background:#15201b;border-bottom:1px solid #26372f;">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-lg" style="background:#132a1e;border:1px solid #25523b;">🛡️</span>
+        <div class="min-w-0">
+          <div class="font-black text-sm sm:text-base truncate" style="color:#ecf4ef">DeutschLab Admin Paneli</div>
+          <div class="text-[10px] font-bold" style="color:#6ee7b7">Sadece @arda hesabına özel • Canlı Firebase verileri</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="refreshAdminPanel()" class="px-3 py-1.5 rounded-xl text-xs font-black transition" style="background:#1e2d26;border:1px solid #2a3d34;color:#86efac;">↻ Yenile</button>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl text-sm font-black flex items-center justify-center" style="background:#1c2923;border:1px solid #2a3d34;color:#94a89d;">✕</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 px-5 pt-3 pb-2 flex-wrap" style="border-bottom:1px solid #1e2d26;">
+      <button type="button" data-admtab="users" onclick="setAdminTab('users')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">👥 Kullanıcılar</button>
+      <button type="button" data-admtab="logs" onclick="setAdminTab('logs')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">📜 Canlı Hareketler</button>
+      <button type="button" data-admtab="rooms" onclick="setAdminTab('rooms')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">🎮 Odalar &amp; Maçlar</button>
+      <span id="admin-last-sync" class="ml-auto text-[10px] font-bold" style="color:#8ea398"></span>
+    </div>
+
+    <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+      <div id="admin-kpi-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      <div id="admin-panel-users" class="space-y-2.5"></div>
+      <div id="admin-panel-logs" class="hidden space-y-2.5"></div>
+      <div id="admin-panel-rooms" class="hidden space-y-2.5"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* === ADMIN PANELİ (SADECE arda HESABINA ÖZEL) & AKTİVİTE LOG === */
+function isAdminUser() {
+  try {
+    const raw = (typeof activeUsername !== 'undefined' && activeUsername)
+      ? activeUsername
+      : (localStorage.getItem('deutschlab_active_user_v1') || '');
+    return String(raw).trim().replace(/^@+/, '').toLowerCase() === 'arda';
+  } catch (e) { return false; }
+}
+
+function syncAdminButtonVisibility() {
+  const btn = document.getElementById('admin-btn');
+  if (!btn) return;
+  if (isAdminUser()) {
+    btn.classList.remove('hidden');
+    btn.classList.add('flex');
+  } else {
+    btn.classList.add('hidden');
+    btn.classList.remove('flex');
+    const modal = document.getElementById('admin-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+}
+
+function _admBaseUrl() {
+  return (typeof _mgBaseUrl === 'function') ? _mgBaseUrl() : 'https://deutschlab-2e069-default-rtdb.europe-west1.firebasedatabase.app';
+}
+
+function _admEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function _admFmtTime(ts) {
+  const n = typeof _parseInviteTs === 'function' ? _parseInviteTs(ts) : (Number(ts) || 0);
+  if (!n) return '—';
+  const d = new Date(n);
+  return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function logAdminEvent(action, detail) {
+  try {
+    const base = _admBaseUrl();
+    const u = (typeof activeUsername !== 'undefined' && activeUsername)
+      ? activeUsername
+      : (localStorage.getItem('deutschlab_active_user_v1') || 'anonim');
+    if (!base) return;
+    fetch(`${base}/deutschlab_admin/logs.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user: String(u).trim().replace(/^@+/, ''),
+        action: String(action || 'İşlem').slice(0, 60),
+        detail: String(detail || '').slice(0, 180),
+        ts: Date.now()
+      })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+let _adminActiveTab = 'users';
+
+function setAdminTab(tab) {
+  _adminActiveTab = tab;
+  ['users', 'logs', 'rooms'].forEach(t => {
+    const p = document.getElementById('admin-panel-' + t);
+    if (p) p.classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    const active = btn.getAttribute('data-admtab') === tab;
+    btn.style.background = active ? '#2e9e60' : '#1a2620';
+    btn.style.color = active ? '#ffffff' : '#94a89d';
+  });
+}
+
+function openAdminModal() {
+  if (!isAdminUser()) {
+    if (typeof showToast === 'function') showToast('Bu alan sadece @arda hesabına açıktır.');
+    return;
+  }
+  const modal = document.getElementById('admin-modal');
+  if (modal) modal.classList.remove('hidden');
+  setAdminTab(_adminActiveTab);
+  refreshAdminPanel();
+}
+
+function closeAdminModal() {
+  const modal = document.getElementById('admin-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function refreshAdminPanel() {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const syncEl = document.getElementById('admin-last-sync');
+  if (syncEl) syncEl.textContent = 'Yükleniyor...';
+  try {
+    const [usersRaw, lbRaw, logsRaw, vsRaw, bgRaw, hmRaw] = await Promise.all([
+      fetch(`${base}/deutschlab_users.json`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_vs/leaderboard.json`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_admin/logs.json`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_vs/rooms.json`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_minigames/boggle.json`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_minigames/hangman.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    // Merge user records
+    const userMap = new Map();
+    if (usersRaw && typeof usersRaw === 'object') {
+      Object.entries(usersRaw).forEach(([key, val]) => {
+        if (!val || typeof val !== 'object') return;
+        const uname = key;
+        const stats = (val.stats && typeof val.stats === 'object') ? val.stats : {};
+        const mistakesCount = Array.isArray(val.mistakes) ? val.mistakes.length : (val.mistakes && typeof val.mistakes === 'object' ? Object.keys(val.mistakes).length : 0);
+        const wordsCount = Array.isArray(val.words) ? val.words.length : 0;
+        const storiesDone = Array.isArray(val.storiesDone) ? val.storiesDone.length : (val.storiesDone && typeof val.storiesDone === 'object' ? Object.keys(val.storiesDone).length : 0);
+        userMap.set(uname.toLowerCase(), {
+          name: val.username || uname,
+          xp: Number(stats.xp || val.xp || 0),
+          streak: Number(stats.streak || val.streak || 0),
+          stories: storiesDone,
+          mistakes: mistakesCount,
+          words: wordsCount,
+          updatedAt: val.updatedAt || val.lastSeen || val.lastLogin || 0
+        });
+      });
+    }
+    if (lbRaw && typeof lbRaw === 'object') {
+      Object.entries(lbRaw).forEach(([key, val]) => {
+        if (!val || typeof val !== 'object') return;
+        const k = key.toLowerCase();
+        const prev = userMap.get(k) || { name: val.name || key, xp: 0, streak: 0, stories: 0, mistakes: 0, words: 0, updatedAt: 0 };
+        prev.xp = Math.max(prev.xp, Number(val.xp || 0));
+        prev.streak = Math.max(prev.streak, Number(val.streak || 0));
+        prev.stories = Math.max(prev.stories, Number(val.stories || 0));
+        if (!prev.updatedAt && val.updatedAt) prev.updatedAt = val.updatedAt;
+        userMap.set(k, prev);
+      });
+    }
+
+    const users = [...userMap.values()].sort((a, b) => (b.xp - a.xp) || (b.streak - a.streak));
+    const logs = (logsRaw && typeof logsRaw === 'object')
+      ? Object.values(logsRaw).filter(x => x && typeof x === 'object').sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0)).slice(0, 80)
+      : [];
+
+    const allRooms = [];
+    if (vsRaw && typeof vsRaw === 'object') {
+      Object.entries(vsRaw).forEach(([id, r]) => {
+        if (r && typeof r === 'object') allRooms.push({ type: '⚔️ Düello', from: r.from, to: r.to, status: r.status || '—', info: Array.isArray(r.questions) ? `${r.questions.length} soru` : 'Düello', ts: r.createdAt });
+      });
+    }
+    if (bgRaw && typeof bgRaw === 'object') {
+      Object.entries(bgRaw).forEach(([id, r]) => {
+        if (r && typeof r === 'object') allRooms.push({ type: '🔠 Harf Avı', from: r.from, to: r.to, status: r.status || '—', info: `${r.fromScore || 0} – ${r.toScore || 0} puan`, ts: r.createdAt });
+      });
+    }
+    if (hmRaw && typeof hmRaw === 'object') {
+      Object.entries(hmRaw).forEach(([id, r]) => {
+        if (r && typeof r === 'object') allRooms.push({ type: '🪢 Adam Asmaca', from: r.from, to: r.to, status: r.status || '—', info: `Kelime: ${r.word || '—'}${r.hint ? ' (' + r.hint + ')' : ''}`, ts: r.createdAt });
+      });
+    }
+    allRooms.sort((a, b) => ((typeof _parseInviteTs === 'function' ? _parseInviteTs(b.ts) : 0) - (typeof _parseInviteTs === 'function' ? _parseInviteTs(a.ts) : 0)));
+
+    // KPI row
+    const totalXp = users.reduce((acc, u) => acc + u.xp, 0);
+    const pendingRooms = allRooms.filter(r => r.status === 'pending').length;
+    const kpiEl = document.getElementById('admin-kpi-row');
+    if (kpiEl) {
+      const card = (lbl, val, sub) => `<div class="rounded-2xl p-3" style="background:#16221c;border:1px solid #26372f;">
+        <div class="text-[10px] font-black uppercase tracking-wider" style="color:#8ea398">${lbl}</div>
+        <div class="text-xl font-black mt-0.5" style="color:#6ee7b7">${val}</div>
+        <div class="text-[10px] font-bold" style="color:#94a89d">${sub}</div>
+      </div>`;
+      kpiEl.innerHTML =
+        card('Kullanıcı', users.length, 'Kayıtlı hesap') +
+        card('Toplam XP', totalXp, 'Tüm hesaplar') +
+        card('Bekleyen İstek', pendingRooms, 'Şu an açık') +
+        card('Hareket Kaydı', logs.length, 'Son loglar');
+    }
+
+    // Users tab
+    const uEl = document.getElementById('admin-panel-users');
+    if (uEl) {
+      if (!users.length) {
+        uEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz kayıtlı kullanıcı verisi bulunamadı.</div>';
+      } else {
+        uEl.innerHTML = users.map(u => `<div class="rounded-2xl p-3.5 flex items-center justify-between gap-3 flex-wrap" style="background:#16221c;border:1px solid #26372f;">
+          <div class="min-w-0">
+            <div class="font-black text-sm" style="color:#ecf4ef">@${_admEsc(u.name)}</div>
+            <div class="text-[10px] font-bold mt-0.5" style="color:#8ea398">Son güncelleme: ${_admFmtTime(u.updatedAt)}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap text-[11px] font-black">
+            <span class="px-2.5 py-1 rounded-xl" style="background:#112030;color:#7dd3fc">⭐ ${u.xp} XP</span>
+            <span class="px-2.5 py-1 rounded-xl" style="background:#2a1f10;color:#fcd34d">🔥 ${u.streak}</span>
+            <span class="px-2.5 py-1 rounded-xl" style="background:#132a1e;color:#86efac">📖 ${u.stories} hikâye</span>
+            <span class="px-2.5 py-1 rounded-xl" style="background:#2b161b;color:#fda4af">🔁 ${u.mistakes} yanlış</span>
+          </div>
+        </div>`).join('');
+      }
+    }
+
+    // Logs tab
+    const lEl = document.getElementById('admin-panel-logs');
+    if (lEl) {
+      if (!logs.length) {
+        lEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz yeni hareket kaydı yok. Giriş, oyun ve davet hareketleri burada canlı görünecek.</div>';
+      } else {
+        lEl.innerHTML = logs.map(l => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+          <div class="min-w-0">
+            <span class="text-xs font-black" style="color:#6ee7b7">@${_admEsc(l.user)}</span>
+            <span class="text-xs font-black mx-1.5" style="color:#ecf4ef">• ${_admEsc(l.action)}</span>
+            ${l.detail ? `<span class="text-[11px] font-semibold" style="color:#94a89d">${_admEsc(l.detail)}</span>` : ''}
+          </div>
+          <span class="text-[10px] font-bold shrink-0" style="color:#8ea398">${_admFmtTime(l.ts)}</span>
+        </div>`).join('');
+      }
+    }
+
+    // Rooms tab
+    const rEl = document.getElementById('admin-panel-rooms');
+    if (rEl) {
+      const badgeColor = st => {
+        if (st === 'active') return 'background:#132a1e;color:#86efac;border:1px solid #25523b';
+        if (st === 'pending') return 'background:#2a1f10;color:#fcd34d;border:1px solid #593a14';
+        if (st === 'declined' || st === 'cancelled') return 'background:#2b161b;color:#fda4af;border:1px solid #6e262e';
+        return 'background:#1a2420;color:#94a89d;border:1px solid #26372f';
+      };
+      if (!allRooms.length) {
+        rEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz oda veya maç kaydı yok.</div>';
+      } else {
+        rEl.innerHTML = allRooms.slice(0, 60).map(r => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+          <div class="min-w-0">
+            <div class="text-xs font-black" style="color:#ecf4ef">${_admEsc(r.type)} • @${_admEsc(r.from)} → @${_admEsc(r.to)}</div>
+            <div class="text-[10px] font-bold" style="color:#94a89d">${_admEsc(r.info)} • ${_admFmtTime(r.ts)}</div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase" style="${badgeColor(r.status)}">${_admEsc(r.status)}</span>
+        </div>`).join('');
+      }
+    }
+
+    if (syncEl) syncEl.textContent = 'Güncellendi: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  } catch (e) {
+    if (syncEl) syncEl.textContent = 'Yükleme hatası';
+  }
+}
+
+// Wrap login/logout/hmSendOnlineChallenge/accept/decline to keep admin button synced & log activity
+(function(){
+  if (typeof syncAuthGate === 'function') {
+    const _origSyncGateAdm = syncAuthGate;
+    syncAuthGate = function() {
+      const res = _origSyncGateAdm.apply(this, arguments);
+      syncAdminButtonVisibility();
+      return res;
+    };
+  }
+  if (typeof gateSubmitLogin === 'function') {
+    const _origGateAdm = gateSubmitLogin;
+    gateSubmitLogin = async function() {
+      const res = await _origGateAdm.apply(this, arguments);
+      syncAdminButtonVisibility();
+      if (typeof activeUsername !== 'undefined' && activeUsername) {
+        logAdminEvent('Giriş Yaptı', '');
+      }
+      return res;
+    };
+  }
+  if (typeof hmSendOnlineChallenge === 'function') {
+    const _origHmSendAdm = hmSendOnlineChallenge;
+    hmSendOnlineChallenge = async function() {
+      const tgt = (document.getElementById('hm-vs-target')?.value || '').trim();
+      const wd = (document.getElementById('hm-vs-word')?.value || '').trim();
+      const res = await _origHmSendAdm.apply(this, arguments);
+      if (tgt && wd) logAdminEvent('Adam Asmaca Kelime', `→ @${tgt} (${wd})`);
+      return res;
+    };
+  }
+  if (typeof hmAcceptRoom === 'function') {
+    const _origHmAccAdm = hmAcceptRoom;
+    hmAcceptRoom = async function(id) {
+      logAdminEvent('Adam Asmaca Kabul', id);
+      return await _origHmAccAdm.apply(this, arguments);
+    };
+  }
+  if (typeof bgAcceptRoom === 'function') {
+    const _origBgAccAdm = bgAcceptRoom;
+    bgAcceptRoom = async function(id) {
+      logAdminEvent('Harf Avı Kabul', id);
+      return await _origBgAccAdm.apply(this, arguments);
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAdminButtonVisibility);
+  else syncAdminButtonVisibility();
+  setTimeout(syncAdminButtonVisibility, 300);
+})();
+</script>
+
 </body>
 </html>
