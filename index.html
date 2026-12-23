@@ -1219,6 +1219,50 @@ nav, [id*="bottom-nav"],.dl-bottom-nav{background:rgba(12,18,27,.96)!important;b
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
+<!-- ZORUNLU GİRİŞ / KAYIT EKRANI (HESAPSIZ GİRİŞ ENGELLENİR) -->
+<div id="auth-gate-overlay" class="fixed inset-0 z-[9999] flex items-center justify-center p-4" style="background:radial-gradient(circle at top,#14223A 0%,#090E18 58%,#060911 100%);">
+  <div class="w-full max-w-sm rounded-3xl bg-[#111827]/95 border-2 border-[#2A3955] p-6 shadow-2xl space-y-5">
+    <div class="text-center space-y-2">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0C2438] border border-[#1E4F7A] text-3xl shadow-lg">🇩🇪</div>
+      <h1 class="text-2xl font-black text-white tracking-tight">DeutschLab <span class="text-sky-400">A1–A2</span></h1>
+      <p class="text-xs font-semibold text-gray-300 leading-relaxed">
+        Uygulamaya devam etmek için giriş yap.<br>
+        <span class="text-emerald-300">İlk girişte hesabın otomatik oluşturulur</span>; sonraki tüm girişlerde bu şifreyi kullanırsın.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <div class="space-y-1">
+        <label for="gate-username-input" class="text-[10px] font-black uppercase tracking-wider text-gray-400">Kullanıcı Adı</label>
+        <input id="gate-username-input" type="text" placeholder="Örn: Arda" maxlength="32" autocomplete="username"
+          onkeydown="if(event.key==='Enter') document.getElementById('gate-password-input')?.focus()"
+          class="w-full px-3.5 py-3 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white font-bold text-sm focus:outline-none focus:border-sky-400" />
+      </div>
+
+      <div class="space-y-1">
+        <label for="gate-password-input" class="text-[10px] font-black uppercase tracking-wider text-gray-400">Şifre</label>
+        <div class="relative flex items-center">
+          <input id="gate-password-input" type="password" placeholder="En az 4 karakter" maxlength="64" autocomplete="current-password"
+            onkeydown="if(event.key==='Enter') gateSubmitLogin()"
+            class="w-full pl-3.5 pr-11 py-3 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white font-bold text-sm focus:outline-none focus:border-sky-400" />
+          <button type="button" onclick="toggleGatePwVisibility()" class="absolute right-2.5 text-sm text-gray-400 hover:text-white px-1 py-1" title="Şifreyi göster/gizle">👁️</button>
+        </div>
+      </div>
+
+      <div id="gate-auth-msg" class="hidden text-[11px] font-bold rounded-xl px-3 py-2 border"></div>
+
+      <button id="gate-submit-btn" type="button" onclick="gateSubmitLogin()"
+        class="w-full py-3 rounded-2xl bg-[#0EA5E9] hover:bg-[#38BDF8] border-b-4 border-[#0284C7] text-white font-black text-sm shadow-lg transition active:translate-y-0.5">
+        Giriş Yap / Kayıt Ol
+      </button>
+    </div>
+
+    <div class="text-center text-[10px] font-semibold text-gray-500">
+      İlerlemen, yanlışların ve puanların bulutta hesabına bağlı saklanır.
+    </div>
+  </div>
+</div>
+
 <!-- ÜST BAR (HEADER) -->
 <header class="bg-[#161921]/95 backdrop-blur border-b-2 border-[#262B36] sticky top-0 z-30">
 <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
@@ -2742,7 +2786,7 @@ Devam Et
 <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#2C323F] border border-[#454E61] text-gray-100 text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[90vw] truncate"></div>
 
 <!-- HESAP MODALI (SADECE KULLANICI ADI) -->
-<div id="account-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur" onclick="if(event.target===this) closeAccountModal()">
+<div id="account-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur" onclick="if(event.target===this && activeUsername) closeAccountModal()">
   <div class="w-full max-w-sm rounded-3xl bg-[#161922] border-2 border-[#2C3340] p-5 shadow-2xl space-y-4">
     <div class="flex items-start justify-between gap-3">
       <div>
@@ -2774,6 +2818,26 @@ Devam Et
       <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#1F5C38]/60">
         <div id="fb-sync-status" class="text-[10px] font-bold text-emerald-200/90 truncate">Bulut senkronizasyonu hazır.</div>
         <button type="button" onclick="if(activeUsername){fbPullUser(activeUsername,true);}" class="px-2 py-1 rounded-lg bg-[#0D1A13] border border-[#1F5C38] text-emerald-300 font-extrabold text-[10px] shrink-0 hover:bg-[#14281D]">🔄 Eşitle</button>
+      </div>
+      <div class="pt-2 border-t border-[#1F5C38]/60 space-y-2">
+        <button type="button" onclick="toggleChangePwForm()" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#0D1A13] border border-[#1F5C38] text-emerald-200 font-extrabold text-[11px] hover:bg-[#14281D]">
+          <span>🔑 Şifremi Değiştir</span>
+          <span id="pw-change-arrow">▾</span>
+        </button>
+        <div id="pw-change-form" class="hidden space-y-1.5 pt-0.5">
+          <input id="pw-change-current" type="password" placeholder="Mevcut şifre" maxlength="64" autocomplete="current-password"
+            class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-emerald-400" />
+          <input id="pw-change-new" type="password" placeholder="Yeni şifre (en az 4 karakter)" maxlength="64" autocomplete="new-password"
+            class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-emerald-400" />
+          <input id="pw-change-confirm" type="password" placeholder="Yeni şifre (tekrar)" maxlength="64" autocomplete="new-password"
+            onkeydown="if(event.key==='Enter') changeAccountPassword()"
+            class="w-full px-3 py-2 rounded-xl bg-[#0B111E] border border-[#2C3B55] text-white text-xs font-bold focus:outline-none focus:border-emerald-400" />
+          <div id="pw-change-msg" class="hidden text-[10px] font-bold rounded-xl px-2.5 py-1.5 border"></div>
+          <button id="pw-change-btn" type="button" onclick="changeAccountPassword()"
+            class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition">
+            Şifreyi Güncelle
+          </button>
+        </div>
       </div>
     </div>
 
@@ -3361,7 +3425,53 @@ const DEFAULT_WORDS = [
 {"id": "lsn_n13", "level": "A1", "type": "noun", "article": "der", "de": "Tunnel", "tr": "tünel"},
 {"id": "lsn_n14", "level": "A1", "type": "noun", "article": "die", "de": "Mannschaft", "tr": "takım"},
 {"id": "lsn_n15", "level": "A1", "type": "noun", "article": "die", "de": "Lampe", "tr": "lamba"},
-{"id": "lsn_n16", "level": "A1", "type": "noun", "article": "der", "de": "Ball", "tr": "top"}
+{"id": "lsn_n16", "level": "A1", "type": "noun", "article": "der", "de": "Ball", "tr": "top"},
+{"id": "exp_w1", "level": "A1", "type": "noun", "de": "Gitarre", "tr": "gitar", "article": "die"},
+{"id": "exp_w2", "level": "A1", "type": "noun", "de": "Klavier", "tr": "piyano", "article": "das"},
+{"id": "exp_w3", "level": "A1", "type": "noun", "de": "Spiegel", "tr": "ayna", "article": "der"},
+{"id": "exp_w4", "level": "A1", "type": "noun", "de": "Kissen", "tr": "yastık", "article": "das"},
+{"id": "exp_w5", "level": "A1", "type": "noun", "de": "Decke", "tr": "battaniye, tavan", "article": "die"},
+{"id": "exp_w6", "level": "A1", "type": "noun", "de": "Teppich", "tr": "halı", "article": "der"},
+{"id": "exp_w7", "level": "A1", "type": "noun", "de": "Garten", "tr": "bahçe", "article": "der"},
+{"id": "exp_w8", "level": "A1", "type": "noun", "de": "Ampel", "tr": "trafik lambası", "article": "die"},
+{"id": "exp_w9", "level": "A1", "type": "noun", "de": "Sonnenbrille", "tr": "güneş gözlüğü", "article": "die"},
+{"id": "exp_w10", "level": "A1", "type": "noun", "de": "Seife", "tr": "sabun", "article": "die"},
+{"id": "exp_w11", "level": "A1", "type": "noun", "de": "Handtuch", "tr": "havlu", "article": "das"},
+{"id": "exp_w12", "level": "A1", "type": "noun", "de": "Zahnbürste", "tr": "diş fırçası", "article": "die"},
+{"id": "exp_w13", "level": "A1", "type": "noun", "de": "Pfanne", "tr": "tava", "article": "die"},
+{"id": "exp_w14", "level": "A1", "type": "noun", "de": "Topf", "tr": "tencere", "article": "der"},
+{"id": "exp_w15", "level": "A1", "type": "noun", "de": "Herd", "tr": "ocak", "article": "der"},
+{"id": "exp_w16", "level": "A1", "type": "noun", "de": "Mikrowelle", "tr": "mikrodalga", "article": "die"},
+{"id": "exp_w17", "level": "A2", "type": "noun", "de": "Drucker", "tr": "yazıcı", "article": "der"},
+{"id": "exp_w18", "level": "A2", "type": "noun", "de": "Tastatur", "tr": "klavye", "article": "die"},
+{"id": "exp_w19", "level": "A2", "type": "noun", "de": "Bildschirm", "tr": "ekran", "article": "der"},
+{"id": "exp_w20", "level": "A2", "type": "noun", "de": "Stecker", "tr": "fiş", "article": "der"},
+{"id": "exp_w21", "level": "A2", "type": "noun", "de": "Steckdose", "tr": "priz", "article": "die"},
+{"id": "exp_w22", "level": "A2", "type": "noun", "de": "Ladekabel", "tr": "şarj kablosu", "article": "das"},
+{"id": "exp_w23", "level": "A2", "type": "noun", "de": "Akku", "tr": "batarya, pil", "article": "der"},
+{"id": "exp_w24", "level": "A2", "type": "noun", "de": "Kreuzung", "tr": "kavşak", "article": "die"},
+{"id": "exp_w25", "level": "A2", "type": "noun", "de": "Bürgersteig", "tr": "kaldırım", "article": "der"},
+{"id": "exp_w26", "level": "A2", "type": "noun", "de": "Werkstatt", "tr": "tamirhane, atölye", "article": "die"},
+{"id": "exp_w27", "level": "A2", "type": "noun", "de": "Bäckerei", "tr": "fırın", "article": "die"},
+{"id": "exp_w28", "level": "A2", "type": "noun", "de": "Metzgerei", "tr": "kasap", "article": "die"},
+{"id": "exp_w29", "level": "A2", "type": "noun", "de": "Buchhandlung", "tr": "kitabevi", "article": "die"},
+{"id": "exp_w30", "level": "A2", "type": "noun", "de": "Rathaus", "tr": "belediye binası", "article": "das"},
+{"id": "exp_w31", "level": "A2", "type": "noun", "de": "Strand", "tr": "plaj", "article": "der"},
+{"id": "exp_w32", "level": "A2", "type": "noun", "de": "Wald", "tr": "orman", "article": "der"},
+{"id": "exp_w33", "level": "A2", "type": "noun", "de": "Fluss", "tr": "nehir", "article": "der"},
+{"id": "exp_w34", "level": "A2", "type": "noun", "de": "See", "tr": "göl", "article": "der"},
+{"id": "exp_w35", "level": "A2", "type": "noun", "de": "Berg", "tr": "dağ", "article": "der"},
+{"id": "exp_w36", "level": "A2", "type": "noun", "de": "Tal", "tr": "vadi", "article": "das"},
+{"id": "exp_w37", "level": "A2", "type": "verb", "de": "streiten", "tr": "tartışmak"},
+{"id": "exp_w38", "level": "A2", "type": "verb", "de": "übersetzen", "tr": "çevirmek"},
+{"id": "exp_w39", "level": "A2", "type": "verb", "de": "beschreiben", "tr": "tarif etmek"},
+{"id": "exp_w40", "level": "A2", "type": "verb", "de": "unterscheiden", "tr": "ayırt etmek"},
+{"id": "exp_w41", "level": "A2", "type": "verb", "de": "ausleihen", "tr": "ödünç almak/vermek"},
+{"id": "exp_w42", "level": "A2", "type": "verb", "de": "beantragen", "tr": "başvurmak, talep etmek"},
+{"id": "exp_w43", "level": "A2", "type": "verb", "de": "leihen", "tr": "ödünç vermek/almak"},
+{"id": "exp_w44", "level": "A2", "type": "verb", "de": "versprechen", "tr": "söz vermek"},
+{"id": "exp_w45", "level": "A2", "type": "verb", "de": "erinnern", "tr": "hatırlatmak"},
+{"id": "exp_w46", "level": "A1", "type": "noun", "de": "Staubsauger", "tr": "elektrikli süpürge", "article": "der"}
 ];
 /* =========================================================
 1B. CÜMLE KUR & ÇEKİMLE VERİ HAVUZU (BUILD_EXERCISES)
@@ -3954,6 +4064,58 @@ tokens: [
 {"id": "lsn_b6", "level": "A1", "tense": "Trennbare Verben", "subject": "du", "tr": "Lütfen pencereyi ve kapıyı kapat!", "explanation": "'zumachen' ayrılabilen fiildir: Emir cümlesinde 'mach ... zu' olur.", "correctSentence": "Mach bitte das Fenster und die Tür zu.", "tokens": [{"base": "Mach bitte", "answer": "Mach bitte"}, {"base": "das Fenster und", "answer": "das Fenster und"}, {"base": "Artikel (Tür)", "label": "Tür artikeli", "answer": "die Tür", "choices": ["die Tür", "der Tür", "das Tür", "den Tür"]}, {"base": "önek", "label": "zumachen öneki", "answer": "zu", "choices": ["zu", "auf", "ein", "an"]}]},
 {"id": "lsn_b7", "level": "A1", "tense": "Präsens", "subject": "jede / alle", "tr": "Her öğrencinin bir defteri var.", "explanation": "'jede Schülerin' tekildir, bu yüzden fiil 'hat' olarak çekimlenir.", "correctSentence": "Jede Schülerin hat ein Heft.", "tokens": [{"base": "zamir", "label": "her (tekil, dişil)", "answer": "Jede", "choices": ["Jede", "Alle", "Jeder", "Ein"]}, {"base": "Schülerin", "answer": "Schülerin"}, {"base": "haben", "label": "haben (tekil)", "answer": "hat", "choices": ["hat", "haben", "hast", "habt"]}, {"base": "ein Heft", "answer": "ein Heft"}]},
 {"id": "lsn_b8", "level": "A1", "tense": "Modalverben", "subject": "wir", "tr": "Çantasız okula gidemeyiz.", "explanation": "'ohne' (-sız/-siz) Akkusativ ister: 'ohne Tasche'. Modal fiil 'können' + mastar 'gehen' sonda.", "correctSentence": "Wir können ohne Tasche nicht in die Schule gehen.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "können", "label": "können (wir)", "answer": "können", "choices": ["können", "kann", "könnt", "konnten"]}, {"base": "edat", "label": "-sız / -siz", "answer": "ohne", "choices": ["ohne", "für", "durch", "gegen"]}, {"base": "Tasche nicht in die Schule gehen", "answer": "Tasche nicht in die Schule gehen"}]},
+{"id": "exp_b1", "level": "A1", "tense": "Präsens", "subject": "ich", "tr": "Ben her gün kahve içiyorum.", "explanation": "ich çekiminde fiil -e eki alır: trinke.", "correctSentence": "Ich trinke jeden Tag Kaffee.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "trinken", "label": "trinken (ich)", "answer": "trinke", "choices": ["trinke", "trinkst", "trinkt", "trinken"]}, {"base": "jeden Tag Kaffee", "answer": "jeden Tag Kaffee"}]},
+{"id": "exp_b2", "level": "A1", "tense": "Präsens", "subject": "du", "tr": "Sen Berlin’de mi yaşıyorsun?", "explanation": "du çekiminde fiil -st alır: wohnst.", "correctSentence": "Wohnst du in Berlin?", "tokens": [{"base": "wohnen", "label": "wohnen (du)", "answer": "Wohnst", "choices": ["Wohnst", "Wohne", "Wohnt", "Wohnen"]}, {"base": "du in Berlin?", "answer": "du in Berlin?"}]},
+{"id": "exp_b3", "level": "A1", "tense": "Präsens", "subject": "er", "tr": "O çok iyi Almanca konuşuyor.", "explanation": "sprechen düzensizdir: er spricht.", "correctSentence": "Er spricht sehr gut Deutsch.", "tokens": [{"base": "Er", "answer": "Er"}, {"base": "sprechen", "label": "sprechen (er)", "answer": "spricht", "choices": ["spricht", "sprecht", "spreche", "sprichst"]}, {"base": "sehr gut Deutsch.", "answer": "sehr gut Deutsch."}]},
+{"id": "exp_b4", "level": "A1", "tense": "Präsens", "subject": "sie", "tr": "O bir kitap okuyor.", "explanation": "lesen düzensizdir: sie liest.", "correctSentence": "Sie liest ein Buch.", "tokens": [{"base": "Sie", "answer": "Sie"}, {"base": "lesen", "label": "lesen (sie)", "answer": "liest", "choices": ["liest", "lest", "lese", "lesen"]}, {"base": "ein Buch.", "answer": "ein Buch."}]},
+{"id": "exp_b5", "level": "A1", "tense": "Präsens", "subject": "wir", "tr": "Biz cumartesi sinemaya gidiyoruz.", "explanation": "wir çekiminde mastar şekli kullanılır: gehen.", "correctSentence": "Wir gehen am Samstag ins Kino.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "gehen", "label": "gehen (wir)", "answer": "gehen", "choices": ["gehen", "geht", "gehe", "gehst"]}, {"base": "am Samstag ins Kino.", "answer": "am Samstag ins Kino."}]},
+{"id": "exp_b6", "level": "A1", "tense": "Präsens", "subject": "ihr", "tr": "Siz bu akşam pizza mı yiyorsunuz?", "explanation": "ihr çekiminde essen → esst.", "correctSentence": "Esst ihr heute Abend Pizza?", "tokens": [{"base": "essen", "label": "essen (ihr)", "answer": "Esst", "choices": ["Esst", "Isst", "Esse", "Essen"]}, {"base": "ihr heute Abend Pizza?", "answer": "ihr heute Abend Pizza?"}]},
+{"id": "exp_b7", "level": "A1", "tense": "Präsens", "subject": "Sie", "tr": "Sizin adınız ne?", "explanation": "resmi Sie çekiminde heißen aynı kalır.", "correctSentence": "Wie heißen Sie?", "tokens": [{"base": "Wie", "answer": "Wie"}, {"base": "heißen", "label": "heißen (Sie)", "answer": "heißen", "choices": ["heißen", "heißt", "heiße", "hieß"]}, {"base": "Sie?", "answer": "Sie?"}]},
+{"id": "exp_b8", "level": "A1", "tense": "Präsens", "subject": "ich", "tr": "Benim iki erkek kardeşim var.", "explanation": "haben: ich habe.", "correctSentence": "Ich habe zwei Brüder.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "haben", "label": "haben (ich)", "answer": "habe", "choices": ["habe", "hast", "hat", "haben"]}, {"base": "zwei Brüder.", "answer": "zwei Brüder."}]},
+{"id": "exp_b9", "level": "A1", "tense": "Präsens", "subject": "du", "tr": "Sen yorgun musun?", "explanation": "sein: du bist.", "correctSentence": "Bist du müde?", "tokens": [{"base": "sein", "label": "sein (du)", "answer": "Bist", "choices": ["Bist", "Bin", "Ist", "Seid"]}, {"base": "du müde?", "answer": "du müde?"}]},
+{"id": "exp_b10", "level": "A1", "tense": "Präsens", "subject": "er", "tr": "O otobüsle işe gidiyor.", "explanation": "fahren: er fährt (umlaut alır).", "correctSentence": "Er fährt mit dem Bus zur Arbeit.", "tokens": [{"base": "Er", "answer": "Er"}, {"base": "fahren", "label": "fahren (er)", "answer": "fährt", "choices": ["fährt", "fahrt", "fahre", "fahren"]}, {"base": "mit dem Bus zur Arbeit.", "answer": "mit dem Bus zur Arbeit."}]},
+{"id": "exp_b11", "level": "A1", "tense": "Präsens", "subject": "ich", "tr": "Ben müzik dinlemeyi seviyorum.", "explanation": "gern + fiil sevmek anlamı katar.", "correctSentence": "Ich höre gern Musik.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "hören", "label": "hören (ich)", "answer": "höre", "choices": ["höre", "hörst", "hört", "hören"]}, {"base": "gern Musik.", "answer": "gern Musik."}]},
+{"id": "exp_b12", "level": "A1", "tense": "Präsens", "subject": "wir", "tr": "Biz süpermarkette alışveriş yapıyoruz.", "explanation": "einkaufen ayrılabilen fiildir: kaufen ... ein.", "correctSentence": "Wir kaufen im Supermarkt ein.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "kaufen", "label": "einkaufen (kök)", "answer": "kaufen", "choices": ["kaufen", "kaufe", "kauft", "kaufst"]}, {"base": "im Supermarkt", "answer": "im Supermarkt"}, {"base": "önek", "label": "einkaufen öneki", "answer": "ein.", "choices": ["ein.", "auf.", "an.", "ab."]}]},
+{"id": "exp_b13", "level": "A1", "tense": "Präsens", "subject": "ich", "tr": "Ben her sabah yedide kalkıyorum.", "explanation": "aufstehen: ich stehe ... auf.", "correctSentence": "Ich stehe jeden Morgen um sieben Uhr auf.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "stehen", "label": "aufstehen (ich)", "answer": "stehe", "choices": ["stehe", "stehst", "steht", "stehen"]}, {"base": "jeden Morgen um sieben Uhr", "answer": "jeden Morgen um sieben Uhr"}, {"base": "önek", "label": "aufstehen öneki", "answer": "auf.", "choices": ["auf.", "an.", "aus.", "ein."]}]},
+{"id": "exp_b14", "level": "A1", "tense": "Präsens", "subject": "du", "tr": "Beni bu akşam arıyor musun?", "explanation": "anrufen: rufst du ... an?", "correctSentence": "Rufst du mich heute Abend an?", "tokens": [{"base": "rufen", "label": "anrufen (du)", "answer": "Rufst", "choices": ["Rufst", "Rufe", "Ruft", "Rufen"]}, {"base": "du mich heute Abend", "answer": "du mich heute Abend"}, {"base": "önek", "label": "anrufen öneki", "answer": "an?", "choices": ["an?", "auf?", "ein?", "mit?"]}]},
+{"id": "exp_b15", "level": "A1", "tense": "Modalverben", "subject": "ich", "tr": "Ben çok iyi yüzebiliyorum.", "explanation": "können (ich): kann + mastar sonda.", "correctSentence": "Ich kann sehr gut schwimmen.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "können", "label": "können (ich)", "answer": "kann", "choices": ["kann", "kannst", "könnt", "können"]}, {"base": "sehr gut", "answer": "sehr gut"}, {"base": "fiil", "label": "sondaki mastar", "answer": "schwimmen.", "choices": ["schwimmen.", "schwimme.", "schwimmt.", "geschwommen."]}]},
+{"id": "exp_b16", "level": "A1", "tense": "Modalverben", "subject": "wir", "tr": "Biz bugün erken çalışmak zorundayız.", "explanation": "müssen (wir): müssen + mastar sonda.", "correctSentence": "Wir müssen heute früh arbeiten.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "müssen", "label": "müssen (wir)", "answer": "müssen", "choices": ["müssen", "muss", "musst", "müsst"]}, {"base": "heute früh", "answer": "heute früh"}, {"base": "fiil", "label": "sondaki mastar", "answer": "arbeiten.", "choices": ["arbeiten.", "arbeite.", "arbeitet.", "gearbeitet."]}]},
+{"id": "exp_b17", "level": "A1", "tense": "Modalverben", "subject": "du", "tr": "İçeri girebilir miyim? / Burada park edebilir misin?", "explanation": "dürfen (du): darfst.", "correctSentence": "Darfst du hier parken?", "tokens": [{"base": "dürfen", "label": "dürfen (du)", "answer": "Darfst", "choices": ["Darfst", "Darf", "Dürft", "Dürfen"]}, {"base": "du hier parken?", "answer": "du hier parken?"}]},
+{"id": "exp_b18", "level": "A1", "tense": "Modalverben", "subject": "er", "tr": "O yeni bir telefon almak istiyor.", "explanation": "wollen (er): will.", "correctSentence": "Er will ein neues Handy kaufen.", "tokens": [{"base": "Er", "answer": "Er"}, {"base": "wollen", "label": "wollen (er)", "answer": "will", "choices": ["will", "willst", "wollt", "wollen"]}, {"base": "ein neues Handy kaufen.", "answer": "ein neues Handy kaufen."}]},
+{"id": "exp_b19", "level": "A1", "tense": "Akkusativ", "subject": "ich", "tr": "Ben bir elma yiyorum.", "explanation": "der Apfel → Akkusativ: einen Apfel.", "correctSentence": "Ich esse einen Apfel.", "tokens": [{"base": "Ich esse", "answer": "Ich esse"}, {"base": "artikel", "label": "der Apfel (Akk.)", "answer": "einen", "choices": ["einen", "ein", "eine", "einem"]}, {"base": "Apfel.", "answer": "Apfel."}]},
+{"id": "exp_b20", "level": "A1", "tense": "Akkusativ", "subject": "er", "tr": "O yeni bir masa arıyor.", "explanation": "der Tisch → Akkusativ: einen Tisch.", "correctSentence": "Er sucht einen neuen Tisch.", "tokens": [{"base": "Er sucht", "answer": "Er sucht"}, {"base": "artikel", "label": "der Tisch (Akk.)", "answer": "einen", "choices": ["einen", "einem", "ein", "einer"]}, {"base": "neuen Tisch.", "answer": "neuen Tisch."}]},
+{"id": "exp_b21", "level": "A1", "tense": "Dativ", "subject": "ich", "tr": "Bu hediye arkadaşım için değil, arkadaşımdan.", "explanation": "von + Dativ: von meinem Freund.", "correctSentence": "Das Geschenk ist von meinem Freund.", "tokens": [{"base": "Das Geschenk ist", "answer": "Das Geschenk ist"}, {"base": "edat", "label": "-dan / -den", "answer": "von", "choices": ["von", "für", "ohne", "durch"]}, {"base": "meinem Freund.", "answer": "meinem Freund."}]},
+{"id": "exp_b22", "level": "A1", "tense": "Dativ", "subject": "wir", "tr": "Biz trenle Münih’e gidiyoruz.", "explanation": "mit + Dativ: mit dem Zug.", "correctSentence": "Wir fahren mit dem Zug nach München.", "tokens": [{"base": "Wir fahren", "answer": "Wir fahren"}, {"base": "edat", "label": "ile (araç)", "answer": "mit", "choices": ["mit", "für", "nach", "ohne"]}, {"base": "dem Zug nach München.", "answer": "dem Zug nach München."}]},
+{"id": "exp_b23", "level": "A1", "tense": "Perfekt", "subject": "ich", "tr": "Ben dün bir kitap okudum.", "explanation": "lesen → hat gelesen.", "correctSentence": "Ich habe gestern ein Buch gelesen.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "haben", "label": "haben (ich)", "answer": "habe", "choices": ["habe", "bin", "hast", "hat"]}, {"base": "gestern ein Buch", "answer": "gestern ein Buch"}, {"base": "Partizip II", "label": "lesen", "answer": "gelesen.", "choices": ["gelesen.", "gelesent.", "gelest.", "lesen."]}]},
+{"id": "exp_b24", "level": "A1", "tense": "Perfekt", "subject": "wir", "tr": "Biz dün futbol oynadık.", "explanation": "spielen → haben gespielt.", "correctSentence": "Wir haben gestern Fußball gespielt.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "haben", "label": "haben (wir)", "answer": "haben", "choices": ["haben", "sind", "hat", "habt"]}, {"base": "gestern Fußball", "answer": "gestern Fußball"}, {"base": "Partizip II", "label": "spielen", "answer": "gespielt.", "choices": ["gespielt.", "spielen.", "gespielte.", "gespielen."]}]},
+{"id": "exp_b25", "level": "A1", "tense": "Perfekt", "subject": "er", "tr": "O Berlin’e gitti.", "explanation": "gehen hareket fiilidir → ist gegangen.", "correctSentence": "Er ist nach Berlin gegangen.", "tokens": [{"base": "Er", "answer": "Er"}, {"base": "sein", "label": "sein (er)", "answer": "ist", "choices": ["ist", "hat", "sind", "bin"]}, {"base": "nach Berlin", "answer": "nach Berlin"}, {"base": "Partizip II", "label": "gehen", "answer": "gegangen.", "choices": ["gegangen.", "gegeht.", "gegangenst.", "gehen."]}]},
+{"id": "exp_b26", "level": "A1", "tense": "Perfekt", "subject": "sie", "tr": "O erken kalktı.", "explanation": "aufstehen → ist aufgestanden.", "correctSentence": "Sie ist früh aufgestanden.", "tokens": [{"base": "Sie", "answer": "Sie"}, {"base": "sein", "label": "sein (sie)", "answer": "ist", "choices": ["ist", "hat", "bist", "seid"]}, {"base": "früh", "answer": "früh"}, {"base": "Partizip II", "label": "aufstehen", "answer": "aufgestanden.", "choices": ["aufgestanden.", "geaufstanden.", "aufsteht.", "aufstehen."]}]},
+{"id": "exp_b27", "level": "A1", "tense": "Perfekt", "subject": "ich", "tr": "Ben arkadaşımı aradım.", "explanation": "anrufen → hat angerufen.", "correctSentence": "Ich habe meinen Freund angerufen.", "tokens": [{"base": "Ich", "answer": "Ich"}, {"base": "haben", "label": "haben (ich)", "answer": "habe", "choices": ["habe", "bin", "hat", "hast"]}, {"base": "meinen Freund", "answer": "meinen Freund"}, {"base": "Partizip II", "label": "anrufen", "answer": "angerufen.", "choices": ["angerufen.", "geanrufen.", "angeruft.", "anrufen."]}]},
+{"id": "exp_b28", "level": "A1", "tense": "Perfekt", "subject": "du", "tr": "Sen kahvaltı yaptın mı?", "explanation": "frühstücken → hast gefrühstückt.", "correctSentence": "Hast du schon gefrühstückt?", "tokens": [{"base": "haben", "label": "haben (du)", "answer": "Hast", "choices": ["Hast", "Bist", "Hat", "Habe"]}, {"base": "du schon", "answer": "du schon"}, {"base": "Partizip II", "label": "frühstücken", "answer": "gefrühstückt?", "choices": ["gefrühstückt?", "gefrühstücken?", "frühstückt?", "frühstückte?"]}]},
+{"id": "exp_b29", "level": "A2", "tense": "Nebensatz", "subject": "ich", "tr": "Evde kalıyorum çünkü hastayım.", "explanation": "weil fiili cümle sonuna gönderir.", "correctSentence": "Ich bleibe zu Hause, weil ich krank bin.", "tokens": [{"base": "Ich bleibe zu Hause,", "answer": "Ich bleibe zu Hause,"}, {"base": "bağlaç", "label": "çünkü", "answer": "weil", "choices": ["weil", "und", "aber", "oder"]}, {"base": "ich krank", "answer": "ich krank"}, {"base": "sein", "label": "sondaki fiil", "answer": "bin.", "choices": ["bin.", "ist.", "bist.", "sind."]}]},
+{"id": "exp_b30", "level": "A2", "tense": "Nebensatz", "subject": "er", "tr": "O yarın geleceğini söylüyor.", "explanation": "dass fiili cümle sonuna atar: kommt.", "correctSentence": "Er sagt, dass er morgen kommt.", "tokens": [{"base": "Er sagt,", "answer": "Er sagt,"}, {"base": "bağlaç", "label": "-diğini / ki", "answer": "dass", "choices": ["dass", "weil", "wenn", "ob"]}, {"base": "er morgen", "answer": "er morgen"}, {"base": "kommen", "label": "sondaki fiil", "answer": "kommt.", "choices": ["kommt.", "kommst.", "komme.", "kommen."]}]},
+{"id": "exp_b31", "level": "A2", "tense": "Nebensatz", "subject": "ich", "tr": "Zamanım olduğunda spor yaparım.", "explanation": "wenn yan cümle fiili sonda, ana cümle fiille başlar.", "correctSentence": "Wenn ich Zeit habe, mache ich Sport.", "tokens": [{"base": "bağlaç", "label": "-dığında / eğer", "answer": "Wenn", "choices": ["Wenn", "Weil", "Dass", "Aber"]}, {"base": "ich Zeit habe,", "answer": "ich Zeit habe,"}, {"base": "machen", "label": "ana cümle fiili", "answer": "mache", "choices": ["mache", "ich", "Sport", "machst"]}, {"base": "ich Sport.", "answer": "ich Sport."}]},
+{"id": "exp_b32", "level": "A2", "tense": "Nebensatz", "subject": "wir", "tr": "Yağmur yağmasına rağmen yürüyüşe çıkıyoruz.", "explanation": "obwohl yan cümle fiili sonda: regnet.", "correctSentence": "Obwohl es regnet, gehen wir spazieren.", "tokens": [{"base": "bağlaç", "label": "-mesine rağmen", "answer": "Obwohl", "choices": ["Obwohl", "Weil", "Dass", "Wenn"]}, {"base": "es regnet,", "answer": "es regnet,"}, {"base": "gehen", "label": "ana cümle fiili", "answer": "gehen", "choices": ["gehen", "wir", "geht", "gehe"]}, {"base": "wir spazieren.", "answer": "wir spazieren."}]},
+{"id": "exp_b33", "level": "A2", "tense": "Nebensatz", "subject": "ich", "tr": "Gidecek misin bilmiyorum.", "explanation": "Dolaylı evet/hayır sorusu: ob.", "correctSentence": "Ich weiß nicht, ob du kommst.", "tokens": [{"base": "Ich weiß nicht,", "answer": "Ich weiß nicht,"}, {"base": "bağlaç", "label": "-ip -mediğini", "answer": "ob", "choices": ["ob", "dass", "weil", "wenn"]}, {"base": "du", "answer": "du"}, {"base": "kommen", "label": "sondaki fiil", "answer": "kommst.", "choices": ["kommst.", "kommt.", "komme.", "kommen."]}]},
+{"id": "exp_b34", "level": "A2", "tense": "um...zu", "subject": "ich", "tr": "Almanca öğrenmek için Almanya’ya gidiyorum.", "explanation": "Aynı özne amaç bildirirken: um ... zu + mastar.", "correctSentence": "Ich fahre nach Deutschland, um Deutsch zu lernen.", "tokens": [{"base": "Ich fahre nach Deutschland,", "answer": "Ich fahre nach Deutschland,"}, {"base": "yapı", "label": "amaç", "answer": "um", "choices": ["um", "weil", "dass", "damit"]}, {"base": "Deutsch zu", "answer": "Deutsch zu"}, {"base": "fiil", "label": "mastar", "answer": "lernen.", "choices": ["lernen.", "lerne.", "lernt.", "gelernt."]}]},
+{"id": "exp_b35", "level": "A2", "tense": "Komparativ", "subject": "der", "tr": "Berlin, Münih’ten daha büyük.", "explanation": "Komparativ sonrası 'als' kullanılır.", "correctSentence": "Berlin ist größer als München.", "tokens": [{"base": "Berlin ist", "answer": "Berlin ist"}, {"base": "sıfat", "label": "groß (Komp.)", "answer": "größer", "choices": ["größer", "großer", "am größten", "groß"]}, {"base": "bağlaç", "label": "-den daha", "answer": "als", "choices": ["als", "wie", "so", "denn"]}, {"base": "München.", "answer": "München."}]},
+{"id": "exp_b36", "level": "A2", "tense": "Komparativ", "subject": "mein", "tr": "Benim arabam seninki kadar hızlı.", "explanation": "Eşitlikte 'so ... wie' kullanılır.", "correctSentence": "Mein Auto ist so schnell wie deins.", "tokens": [{"base": "Mein Auto ist so schnell", "answer": "Mein Auto ist so schnell"}, {"base": "bağlaç", "label": "kadar", "answer": "wie", "choices": ["wie", "als", "so", "für"]}, {"base": "deins.", "answer": "deins."}]},
+{"id": "exp_b37", "level": "A2", "tense": "Komparativ", "subject": "ich", "tr": "Ben en çok kahve içmeyi severim.", "explanation": "gern → lieber → am liebsten.", "correctSentence": "Ich trinke am liebsten Kaffee.", "tokens": [{"base": "Ich trinke", "answer": "Ich trinke"}, {"base": "Superlativ", "label": "gern (en çok)", "answer": "am liebsten", "choices": ["am liebsten", "lieber", "am gernsten", "gern"]}, {"base": "Kaffee.", "answer": "Kaffee."}]},
+{"id": "exp_b38", "level": "A2", "tense": "Dativ", "subject": "ich", "tr": "Ceket sana çok yakışıyor.", "explanation": "passen + Dativ: du → dir.", "correctSentence": "Die Jacke passt dir sehr gut.", "tokens": [{"base": "Die Jacke passt", "answer": "Die Jacke passt"}, {"base": "zamir", "label": "du (Dativ)", "answer": "dir", "choices": ["dir", "dich", "du", "dein"]}, {"base": "sehr gut.", "answer": "sehr gut."}]},
+{"id": "exp_b39", "level": "A2", "tense": "Dativ", "subject": "er", "tr": "Kitap öğretmenime ait.", "explanation": "gehören + Dativ: mein Lehrer → meinem Lehrer.", "correctSentence": "Das Buch gehört meinem Lehrer.", "tokens": [{"base": "Das Buch gehört", "answer": "Das Buch gehört"}, {"base": "artikel", "label": "mein Lehrer (Dat.)", "answer": "meinem", "choices": ["meinem", "meinen", "mein", "meiner"]}, {"base": "Lehrer.", "answer": "Lehrer."}]},
+{"id": "exp_b40", "level": "A2", "tense": "Wechselpräposition", "subject": "ich", "tr": "Kitabı masanın üzerine koyuyorum.", "explanation": "legen = yön (wohin?) → Akkusativ: den Tisch.", "correctSentence": "Ich lege das Buch auf den Tisch.", "tokens": [{"base": "Ich lege das Buch auf", "answer": "Ich lege das Buch auf"}, {"base": "artikel", "label": "der Tisch (Akk.)", "answer": "den", "choices": ["den", "dem", "der", "des"]}, {"base": "Tisch.", "answer": "Tisch."}]},
+{"id": "exp_b41", "level": "A2", "tense": "Wechselpräposition", "subject": "das", "tr": "Kitap masanın üzerinde duruyor.", "explanation": "liegen = konum (wo?) → Dativ: dem Tisch.", "correctSentence": "Das Buch liegt auf dem Tisch.", "tokens": [{"base": "Das Buch liegt auf", "answer": "Das Buch liegt auf"}, {"base": "artikel", "label": "der Tisch (Dat.)", "answer": "dem", "choices": ["dem", "den", "der", "des"]}, {"base": "Tisch.", "answer": "Tisch."}]},
+{"id": "exp_b42", "level": "A2", "tense": "Präteritum", "subject": "ich", "tr": "Dün hastaydım.", "explanation": "sein (Präteritum): ich war.", "correctSentence": "Gestern war ich krank.", "tokens": [{"base": "Gestern", "answer": "Gestern"}, {"base": "sein", "label": "sein (Prät. ich)", "answer": "war", "choices": ["war", "bin", "hatte", "waren"]}, {"base": "ich krank.", "answer": "ich krank."}]},
+{"id": "exp_b43", "level": "A2", "tense": "Präteritum", "subject": "wir", "tr": "Bizim hiç zamanımız yoktu.", "explanation": "haben (Präteritum): wir hatten.", "correctSentence": "Wir hatten keine Zeit.", "tokens": [{"base": "Wir", "answer": "Wir"}, {"base": "haben", "label": "haben (Prät. wir)", "answer": "hatten", "choices": ["hatten", "haben", "waren", "hatte"]}, {"base": "keine Zeit.", "answer": "keine Zeit."}]},
+{"id": "exp_b44", "level": "A2", "tense": "Präteritum", "subject": "ich", "tr": "Dün maalesef gelemedim.", "explanation": "können (Präteritum): ich konnte.", "correctSentence": "Gestern konnte ich leider nicht kommen.", "tokens": [{"base": "Gestern", "answer": "Gestern"}, {"base": "können", "label": "können (Prät. ich)", "answer": "konnte", "choices": ["konnte", "kann", "musste", "wollte"]}, {"base": "ich leider nicht kommen.", "answer": "ich leider nicht kommen."}]},
+{"id": "exp_b45", "level": "A2", "tense": "Präteritum", "subject": "er", "tr": "O erken çalışmak zorundaydı.", "explanation": "müssen (Präteritum): er musste.", "correctSentence": "Er musste früh arbeiten.", "tokens": [{"base": "Er", "answer": "Er"}, {"base": "müssen", "label": "müssen (Prät. er)", "answer": "musste", "choices": ["musste", "muss", "konnte", "durfte"]}, {"base": "früh arbeiten.", "answer": "früh arbeiten."}]},
+{"id": "exp_b46", "level": "A2", "tense": "Reflexiv", "subject": "ich", "tr": "Tatil için çok seviniyorum.", "explanation": "sich freuen auf + Akkusativ.", "correctSentence": "Ich freue mich sehr auf den Urlaub.", "tokens": [{"base": "Ich freue", "answer": "Ich freue"}, {"base": "zamir", "label": "dönüşlü (ich)", "answer": "mich", "choices": ["mich", "mir", "sich", "dich"]}, {"base": "sehr auf den Urlaub.", "answer": "sehr auf den Urlaub."}]},
+{"id": "exp_b47", "level": "A2", "tense": "Reflexiv", "subject": "ich", "tr": "Sabahları duş alırım.", "explanation": "sich duschen (ich → mich).", "correctSentence": "Ich dusche mich morgens.", "tokens": [{"base": "Ich dusche", "answer": "Ich dusche"}, {"base": "zamir", "label": "dönüşlü (ich)", "answer": "mich", "choices": ["mich", "mir", "dich", "uns"]}, {"base": "morgens.", "answer": "morgens."}]},
+{"id": "exp_b48", "level": "A2", "tense": "Dativ", "subject": "ich", "tr": "İki yıldan beri Almanca öğreniyorum.", "explanation": "seit + Dativ.", "correctSentence": "Ich lerne seit zwei Jahren Deutsch.", "tokens": [{"base": "Ich lerne", "answer": "Ich lerne"}, {"base": "edat", "label": "-den beri", "answer": "seit", "choices": ["seit", "für", "um", "bis"]}, {"base": "zwei Jahren Deutsch.", "answer": "zwei Jahren Deutsch."}]},
+{"id": "exp_b49", "level": "A2", "tense": "Trotz/Wegen", "subject": "wir", "tr": "Yağmura rağmen dışarı çıkıyoruz.", "explanation": "trotz + Genitiv: trotz des Regens.", "correctSentence": "Trotz des Regens gehen wir raus.", "tokens": [{"base": "edat", "label": "-e rağmen", "answer": "Trotz", "choices": ["Trotz", "Wegen", "Ohne", "Für"]}, {"base": "des Regens gehen wir raus.", "answer": "des Regens gehen wir raus."}]},
+{"id": "exp_b50", "level": "A2", "tense": "Trotz/Wegen", "subject": "er", "tr": "Trafik yüzünden geç geldi.", "explanation": "wegen + Genitiv: wegen des Verkehrs.", "correctSentence": "Wegen des Verkehrs kam er spät.", "tokens": [{"base": "edat", "label": "yüzünden", "answer": "Wegen", "choices": ["Wegen", "Trotz", "Seit", "Mit"]}, {"base": "des Verkehrs kam er spät.", "answer": "des Verkehrs kam er spät."}]},
+{"id": "exp_b51", "level": "A2", "tense": "Nebensatz", "subject": "du", "tr": "Gitmeden önce kapıyı kapat.", "explanation": "bevor fiili sona atar: gehst.", "correctSentence": "Bevor du gehst, mach die Tür zu.", "tokens": [{"base": "bağlaç", "label": "-meden önce", "answer": "Bevor", "choices": ["Bevor", "Nachdem", "Weil", "Dass"]}, {"base": "du gehst, mach die Tür zu.", "answer": "du gehst, mach die Tür zu."}]},
+{"id": "exp_b52", "level": "A2", "tense": "Nebensatz", "subject": "wir", "tr": "Eve vardıktan sonra yemek yedik.", "explanation": "nachdem + yan cümle fiili sonda.", "correctSentence": "Nachdem wir ankamen, haben wir gegessen.", "tokens": [{"base": "bağlaç", "label": "-dikten sonra", "answer": "Nachdem", "choices": ["Nachdem", "Bevor", "Obwohl", "Wenn"]}, {"base": "wir ankamen, haben wir gegessen.", "answer": "wir ankamen, haben wir gegessen."}]}
 ];
 
 /* ---- Ek Cümle Kur alıştırmaları (A2 ağırlıklı) ---- */
@@ -4879,6 +5041,19 @@ explanation: 'Bir hafta sonra eskisinden çok daha güvenli ("viel sicherer als 
 ,
 {"id": "st_lesson_umzu_damit", "level": "A2", "title": "Deutsch lernen und sparen", "titleTr": "Almanca Öğrenmek ve Para Biriktirmek", "icon": "🎯", "levelLabel": "A2 • um...zu & damit", "description": "um ... zu, damit, jede, alle ve modal fiillerin kullanıldığı ders notu hikâyesi.", "vocab": {"lerne": {"tr": "öğreniyorum"}, "deutsch": {"tr": "Almanca"}, "um": {"tr": "-mek için"}, "zu": {"tr": "-mek"}, "arbeiten": {"tr": "çalışmak"}, "studiere": {"tr": "çok çalışıyorum"}, "prüfung": {"tr": "sınav"}, "bestehen": {"tr": "sınavı geçmek"}, "gebe": {"tr": "veriyorum"}, "bruder": {"tr": "erkek kardeş"}, "geld": {"tr": "para"}, "damit": {"tr": "diye / -sın diye"}, "buch": {"tr": "kitap"}, "kaufen": {"tr": "satın almak"}, "kann": {"tr": "-ebilir"}, "sparen": {"tr": "biriktirmek"}, "auto": {"tr": "araba"}, "jede": {"tr": "her (tekil)"}, "heft": {"tr": "defter"}}, "sentences": [{"de": "Ich lerne jeden Tag Deutsch, um in Deutschland zu arbeiten.", "tr": "Almanya'da çalışmak için her gün Almanca öğreniyorum."}, {"de": "Außerdem studiere ich so viel, um meine Prüfung zu bestehen.", "tr": "Ayrıca sınavımı geçmek için çok çalışıyorum."}, {"de": "Jede Schülerin in meinem Kurs hat ein neues Heft.", "tr": "Kursumdaki her öğrencinin yeni bir defteri var."}, {"de": "Ich gebe meinem Bruder Geld, damit er ein Buch kaufen kann.", "tr": "Erkek kardeşime bir kitap satın alabilsin diye para veriyorum."}, {"de": "Am Wochenende sparen wir Geld, um später ein Auto zu kaufen.", "tr": "Hafta sonu daha sonra bir araba satın almak için para biriktiriyoruz."}], "questions": [{"q": "Warum lernt die Person jeden Tag Deutsch?", "options": ["Um in Deutschland zu arbeiten", "Um ein Buch zu lesen", "Um einen Hund zu kaufen", "Um zu schlafen"], "answer": "Um in Deutschland zu arbeiten", "explanation": "İlk cümlede 'um in Deutschland zu arbeiten' (Almanya'da çalışmak için) yazıyor."}, {"q": "Warum gibt die Person ihrem Bruder Geld?", "options": ["Damit er ein Buch kaufen kann", "Damit er tanzen kann", "Damit er radfahren kann", "Damit er schlafen kann"], "answer": "Damit er ein Buch kaufen kann", "explanation": "4. cümlede özneler farklı olduğu için 'damit er ein Buch kaufen kann' kullanılmış."}]},
 {"id": "st_lesson_a1_tag", "level": "A1", "title": "Ein Tag mit dem Schirm", "titleTr": "Şemsiyeyle Bir Gün", "icon": "☂️", "levelLabel": "A1 • Wortschatztest", "description": "Wortschatztest A1 ve defter kelimeleriyle (tasche, schirm, schlüssel, zumachen, müde, glücklich) kısa hikâye.", "vocab": {"heute": {"tr": "bugün"}, "mache": {"tr": "kapatıyorum"}, "fenster": {"tr": "pencere"}, "tür": {"tr": "kapı"}, "zu": {"tr": "kapalı (önek)"}, "nehme": {"tr": "alıyorum"}, "tasche": {"tr": "çanta"}, "schirm": {"tr": "şemsiye"}, "schlüssel": {"tr": "anahtar"}, "gehe": {"tr": "gidiyorum"}, "durch": {"tr": "içinden"}, "tunnel": {"tr": "tünel"}, "ohne": {"tr": "-sız / -siz"}, "hunger": {"tr": "açlık"}, "helfe": {"tr": "yardım ediyorum"}, "schwester": {"tr": "kız kardeş"}, "müde": {"tr": "yorgun"}, "glücklich": {"tr": "mutlu"}}, "sentences": [{"de": "Heute mache ich das Fenster und die Tür zu.", "tr": "Bugün pencereyi ve kapıyı kapatıyorum."}, {"de": "Ich nehme meine Tasche, den Schirm und den Schlüssel.", "tr": "Çantamı, şemsiyeyi ve anahtarı alıyorum."}, {"de": "Ohne Hunger gehe ich durch den langen Tunnel zum Zug.", "tr": "Açlık olmadan uzun tünelin içinden trene gidiyorum."}, {"de": "Am Abend helfe ich meiner Schwester und kaufe ein Geschenk für sie.", "tr": "Akşam kız kardeşime yardım ediyorum ve onun için bir hediye alıyorum."}, {"de": "Jetzt bin ich zwar müde, aber sehr glücklich!", "tr": "Şimdi yorgunum ama çok mutluyum!"}], "questions": [{"q": "Was nimmt die Person mit?", "options": ["Tasche, Schirm und Schlüssel", "Mantel, Ball und Lampe", "Apfel, Milch und Brot", "Zeitung, Heft und Stuhl"], "answer": "Tasche, Schirm und Schlüssel", "explanation": "2. cümlede çanta, şemsiye ve anahtar aldığını söylüyor."}, {"q": "Wie fühlt sich die Person am Ende?", "options": ["Müde, aber glücklich", "Krank und traurig", "Hungrig und müde", "Wütend"], "answer": "Müde, aber glücklich", "explanation": "Son cümlede 'müde, aber sehr glücklich' (yorgun ama çok mutlu) diyor."}]},
+{"id": "exp_st1", "level": "A1", "title": "In der Bäckerei", "icon": "🥐", "sentences": [{"de": "Am Sonntagmorgen gehe ich gern zur Bäckerei.", "tr": "Pazar sabahları fırına gitmeyi severim."}, {"de": "Ich kaufe vier frische Brötchen und zwei Croissants.", "tr": "Dört taze küçük ekmek ve iki kruvasan alıyorum."}, {"de": "Die Verkäuferin ist sehr freundlich und lächelt.", "tr": "Satıcı kadın çok güler yüzlü ve gülümsüyor."}, {"de": "Alles zusammen kostet fünf Euro dreißig.", "tr": "Hepsi toplam beş euro otuz sent tutuyor."}, {"de": "Zu Hause trinken wir dazu warmen Tee.", "tr": "Evde yanında sıcak çay içiyoruz."}], "questions": [{"q": "Was kauft die Person?", "options": ["Brötchen und Croissants", "Kuchen und Kaffee", "Käse und Milch", "Äpfel und Brot"], "answer": "Brötchen und Croissants", "explanation": "2. cümlede 4 Brötchen ve 2 Croissants aldığı yazıyor."}, {"q": "Wie viel kostet alles?", "options": ["5,30 Euro", "3,50 Euro", "6,20 Euro", "4,00 Euro"], "answer": "5,30 Euro", "explanation": "'fünf Euro dreißig' = 5,30 Euro."}]},
+{"id": "exp_st2", "level": "A1", "title": "Mein neues Fahrrad", "icon": "🚲", "sentences": [{"de": "Letzte Woche habe ich ein blaues Fahrrad gekauft.", "tr": "Geçen hafta mavi bir bisiklet satın aldım."}, {"de": "Jetzt fahre ich jeden Morgen damit zur Arbeit.", "tr": "Artık her sabah onunla işe gidiyorum."}, {"de": "Die Fahrt dauert nur fünfzehn Minuten.", "tr": "Yolculuk sadece on beş dakika sürüyor."}, {"de": "So spare ich Geld und bleibe gesund.", "tr": "Böylece para biriktiriyorum ve sağlıklı kalıyorum."}], "questions": [{"q": "Welche Farbe hat das Fahrrad?", "options": ["Blau", "Rot", "Schwarz", "Grün"], "answer": "Blau", "explanation": "'ein blaues Fahrrad' = mavi bir bisiklet."}, {"q": "Wie lange dauert die Fahrt?", "options": ["15 Minuten", "30 Minuten", "10 Minuten", "45 Minuten"], "answer": "15 Minuten", "explanation": "'fünfzehn Minuten' = 15 dakika."}]},
+{"id": "exp_st3", "level": "A1", "title": "Im Park mit Freunden", "icon": "🌳", "sentences": [{"de": "Am Samstag ist das Wetter endlich sonnig und warm.", "tr": "Cumartesi hava sonunda güneşli ve sıcak."}, {"de": "Ich treffe meine Freunde um zwei Uhr im Stadtpark.", "tr": "Saat ikide şehir parkında arkadaşlarımla buluşuyorum."}, {"de": "Wir bringen eine Decke, Obst und Wasser mit.", "tr": "Yanımızda bir örtü, meyve ve su getiriyoruz."}, {"de": "Nach dem Picknick spielen wir zusammen Fußball.", "tr": "Piknikten sonra birlikte futbol oynuyoruz."}], "questions": [{"q": "Wann treffen sie sich?", "options": ["Um 14 Uhr", "Um 10 Uhr", "Um 18 Uhr", "Am Sonntag"], "answer": "Um 14 Uhr", "explanation": "Cumartesi saat 2 (öğleden sonra 14:00)."}, {"q": "Was machen sie nach dem Picknick?", "options": ["Sie spielen Fußball", "Sie gehen ins Kino", "Sie fahren nach Hause", "Sie lernen Deutsch"], "answer": "Sie spielen Fußball", "explanation": "Son cümlede birlikte futbol oynadıkları yazıyor."}]},
+{"id": "exp_st4", "level": "A1", "title": "Ein Regentag", "icon": "🌧️", "sentences": [{"de": "Heute regnet es den ganzen Tag sehr stark.", "tr": "Bugün bütün gün çok şiddetli yağmur yağıyor."}, {"de": "Deshalb bleibe ich lieber zu Hause.", "tr": "Bu yüzden evde kalmayı tercih ediyorum."}, {"de": "Ich koche eine heiße Suppe und lese ein Buch.", "tr": "Sıcak bir çorba pişiriyorum ve bir kitap okuyorum."}, {"de": "Abends schaue ich mit meiner Familie einen Film.", "tr": "Akşamları ailemle bir film izliyorum."}], "questions": [{"q": "Warum bleibt die Person zu Hause?", "options": ["Weil es stark regnet", "Weil sie krank ist", "Weil sie arbeiten muss", "Weil es schneit"], "answer": "Weil es stark regnet", "explanation": "İlk cümlede bütün gün yağmur yağdığı belirtiliyor."}, {"q": "Was kocht sie?", "options": ["Eine Suppe", "Nudeln", "Reis", "Pizza"], "answer": "Eine Suppe", "explanation": "'eine heiße Suppe' = sıcak bir çorba."}]},
+{"id": "exp_st5", "level": "A1", "title": "Die kleine Katze", "icon": "🐱", "sentences": [{"de": "Meine Nachbarin hat eine kleine weiße Katze.", "tr": "Komşu kadınımın küçük beyaz bir kedisi var."}, {"de": "Sie heißt Luna und schläft gern auf dem Sofa.", "tr": "Adı Luna ve kanepede uyumayı seviyor."}, {"de": "Jeden Abend trinkt sie ein bisschen Milch.", "tr": "Her akşam biraz süt içiyor."}, {"de": "Wenn sie mich sieht, kommt sie sofort zu mir.", "tr": "Beni gördüğünde hemen yanıma geliyor."}], "questions": [{"q": "Wie heißt die Katze?", "options": ["Luna", "Mila", "Bella", "Lola"], "answer": "Luna", "explanation": "'Sie heißt Luna'."}, {"q": "Wo schläft sie gern?", "options": ["Auf dem Sofa", "Im Garten", "Unter dem Bett", "In der Küche"], "answer": "Auf dem Sofa", "explanation": "'auf dem Sofa' = kanepede."}]},
+{"id": "exp_st6", "level": "A2", "title": "Der verlorene Schlüssel", "icon": "🔑", "sentences": [{"de": "Gestern Abend konnte ich meinen Schlüssel nicht finden.", "tr": "Dün akşam anahtarımı bulamadım."}, {"de": "Ich habe zuerst in meiner Tasche und in der Jacke gesucht.", "tr": "Önce çantamda ve ceketimde aradım."}, {"de": "Dann habe ich bemerkt, dass er noch im Auto lag.", "tr": "Sonra hâlâ arabada durduğunu fark ettim."}, {"de": "Zum Glück war die Autotür nicht abgeschlossen.", "tr": "Neyse ki arabanın kapısı kilitli değildi."}], "questions": [{"q": "Wo lag der Schlüssel am Ende?", "options": ["Im Auto", "Auf dem Tisch", "In der Tasche", "Im Büro"], "answer": "Im Auto", "explanation": "3. cümlede hâlâ arabada olduğu yazıyor."}, {"q": "Warum hatte die Person Glück?", "options": ["Die Autotür war offen", "Der Nachbar half", "Sie hatte einen Ersatz", "Der Schlüssel fiel herunter"], "answer": "Die Autotür war offen", "explanation": "'nicht abgeschlossen' = kilitli değil."}]},
+{"id": "exp_st7", "level": "A2", "title": "In der Apotheke", "icon": "💊", "sentences": [{"de": "Ich hatte seit zwei Tagen Halsschmerzen und Husten.", "tr": "İki gündür boğaz ağrım ve öksürüğüm vardı."}, {"de": "Deshalb bin ich nach der Arbeit in die Apotheke gegangen.", "tr": "Bu yüzden işten sonra eczaneye gittim."}, {"de": "Der Apotheker hat mir Hustensaft und Tee empfohlen.", "tr": "Eczacı bana öksürük şurubu ve çay tavsiye etti."}, {"de": "Er sagte, ich soll viel schlafen und Wasser trinken.", "tr": "Çok uyumamı ve su içmemi söyledi."}], "questions": [{"q": "Was hat der Apotheker empfohlen?", "options": ["Hustensaft und Tee", "Antibiotika", "Ein Pflaster", "Nur Tabletten"], "answer": "Hustensaft und Tee", "explanation": "3. cümlede Hustensaft ve Tee yazıyor."}, {"q": "Wie lange hatte die Person Schmerzen?", "options": ["Seit zwei Tagen", "Seit einer Woche", "Seit gestern", "Seit einem Monat"], "answer": "Seit zwei Tagen", "explanation": "'seit zwei Tagen' = iki gündür."}]},
+{"id": "exp_st8", "level": "A2", "title": "Der Umzug", "icon": "📦", "sentences": [{"de": "Am Wochenende sind wir in eine größere Wohnung umgezogen.", "tr": "Hafta sonu daha büyük bir daireye taşındık."}, {"de": "Unsere Freunde haben uns geholfen, alle Kartons zu tragen.", "tr": "Arkadaşlarımız tüm kolileri taşımamıza yardım etti."}, {"de": "Die neue Küche ist sehr hell und modern.", "tr": "Yeni mutfak çok aydınlık ve modern."}, {"de": "Zum Dank haben wir abends gemeinsam Pizza bestellt.", "tr": "Teşekkür olarak akşam birlikte pizza sipariş ettik."}], "questions": [{"q": "Wer hat beim Umzug geholfen?", "options": ["Die Freunde", "Niemand", "Eine Firma", "Die Nachbarn"], "answer": "Die Freunde", "explanation": "'Unsere Freunde haben uns geholfen'."}, {"q": "Was haben sie abends bestellt?", "options": ["Pizza", "Burger", "Salat", "Pasta"], "answer": "Pizza", "explanation": "Son cümlede pizza sipariş ettikleri yazıyor."}]},
+{"id": "exp_st9", "level": "A2", "title": "Am Flughafen", "icon": "✈️", "sentences": [{"de": "Unser Flug nach Wien geht heute um elf Uhr dreißig.", "tr": "Viyana uçuşumuz bugün on bir otuzda kalkıyor."}, {"de": "Wir sind schon zwei Stunden vorher am Flughafen angekommen.", "tr": "İki saat önceden havaalanına vardık."}, {"de": "Nach der Sicherheitskontrolle haben wir einen Kaffee getrunken.", "tr": "Güvenlik kontrolünden sonra bir kahve içtik."}, {"de": "Pünktlich um elf Uhr konnten wir ins Flugzeug einsteigen.", "tr": "Tam saat on birde uçağa binebildik."}], "questions": [{"q": "Wohin fliegt die Person?", "options": ["Nach Wien", "Nach Berlin", "Nach Zürich", "Nach München"], "answer": "Nach Wien", "explanation": "'Unser Flug nach Wien'."}, {"q": "Was machen sie nach der Kontrolle?", "options": ["Kaffee trinken", "Einkaufen", "Schlafen", "Gepäck abgeben"], "answer": "Kaffee trinken", "explanation": "3. cümlede kahve içtikleri yazıyor."}]},
+{"id": "exp_st10", "level": "A2", "title": "Die Bibliothek", "icon": "📚", "sentences": [{"de": "Wenn ich für eine Prüfung lerne, gehe ich in die Bibliothek.", "tr": "Bir sınava çalışırken kütüphaneye giderim."}, {"de": "Dort ist es viel ruhiger als zu Hause.", "tr": "Orası evden çok daha sessiz."}, {"de": "Gestern habe ich zwei Wörterbücher für drei Wochen ausgeliehen.", "tr": "Dün üç haftalığına iki sözlük ödünç aldım."}, {"de": "Bis zum Ende des Monats muss ich sie zurückgeben.", "tr": "Ay sonuna kadar onları geri vermem gerekiyor."}], "questions": [{"q": "Warum lernt die Person in der Bibliothek?", "options": ["Weil es dort ruhiger ist", "Weil es dort Kaffee gibt", "Weil sie dort arbeitet", "Weil sie kein Internet hat"], "answer": "Weil es dort ruhiger ist", "explanation": "'viel ruhiger als zu Hause'."}, {"q": "Wie lange darf sie die Bücher behalten?", "options": ["Drei Wochen", "Zwei Tage", "Einen Monat", "Eine Woche"], "answer": "Drei Wochen", "explanation": "'für drei Wochen ausgeliehen'."}]},
+{"id": "exp_st11", "level": "A2", "title": "Der Stromausfall", "icon": "🕯️", "sentences": [{"de": "Gestern Abend gab es in unserer Straße plötzlich keinen Strom.", "tr": "Dün akşam sokağımızda aniden elektrik kesildi."}, {"de": "Das Licht ging aus und der Fernseher funktionierte nicht mehr.", "tr": "Işık söndü ve televizyon artık çalışmadı."}, {"de": "Wir haben Kerzen angemacht und ein Brettspiel gespielt.", "tr": "Mumları yaktık ve bir kutu oyunu oynadık."}, {"de": "Nach einer Stunde war der Strom wieder da.", "tr": "Bir saat sonra elektrik geri geldi."}], "questions": [{"q": "Was haben sie ohne Strom gemacht?", "options": ["Ein Brettspiel gespielt", "Gekocht", "Ferngesehen", "Geschlafen"], "answer": "Ein Brettspiel gespielt", "explanation": "3. cümlede mum yakıp kutu oyunu oynadıkları yazıyor."}, {"q": "Wie lange dauerte der Stromausfall?", "options": ["Eine Stunde", "Drei Stunden", "Zehn Minuten", "Die ganze Nacht"], "answer": "Eine Stunde", "explanation": "'Nach einer Stunde war der Strom wieder da'."}]},
+{"id": "exp_st12", "level": "A2", "title": "Ein Vorstellungsgespräch", "icon": "💼", "sentences": [{"de": "Heute Morgen hatte ich ein wichtiges Vorstellungsgespräch.", "tr": "Bu sabah önemli bir iş görüşmem vardı."}, {"de": "Obwohl ich sehr nervös war, konnte ich alle Fragen gut beantworten.", "tr": "Çok gergin olmama rağmen tüm soruları iyi cevaplayabildim."}, {"de": "Die Chefin fand meine Deutschkenntnisse besonders gut.", "tr": "Patron kadın Almanca bilgimi özellikle çok iyi buldu."}, {"de": "Nächste Woche bekomme ich eine E-Mail mit der Antwort.", "tr": "Gelecek hafta cevabı içeren bir e-posta alacağım."}], "questions": [{"q": "Wie fühlte sich die Person?", "options": ["Nervös", "Müde", "Wütend", "Gelangweilt"], "answer": "Nervös", "explanation": "'Obwohl ich sehr nervös war'."}, {"q": "Wann kommt die Antwort?", "options": ["Nächste Woche", "Morgen", "Sofort", "Nächsten Monat"], "answer": "Nächste Woche", "explanation": "Son cümlede 'Nächste Woche' yazıyor."}]},
+{"id": "exp_st13", "level": "A2", "title": "Der Flohmarkt", "icon": "🛍️", "sentences": [{"de": "Am Sonntag sind wir früh zum Flohmarkt gegangen.", "tr": "Pazar günü erken saatte bit pazarına gittik."}, {"de": "Dort gibt es alte Bücher, Kleidung, Lampen und Möbel.", "tr": "Orada eski kitaplar, kıyafetler, lambalar ve mobilyalar var."}, {"de": "Ich habe eine wunderschöne alte Lampe für zehn Euro gefunden.", "tr": "On euroya harika eski bir lamba buldum."}, {"de": "Der Verkäufer war nett und hat mir noch zwei Euro Rabatt gegeben.", "tr": "Satıcı nazikti ve bana iki euro daha indirim yaptı."}], "questions": [{"q": "Was hat die Person gekauft?", "options": ["Eine alte Lampe", "Ein Sofa", "Ein Buch", "Eine Jacke"], "answer": "Eine alte Lampe", "explanation": "3. cümlede eski bir lamba bulduğu yazıyor."}, {"q": "Wie viel musste sie am Ende zahlen?", "options": ["8 Euro", "10 Euro", "12 Euro", "6 Euro"], "answer": "8 Euro", "explanation": "10 Euro'dan 2 Euro indirim yapıldı → 8 Euro."}]}
 ];
 /* =========================================================
 1D. GOETHE SINAV MERKEZİ VERİLERİ (Lesen, Schreiben, Sprechen)
@@ -5049,6 +5224,30 @@ prompt: 'Komşuna/arkadaşına yeni evini anlatan kısa bir mesaj yaz (35–50 k
 points: ['Ne zaman taşındığını yaz', 'Yeni evi eskiyle karşılaştır (Komparativ)', 'Arkadaşını kahveye davet et'],
 redemittel: ['Liebe Maria,', 'ich bin ... umgezogen.', 'Die neue Wohnung ist größer als ...', 'Möchtest du am Sonntag kommen?', 'Liebe Grüße'],
 sample: 'Liebe Maria,\n\nich bin letzten Monat in meine neue Wohnung umgezogen. Sie ist größer und heller als die alte Wohnung. Möchtest du am Sonntag zum Kaffee kommen? Ich freue mich auf dich!\n\nLiebe Grüße\nEmre'
+},
+{
+  id: 'gs_9', level: 'A1', title: 'Entschuldigung für den Kurs',
+  prompt: 'Almanca kursunuza yarın hastalıktan dolayı gidemeyeceksiniz. Öğretmeninize kısa bir e-posta yazın:\n- Neden gelemiyorsunuz?\n- Ne zaman tekrar gelebilirsiniz?\n- Ödevi sorun.',
+  tips: ['Sehr geehrte Frau ...,', 'leider kann ich morgen nicht kommen.', 'Ich bin krank.', 'Gibt es Hausaufgaben?', 'Mit freundlichen Grüßen'],
+  sample: 'Sehr geehrte Frau Weber,\n\nleider kann ich morgen nicht zum Deutschkurs kommen, weil ich krank bin. Ich hoffe, ich kann am Donnerstag wieder kommen. Gibt es Hausaufgaben?\n\nMit freundlichen Grüßen\nArda'
+},
+{
+  id: 'gs_10', level: 'A1', title: 'Hotelzimmer reservieren',
+  prompt: 'Berlin’deki bir otelde 2 gecelik tek kişilik oda ayırtmak istiyorsunuz. Kısa bir e-posta yazın:\n- Tarihler (12–14 Mayıs)\n- Kahvaltı dahil mi?\n- Fiyatı sorun.',
+  tips: ['Sehr geehrte Damen und Herren,', 'ich möchte ein Einzelzimmer reservieren.', 'vom ... bis ...', 'Ist das Frühstück inklusive?', 'Was kostet das Zimmer?'],
+  sample: 'Sehr geehrte Damen und Herren,\n\nich möchte vom 12. bis 14. Mai ein Einzelzimmer reservieren. Ist das Frühstück inklusive? Wie viel kostet das Zimmer pro Nacht?\n\nVielen Dank und freundliche Grüße\nArda'
+},
+{
+  id: 'gs_11', level: 'A2', title: 'Termin beim Arzt verschieben',
+  prompt: 'Doktor randevunuzu iş toplantısı nedeniyle ertelemeniz gerekiyor. Kliniğe bir e-posta yazın:\n- Eski randevu günü ve saati\n- Erteleme nedeni\n- Yeni bir gün/saat önerin.',
+  tips: ['Sehr geehrtes Praxisteam,', 'meinen Termin ... verschieben', 'wegen einer Besprechung', 'Hätten Sie am ... Zeit?', 'Vielen Dank im Voraus.'],
+  sample: 'Sehr geehrtes Praxisteam,\n\nich habe am Dienstag um 10 Uhr einen Termin bei Dr. Klein. Leider muss ich ihn wegen einer wichtigen Besprechung verschieben. Hätten Sie am Freitagvormittag noch einen Termin frei?\n\nVielen Dank im Voraus und freundliche Grüße\nArda'
+},
+{
+  id: 'gs_12', level: 'A2', title: 'Danke für die Einladung',
+  prompt: 'Arkadaşınız sizi hafta sonu pikniğine davet etti. Ona teşekkür edip kabul eden bir mesaj yazın:\n- Davet için teşekkür edin\n- Yanınızda ne getireceksiniz?\n- Buluşma saatini sorun.',
+  tips: ['Liebe/r ...,', 'vielen Dank für die Einladung!', 'Ich komme sehr gerne.', 'Ich kann ... mitbringen.', 'Wann treffen wir uns?'],
+  sample: 'Lieber Jonas,\n\nvielen Dank für die Einladung zum Picknick! Ich komme sehr gerne mit. Soll ich Getränke oder einen Salat mitbringen? Sag mir bitte noch, wann und wo wir uns treffen.\n\nBis Samstag!\nArda'
 }
 ];
 const GOETHE_SPRECHEN = [
@@ -5063,7 +5262,13 @@ const GOETHE_SPRECHEN = [
 { id: 'gp_10', level: 'A2', category: 'Über sich sprechen', card: 'Arbeit / Beruf', q: 'Was machen Sie beruflich und gefällt Ihnen Ihre Arbeit?', a: 'Ich arbeite als ... und es gefällt mir gut, weil ich nette Kollegen habe.' },
 { id: 'gp_11', level: 'A2', category: 'Wortkarte: Gesundheit', card: 'Sport / Fitness', q: 'Was machen Sie für Ihre Gesundheit?', a: 'Ich gehe zweimal pro Woche joggen und esse viel Obst und Gemüse.' },
 { id: 'gp_12', level: 'A2', category: 'Gemeinsam planen', card: 'Ausflug am Sonntag', q: 'Wollen wir am Sonntag einen Ausflug machen?', a: 'Gute Idee! Wie wäre es mit einem Ausflug in die Berge?' },
-{ id: 'gp_6', level: 'A2', category: 'Gemeinsam planen', card: 'Geschenk für Anna', q: 'Was sollen wir für Anna zum Geburtstag kaufen?', a: 'Ich schlage vor, wir kaufen ein schönes Buch. Was denkst du?' }
+{ id: 'gp_6', level: 'A2', category: 'Gemeinsam planen', card: 'Geschenk für Anna', q: 'Was sollen wir für Anna zum Geburtstag kaufen?', a: 'Ich schlage vor, wir kaufen ein schönes Buch. Was denkst du?' },
+{ id: 'gp_13', level: 'A1', category: 'Bitten formulieren', card: 'Fenster', q: 'Können Sie bitte das Fenster öffnen?', a: 'Ja, natürlich! Hier ist es wirklich warm.' },
+{ id: 'gp_14', level: 'A1', category: 'Bitten formulieren', card: 'Stift', q: 'Hast du bitte einen Stift für mich?', a: 'Ja, hier bitte. Kein Problem!' },
+{ id: 'gp_15', level: 'A1', category: 'Fragen stellen', card: 'Freizeit', q: 'Was machst du gern in deiner Freizeit?', a: 'Ich spiele gern Fußball und höre Musik.' },
+{ id: 'gp_16', level: 'A2', category: 'Alltag', card: 'Wochenende', q: 'Was hast du am letzten Wochenende gemacht?', a: 'Ich habe meine Freunde besucht und wir haben zusammen gekocht.' },
+{ id: 'gp_17', level: 'A2', category: 'Gemeinsam planen', card: 'Filmabend', q: 'Wollen wir am Freitag einen Filmabend machen?', a: 'Super Idee! Ich kann Popcorn und Cola mitbringen. Um wie viel Uhr?' },
+{ id: 'gp_18', level: 'A2', category: 'Reisen', card: 'Urlaub', q: 'Wohin fährst du am liebsten in den Urlaub?', a: 'Ich fahre am liebsten ans Meer, weil ich gern schwimme.' }
 ];
 const STORAGE_KEYS = {
 words: 'deutschlab_words_a1a2_v8',
@@ -7324,7 +7529,27 @@ const LISTENING_PHRASES = [
 { level: 'A2', de: 'trotz des Regens', tr: 'yağmura rağmen' },
 { level: 'A2', de: 'viel Tee trinken', tr: 'çok çay içmek' },
 { level: 'A2', de: 'neue Wohnung', tr: 'yeni daire' },
-{ level: 'A2', de: 'letzten Monat', tr: 'geçen ay' }
+{ level: 'A2', de: 'letzten Monat', tr: 'geçen ay' },
+{ level: 'A1', de: 'einen Tisch reservieren', tr: 'masa ayırtmak' },
+{ level: 'A1', de: 'mit Karte zahlen', tr: 'kartla ödemek' },
+{ level: 'A1', de: 'geradeaus gehen', tr: 'dümdüz gitmek' },
+{ level: 'A1', de: 'nach links abbiegen', tr: 'sola dönmek' },
+{ level: 'A1', de: 'einen Brief schicken', tr: 'mektup göndermek' },
+{ level: 'A1', de: 'im dritten Stock', tr: 'üçüncü katta' },
+{ level: 'A1', de: 'das Fenster öffnen', tr: 'pencereyi açmak' },
+{ level: 'A1', de: 'früher aufstehen', tr: 'daha erken kalkmak' },
+{ level: 'A1', de: 'Gute Besserung!', tr: 'Geçmiş olsun!' },
+{ level: 'A1', de: 'Wie spät ist es?', tr: 'Saat kaç?' },
+{ level: 'A2', de: 'einen Termin absagen', tr: 'randevuyu iptal etmek' },
+{ level: 'A2', de: 'die Miete bezahlen', tr: 'kirayı ödemek' },
+{ level: 'A2', de: 'ein Formular ausfüllen', tr: 'form doldurmak' },
+{ level: 'A2', de: 'den Zug verpassen', tr: 'treni kaçırmak' },
+{ level: 'A2', de: 'Bescheid sagen', tr: 'haber vermek' },
+{ level: 'A2', de: 'sich um eine Stelle bewerben', tr: 'bir işe başvurmak' },
+{ level: 'A2', de: 'im Stau stehen', tr: 'trafikte kalmak' },
+{ level: 'A2', de: 'die Rechnung bringen', tr: 'hesabı getirmek' },
+{ level: 'A2', de: 'am Wochenende verreisen', tr: 'hafta sonu seyahate çıkmak' },
+{ level: 'A2', de: 'gesund leben', tr: 'sağlıklı yaşamak' }
 ];
 
 const LISTENING_SENTENCES = [
@@ -7339,7 +7564,31 @@ const LISTENING_SENTENCES = [
 { level: 'A2', de: 'Obwohl es geregnet hat, waren wir sehr glücklich.', tr: 'Yağmur yağmasına rağmen çok mutluyduk.' },
 { level: 'A2', de: 'Ich weiß, dass du morgen nach Berlin fährst.', tr: 'Yarın Berlin’e gideceğini biliyorum.' },
 { level: 'A2', de: 'Er hat das Formular ausgefüllt und unterschrieben.', tr: 'Formu doldurdu ve imzaladı.' },
-{ level: 'A2', de: 'Die neue Wohnung ist größer als die alte.', tr: 'Yeni daire eskisinden daha büyük.' }
+{ level: 'A2', de: 'Die neue Wohnung ist größer als die alte.', tr: 'Yeni daire eskisinden daha büyük.' },
+{ level: 'A1', de: 'Können Sie mir bitte helfen?', tr: 'Bana yardımcı olabilir misiniz lütfen?' },
+{ level: 'A1', de: 'Wo ist hier der nächste Bahnhof?', tr: 'En yakın tren istasyonu nerede?' },
+{ level: 'A1', de: 'Ich hätte gern ein Glas Wasser.', tr: 'Bir bardak su alabilir miyim?' },
+{ level: 'A1', de: 'Mein Bruder arbeitet als Ingenieur in Hamburg.', tr: 'Erkek kardeşim Hamburg’da mühendis olarak çalışıyor.' },
+{ level: 'A1', de: 'Am Samstag gehe ich mit Freunden ins Kino.', tr: 'Cumartesi arkadaşlarımla sinemaya gidiyorum.' },
+{ level: 'A1', de: 'Der Unterricht beginnt pünktlich um neun Uhr.', tr: 'Ders tam saat dokuzda başlıyor.' },
+{ level: 'A1', de: 'Wie viel kostet diese blaue Jacke?', tr: 'Bu mavi ceket ne kadar?' },
+{ level: 'A1', de: 'Ich trinke morgens immer einen heißen Kaffee.', tr: 'Sabahları her zaman sıcak bir kahve içerim.' },
+{ level: 'A1', de: 'Entschuldigung, ich bin etwas zu spät.', tr: 'Affedersiniz, biraz geç kaldım.' },
+{ level: 'A1', de: 'Heute scheint die Sonne und es ist warm.', tr: 'Bugün güneş açıyor ve hava sıcak.' },
+{ level: 'A2', de: 'Wenn ich Zeit habe, lese ich ein deutsches Buch.', tr: 'Zamanım olduğunda Almanca bir kitap okurum.' },
+{ level: 'A2', de: 'Er ist zu Hause geblieben, weil er Fieber hatte.', tr: 'Ateşi olduğu için evde kaldı.' },
+{ level: 'A2', de: 'Kannst du bitte das Licht ausmachen?', tr: 'Lütfen ışığı kapatabilir misin?' },
+{ level: 'A2', de: 'Wir haben den Zug leider knapp verpasst.', tr: 'Maalesef treni kıl payı kaçırdık.' },
+{ level: 'A2', de: 'Ich möchte einen Termin für nächste Woche verschieben.', tr: 'Gelecek hafta için bir randevuyu ertelemek istiyorum.' },
+{ level: 'A2', de: 'Obwohl es regnet, gehen wir heute spazieren.', tr: 'Yağmur yağmasına rağmen bugün yürüyüşe çıkıyoruz.' },
+{ level: 'A2', de: 'Nach der Arbeit fahre ich direkt ins Fitnessstudio.', tr: 'İşten sonra doğrudan spor salonuna gidiyorum.' },
+{ level: 'A2', de: 'Kannst du mir sagen, wann der Bus abfährt?', tr: 'Otobüsün ne zaman kalktığını söyleyebilir misin?' },
+{ level: 'A2', de: 'Ich habe mir gestern ein neues Handy gekauft.', tr: 'Dün kendime yeni bir telefon satın aldım.' },
+{ level: 'A2', de: 'Der Urlaub in Österreich hat uns sehr gut gefallen.', tr: 'Avusturya tatili çok hoşumuza gitti.' },
+{ level: 'A2', de: 'Bitte vergessen Sie Ihren Ausweis und das Ticket nicht.', tr: 'Lütfen kimliğinizi ve biletinizi unutmayın.' },
+{ level: 'A2', de: 'Meine Kollegin hat mich gestern Abend angerufen.', tr: 'İş arkadaşım dün akşam beni aradı.' },
+{ level: 'A2', de: 'In der Stadt gibt es weniger Parkplätze als früher.', tr: 'Şehirde eskisinden daha az otopark var.' },
+{ level: 'A2', de: 'Bevor du gehst, musst du noch das Zimmer aufräumen.', tr: 'Gitmeden önce odayı da toplaman gerekiyor.' }
 ];
 
 const GRAMMAR_NOTES = [
@@ -8144,7 +8393,23 @@ const KASUS_EXERCISES = [
 { id: 'ka_25', level: 'A2', tag: 'Dativ edat', sentence: 'Der Bahnhof ist ___ dem Hotel gegenüber.', tr: 'İstasyon otelin karşısında.', answer: 'dem', options: ['dem', 'den', 'das', 'der'], rule: 'gegenüber + Dativ. das Hotel → dem Hotel.' },
 { id: 'ka_26', level: 'A2', tag: 'Dativ edat', sentence: 'Er fährt morgen ___ seinem Onkel.', tr: 'Yarın amcasının yanına gidiyor.', answer: 'zu', options: ['zu', 'nach', 'für', 'durch'], rule: 'Bir kişiye giderken zu + Dativ kullanılır! der Onkel → seinem Onkel.' },
 { id: 'ka_27', level: 'A2', tag: 'Akkusativ fiil', sentence: 'Wir brauchen ___ neuen Computer.', tr: 'Yeni bir bilgisayara ihtiyacımız var.', answer: 'einen', options: ['einen', 'einem', 'ein', 'einer'], rule: 'brauchen + Akkusativ. der Computer → einen Computer.' },
-{ id: 'ka_28', level: 'A2', tag: 'Dativ fiil', sentence: 'Die Jacke passt ___ sehr gut.', tr: 'Ceket sana çok güzel uyuyor/oluyor.', answer: 'dir', options: ['dir', 'dich', 'du', 'deine'], rule: 'passen + Dativ (birine uymak/yakışmak). du → dir.' }
+{ id: 'ka_28', level: 'A2', tag: 'Dativ fiil', sentence: 'Die Jacke passt ___ sehr gut.', tr: 'Ceket sana çok güzel uyuyor/oluyor.', answer: 'dir', options: ['dir', 'dich', 'du', 'deine'], rule: 'passen + Dativ (birine uymak/yakışmak). du → dir.' },
+{ id: 'ka_29', level: 'A1', tag: 'Dativ edat', sentence: 'Das Geschenk ist ___ meiner Mutter.', tr: 'Hediye annemden.', answer: 'von', options: ['von', 'für', 'ohne', 'durch'], rule: 'von + Dativ (birinden). die Mutter → meiner Mutter.' },
+{ id: 'ka_30', level: 'A1', tag: 'Akkusativ edat', sentence: 'Er kauft Blumen ___ seine Freundin.', tr: 'Kız arkadaşı için çiçek alıyor.', answer: 'für', options: ['für', 'mit', 'bei', 'von'], rule: 'für + Akkusativ (için). die Freundin → seine Freundin.' },
+{ id: 'ka_31', level: 'A1', tag: 'Akkusativ fiil', sentence: 'Ich suche ___ Schlüssel.', tr: 'Anahtarı arıyorum.', answer: 'den', options: ['den', 'dem', 'der', 'das'], rule: 'suchen + Akkusativ. der Schlüssel → den Schlüssel.' },
+{ id: 'ka_32', level: 'A1', tag: 'Dativ fiil', sentence: 'Kannst du ___ bitte helfen?', tr: 'Bana yardımcı olabilir misin?', answer: 'mir', options: ['mir', 'mich', 'ich', 'mein'], rule: 'helfen + Dativ. ich → mir.' },
+{ id: 'ka_33', level: 'A1', tag: 'Dativ edat', sentence: 'Wir fahren ___ dem Bus zur Schule.', tr: 'Okula otobüsle gidiyoruz.', answer: 'mit', options: ['mit', 'durch', 'gegen', 'ohne'], rule: 'mit + Dativ (ile). der Bus → mit dem Bus.' },
+{ id: 'ka_34', level: 'A1', tag: 'Akkusativ edat', sentence: 'Ohne ___ Kaffee kann ich nicht aufstehen.', tr: 'Kahvem olmadan kalkamıyorum.', answer: 'meinen', options: ['meinen', 'meinem', 'mein', 'meine'], rule: 'ohne + Akkusativ. der Kaffee → meinen Kaffee.' },
+{ id: 'ka_35', level: 'A1', tag: 'Dativ fiil', sentence: 'Der Tee schmeckt ___ sehr gut.', tr: 'Çay çok hoşuma gidiyor (tadı güzel).', answer: 'mir', options: ['mir', 'mich', 'ich', 'meine'], rule: 'schmecken + Dativ. ich → mir.' },
+{ id: 'ka_36', level: 'A2', tag: 'Wechselpräposition', sentence: 'Ich lege das Buch auf ___ Tisch.', tr: 'Kitabı masanın üzerine koyuyorum (hareket).', answer: 'den', options: ['den', 'dem', 'der', 'des'], rule: 'legen = yön/hareket (wohin?) → Akkusativ. der Tisch → den Tisch.' },
+{ id: 'ka_37', level: 'A2', tag: 'Wechselpräposition', sentence: 'Das Buch liegt auf ___ Tisch.', tr: 'Kitap masanın üzerinde duruyor (konum).', answer: 'dem', options: ['dem', 'den', 'der', 'das'], rule: 'liegen = konum (wo?) → Dativ. der Tisch → dem Tisch.' },
+{ id: 'ka_38', level: 'A2', tag: 'Dativ edat', sentence: 'Ich wohne ___ meinen Eltern.', tr: 'Ailemin yanında yaşıyorum.', answer: 'bei', options: ['bei', 'für', 'um', 'ohne'], rule: 'bei + Dativ (yanında/evinde).' },
+{ id: 'ka_39', level: 'A2', tag: 'Akkusativ edat', sentence: 'Wir spazieren ___ den Park.', tr: 'Parkın içinden yürüyerek geçiyoruz.', answer: 'durch', options: ['durch', 'aus', 'nach', 'seit'], rule: 'durch + Akkusativ (içinden).' },
+{ id: 'ka_40', level: 'A2', tag: 'Dativ edat', sentence: 'Er lernt ___ zwei Jahren Deutsch.', tr: 'İki yıldan beri Almanca öğreniyor.', answer: 'seit', options: ['seit', 'für', 'bis', 'um'], rule: 'seit + Dativ (...den beri). zwei Jahren (Dativ çoğul).' },
+{ id: 'ka_41', level: 'A2', tag: 'Dativ fiil', sentence: 'Das Auto gehört ___ Onkel.', tr: 'Araba amcama ait.', answer: 'meinem', options: ['meinem', 'meinen', 'mein', 'meiner'], rule: 'gehören + Dativ. der Onkel → meinem Onkel.' },
+{ id: 'ka_42', level: 'A2', tag: 'Dativ + Akkusativ', sentence: 'Sie gibt ___ Kind einen Apfel.', tr: 'Çocuğa bir elma veriyor.', answer: 'dem', options: ['dem', 'den', 'das', 'der'], rule: 'geben + Dativ (kime?) + Akkusativ (neyi?). das Kind → dem Kind.' },
+{ id: 'ka_43', level: 'A2', tag: 'Wechselpräposition', sentence: 'Ich hänge das Bild an ___ Wand.', tr: 'Tabloyu duvara asıyorum (hareket).', answer: 'die', options: ['die', 'der', 'dem', 'den'], rule: 'hängen (asmak) = yön/hareket → Akkusativ. die Wand → die Wand.' },
+{ id: 'ka_44', level: 'A2', tag: 'Dativ fiil', sentence: 'Ich gratuliere ___ herzlich zum Geburtstag!', tr: 'Doğum gününü içtenlikle kutluyorum!', answer: 'dir', options: ['dir', 'dich', 'du', 'dein'], rule: 'gratulieren + Dativ. du → dir.' }
 ];
 
 function getArtikelRule(w) {
@@ -8912,7 +9177,23 @@ const TRENNBAR_EXERCISES = [
 { id: 'tr_17', level: 'A2', tag: 'Ayrılabilen Perfekt', prompt: 'Ayrılabilen fiilin Partizip II hâlini seç:', sentence: 'Gestern habe ich im Supermarkt ___.', tr: 'Dün süpermarkette alışveriş yaptım.', answer: 'eingekauft', options: ['eingekauft', 'geeinkauft', 'einkaufen', 'gekauftein'], rule: 'Ayrılabilen fiillerde -ge- önek ile kökün ARASINA girer: ein + ge + kauft.' },
 { id: 'tr_18', level: 'A2', tag: 'Ayrılabilen Perfekt', prompt: 'Ayrılabilen fiilin Partizip II hâlini seç:', sentence: 'Ich bin heute um 6 Uhr ___.', tr: 'Bugün saat 6’da kalktım.', answer: 'aufgestanden', options: ['aufgestanden', 'geaufstanden', 'aufstehen', 'gestandenauf'], rule: 'aufstehen → sein + auf-ge-standen.' },
 { id: 'tr_19', level: 'A2', tag: 'Modal Çerçevesi', prompt: 'Doğru modal fiili seç (yasak/izin):', sentence: 'Hier ___ man nicht rauchen.', tr: 'Burada sigara içmek yasaktır (içilemez).', answer: 'darf', options: ['darf', 'muss', 'will', 'soll'], rule: 'nicht dürfen = yasak olmak / izni olmamak.' },
-{ id: 'tr_20', level: 'A2', tag: 'Modal Çerçevesi', prompt: 'Doğru modal fiili seç (tavsiye/görev):', sentence: 'Der Arzt sagt, ich ___ viel Wasser trinken.', tr: 'Doktor çok su içmem gerektiğini söylüyor.', answer: 'soll', options: ['soll', 'darf', 'kann', 'mag'], rule: 'Başkasının (doktorun) tavsiyesini/isteğini aktarırken sollen kullanılır.' }
+{ id: 'tr_20', level: 'A2', tag: 'Modal Çerçevesi', prompt: 'Doğru modal fiili seç (tavsiye/görev):', sentence: 'Der Arzt sagt, ich ___ viel Wasser trinken.', tr: 'Doktor çok su içmem gerektiğini söylüyor.', answer: 'soll', options: ['soll', 'darf', 'kann', 'mag'], rule: 'Başkasının (doktorun) tavsiyesini/isteğini aktarırken sollen kullanılır.' },
+{ id: 'tr_21', level: 'A1', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (einkaufen):', sentence: 'Wir kaufen heute im Supermarkt ___.', tr: 'Bugün süpermarkette alışveriş yapıyoruz.', answer: 'ein', options: ['ein', 'auf', 'an', 'ab'], rule: 'einkaufen → öneki cümle sonuna gider: Wir kaufen ... ein.' },
+{ id: 'tr_22', level: 'A1', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (aufstehen):', sentence: 'Ich stehe jeden Tag um sieben Uhr ___.', tr: 'Her gün saat yedide kalkıyorum.', answer: 'auf', options: ['auf', 'aus', 'mit', 'zu'], rule: 'aufstehen → öneki sona: Ich stehe ... auf.' },
+{ id: 'tr_23', level: 'A1', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (anrufen):', sentence: 'Er ruft mich heute Abend ___.', tr: 'O beni bu akşam arıyor.', answer: 'an', options: ['an', 'ein', 'auf', 'vor'], rule: 'anrufen → Er ruft mich ... an.' },
+{ id: 'tr_24', level: 'A1', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (mitkommen):', sentence: 'Kommst du morgen ins Kino ___?', tr: 'Yarın sinemaya bizimle geliyor musun?', answer: 'mit', options: ['mit', 'ab', 'ein', 'aus'], rule: 'mitkommen → Kommst du ... mit?' },
+{ id: 'tr_25', level: 'A1', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (fernsehen):', sentence: 'Die Kinder sehen abends gern ___.', tr: 'Çocuklar akşamları televizyon izlemeyi sever.', answer: 'fern', options: ['fern', 'auf', 'an', 'zu'], rule: 'fernsehen → Die Kinder sehen ... fern.' },
+{ id: 'tr_26', level: 'A1', tag: 'Modal Çerçevesi', prompt: 'Modal fiille cümle sonu fiili seç:', sentence: 'Hier darf man nicht ___.', tr: 'Burada sigara içilemez.', answer: 'rauchen', options: ['rauchen', 'raucht', 'geraucht', 'rauch'], rule: 'Modal fiilden (darf) sonra ana fiil mastar halde sona gider.' },
+{ id: 'tr_27', level: 'A1', tag: 'Modal Çerçevesi', prompt: 'Doğru modal fiili seç (yetenek):', sentence: 'Ich ___ sehr gut schwimmen.', tr: 'Çok iyi yüzebiliyorum.', answer: 'kann', options: ['kann', 'muss', 'darf', 'soll'], rule: 'Yetenek ve imkân için können kullanılır: ich kann.' },
+{ id: 'tr_28', level: 'A1', tag: 'Modal Çerçevesi', prompt: 'Doğru modal fiili seç (zorunluluk):', sentence: 'Morgen ___ ich früh arbeiten.', tr: 'Yarın erken çalışmak zorundayım.', answer: 'muss', options: ['muss', 'will', 'mag', 'kann'], rule: 'Zorunluluk için müssen kullanılır: ich muss.' },
+{ id: 'tr_29', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (abfahren):', sentence: 'Der Zug fährt um 14:20 Uhr ___.', tr: 'Tren 14:20’de kalkıyor.', answer: 'ab', options: ['ab', 'an', 'ein', 'auf'], rule: 'abfahren (kalkmak/ayrılmak) → Der Zug fährt ... ab.' },
+{ id: 'tr_30', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (ankommen):', sentence: 'Wann kommt der Flug in Berlin ___?', tr: 'Uçuş Berlin’e ne zaman varıyor?', answer: 'an', options: ['an', 'ab', 'aus', 'vor'], rule: 'ankommen (varmak) → Wann kommt ... an?' },
+{ id: 'tr_31', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (aufräumen):', sentence: 'Ich räume am Samstag mein Zimmer ___.', tr: 'Cumartesi odamı topluyorum.', answer: 'auf', options: ['auf', 'ein', 'zu', 'mit'], rule: 'aufräumen (toplamak) → Ich räume ... auf.' },
+{ id: 'tr_32', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Doğru öneki sona koy (zumachen):', sentence: 'Bitte mach die Tür ___!', tr: 'Lütfen kapıyı kapat!', answer: 'zu', options: ['zu', 'auf', 'an', 'ab'], rule: 'zumachen (kapatmak), aufmachen (açmak).' },
+{ id: 'tr_33', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Perfekt şeklini seç (anrufen):', sentence: 'Hast du deine Oma schon ___?', tr: 'Büyükanneni aradın mı?', answer: 'angerufen', options: ['angerufen', 'geanrufen', 'rufte an', 'anrufen'], rule: 'Ayrılabilen fiillerde -ge- önek ile kök arasına girer: an-ge-rufen.' },
+{ id: 'tr_34', level: 'A2', tag: 'Ayrılabilen Fiil', prompt: 'Perfekt şeklini seç (einkaufen):', sentence: 'Ich habe gestern für das Abendessen ___.', tr: 'Dün akşam yemeği için alışveriş yaptım.', answer: 'eingekauft', options: ['eingekauft', 'geeinkauft', 'einkaufte', 'einkaufen'], rule: 'einkaufen → ein-ge-kauft.' },
+{ id: 'tr_35', level: 'A2', tag: 'Modal Çerçevesi', prompt: 'Modal fiille ayrılabilen fiil birleşimi:', sentence: 'Wir müssen heute das Formular ___.', tr: 'Bugün formu doldurmamız gerekiyor.', answer: 'ausfüllen', options: ['ausfüllen', 'füllen aus', 'ausgefüllt', 'füllen'], rule: 'Modal fiil varsa ayrılabilen fiil bitişik ve mastar halde sona gider.' },
+{ id: 'tr_36', level: 'A2', tag: 'Modal Geçmiş', prompt: 'Präteritum modal fiili seç:', sentence: 'Gestern ___ ich leider nicht kommen.', tr: 'Dün maalesef gelemedim.', answer: 'konnte', options: ['konnte', 'kann', 'musste', 'wollte'], rule: 'können geçmiş zamanı (Präteritum): ich konnte.' }
 ];
 
 const KOMPARATIV_EXERCISES = [
@@ -8931,7 +9212,23 @@ const KOMPARATIV_EXERCISES = [
 { id: 'kp_13', level: 'A2', tag: 'Superlativ', prompt: 'En üstünlük (Superlativ) şeklini seç (schnell):', sentence: 'Das Flugzeug ist ___ .', tr: 'Uçak en hızlısıdır.', answer: 'am schnellsten', options: ['am schnellsten', 'schneller', 'schnellste', 'am schnell'], rule: 'Fiil sonunda/yüklemde Superlativ: am + sıfat + -sten.' },
 { id: 'kp_14', level: 'A2', tag: 'Superlativ', prompt: 'En üstünlük (Superlativ) şeklini seç (billig):', sentence: 'Im Supermarkt ist das Brot ___.', tr: 'Süpermarkette ekmek en ucuzdur.', answer: 'am billigsten', options: ['am billigsten', 'billiger', 'am billig', 'billig'], rule: 'billig → billiger → am billigsten.' },
 { id: 'kp_15', level: 'A2', tag: 'als / wie', prompt: 'Boşluğa "als" mı yoksa "wie" mi gelir?', sentence: 'Heute ist es genauso warm ___ gestern.', tr: 'Bugün hava tam olarak dün kadar sıcak.', answer: 'wie', options: ['wie', 'als', 'für', 'von'], rule: 'genauso ... wie = tam olarak ... kadar (eşitlik).' },
-{ id: 'kp_16', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (hoch):', sentence: 'Dieser Berg ist ___ als der andere.', tr: 'Bu dağ diğerinden daha yüksek.', answer: 'höher', options: ['höher', 'hocher', 'am höchsten', 'hoch'], rule: 'hoch → höher (c düşer, umlaut gelir) → am höchsten.' }
+{ id: 'kp_16', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (hoch):', sentence: 'Dieser Berg ist ___ als der andere.', tr: 'Bu dağ diğerinden daha yüksek.', answer: 'höher', options: ['höher', 'hocher', 'am höchsten', 'hoch'], rule: 'hoch → höher (c düşer, umlaut gelir) → am höchsten.' },
+{ id: 'kp_17', level: 'A1', tag: 'Komparativ', prompt: 'Doğru şekli seç (gut):', sentence: 'Dein Deutsch ist heute ___ als gestern.', tr: 'Almancan bugün dünden daha iyi.', answer: 'besser', options: ['besser', 'guter', 'am besten', 'gut'], rule: 'gut → besser → am besten (düzensiz).' },
+{ id: 'kp_18', level: 'A1', tag: 'Superlativ', prompt: 'En üstünlük şeklini seç (gut):', sentence: 'Dieses Restaurant kocht ___.', tr: 'Bu restoran en iyi yemeği yapıyor.', answer: 'am besten', options: ['am besten', 'besser', 'am gutsten', 'beste'], rule: 'gut → besser → am besten.' },
+{ id: 'kp_19', level: 'A1', tag: 'Komparativ', prompt: 'Doğru şekli seç (viel):', sentence: 'Er hat ___ Zeit als ich.', tr: 'Onun benden daha fazla zamanı var.', answer: 'mehr', options: ['mehr', 'vieler', 'am meisten', 'viel'], rule: 'viel → mehr → am meisten (düzensiz).' },
+{ id: 'kp_20', level: 'A1', tag: 'Superlativ', prompt: 'En üstünlük şeklini seç (gern):', sentence: 'Ich trinke ___ grünen Tee.', tr: 'En çok yeşil çay içmeyi severim.', answer: 'am liebsten', options: ['am liebsten', 'lieber', 'am gernsten', 'gern'], rule: 'gern → lieber → am liebsten (düzensiz).' },
+{ id: 'kp_21', level: 'A1', tag: 'Karşılaştırma', prompt: 'Doğru bağlacı seç:', sentence: 'Berlin ist größer ___ München.', tr: 'Berlin, Münih’ten daha büyük.', answer: 'als', options: ['als', 'wie', 'so', 'denn'], rule: 'Fark/Komparativ karşılaştırmasında her zaman als kullanılır.' },
+{ id: 'kp_22', level: 'A1', tag: 'Eşitlik', prompt: 'Doğru bağlacı seç:', sentence: 'Mein Auto ist so schnell ___ deins.', tr: 'Benim arabam seninki kadar hızlı.', answer: 'wie', options: ['wie', 'als', 'für', 'dass'], rule: 'Eşitlik karşılaştırmasında so ... wie kullanılır.' },
+{ id: 'kp_23', level: 'A1', tag: 'Komparativ', prompt: 'Doğru şekli seç (alt):', sentence: 'Mein Vater ist ___ als meine Mutter.', tr: 'Babam annemden daha yaşlı.', answer: 'älter', options: ['älter', 'alter', 'am ältesten', 'alt'], rule: 'alt → älter → am ältesten (a → ä umlaut alır).' },
+{ id: 'kp_24', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (groß):', sentence: 'Die neue Wohnung ist ___ als die alte.', tr: 'Yeni daire eskisinden daha büyük.', answer: 'größer', options: ['größer', 'großer', 'am größten', 'groß'], rule: 'groß → größer → am größten.' },
+{ id: 'kp_25', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (teuer):', sentence: 'Ein Taxi ist ___ als ein Bus.', tr: 'Taksi otobüsten daha pahalı.', answer: 'teurer', options: ['teurer', 'teuerer', 'am teuersten', 'teuer'], rule: 'teuer → teurer (ortadaki e düşer) → am teuersten.' },
+{ id: 'kp_26', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (dunkel):', sentence: 'Im Winter wird es ___ als im Sommer.', tr: 'Kışın yazdan daha karanlık olur.', answer: 'dunkler', options: ['dunkler', 'dunkeler', 'am dunkelsten', 'dunkel'], rule: 'dunkel → dunkler (ortadaki e düşer).' },
+{ id: 'kp_27', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (kalt):', sentence: 'Heute ist es ___ als gestern.', tr: 'Bugün dünden daha soğuk.', answer: 'kälter', options: ['kälter', 'kalter', 'am kältesten', 'kalt'], rule: 'kalt → kälter → am kältesten.' },
+{ id: 'kp_28', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (warm):', sentence: 'Im Juli ist es ___ als im April.', tr: 'Temmuzda nisandan daha sıcak.', answer: 'wärmer', options: ['wärmer', 'warmer', 'am wärmsten', 'warm'], rule: 'warm → wärmer → am wärmsten.' },
+{ id: 'kp_29', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (schnell):', sentence: 'Das Flugzeug ist ___ als der Zug.', tr: 'Uçak trenden daha hızlı.', answer: 'schneller', options: ['schneller', 'schnellerer', 'am schnellsten', 'schnell'], rule: 'schnell → schneller → am schnellsten.' },
+{ id: 'kp_30', level: 'A2', tag: 'Superlativ', prompt: 'En üstünlük şeklini seç (viel):', sentence: 'Welcher Monat hat ___ Regentage?', tr: 'Hangi ayın en çok yağmurlu günü var?', answer: 'die meisten', options: ['die meisten', 'mehr', 'am vielsten', 'viele'], rule: 'İsim önünde çoğul Superlativ: die meisten + isim.' },
+{ id: 'kp_31', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (kurz):', sentence: 'Der Weg über den Park ist ___.', tr: 'Parkın içinden geçen yol daha kısa.', answer: 'kürzer', options: ['kürzer', 'kurzer', 'am kürzesten', 'kurz'], rule: 'kurz → kürzer → am kürzesten.' },
+{ id: 'kp_32', level: 'A2', tag: 'Komparativ', prompt: 'Doğru şekli seç (jung):', sentence: 'Meine Schwester ist drei Jahre ___ als ich.', tr: 'Kız kardeşim benden üç yaş küçük.', answer: 'jünger', options: ['jünger', 'junger', 'am jüngsten', 'jung'], rule: 'jung → jünger → am jüngsten.' }
 ];
 
 /* ---- ZAMANLI GOETHE DENEME SINAVI (MOCK EXAM) ---- */
@@ -9193,7 +9490,31 @@ const REDEMITTEL_DATA = [
 { cat: 'Tanışma & Sınav', level: 'A1', de: 'Können Sie das bitte wiederholen?', tr: 'Bunu tekrar edebilir misiniz lütfen?' },
 { cat: 'Tanışma & Sınav', level: 'A1', de: 'Wie bitte? Ich habe das nicht verstanden.', tr: 'Efendim? Bunu anlayamadım.' },
 { cat: 'Tanışma & Sınav', level: 'A2', de: 'Meiner Meinung nach ist das eine gute Idee.', tr: 'Benim fikrime göre bu iyi bir fikir.' },
-{ cat: 'Tanışma & Sınav', level: 'A2', de: 'Ich schlage vor, wir treffen uns am Samstag.', tr: 'Cumartesi buluşmamızı öneriyorum.' }
+{ cat: 'Tanışma & Sınav', level: 'A2', de: 'Ich schlage vor, wir treffen uns am Samstag.', tr: 'Cumartesi buluşmamızı öneriyorum.' },
+{ cat: 'Restoran', level: 'A1', de: 'Die Speisekarte, bitte.', tr: 'Menüyü alabilir miyim lütfen?' },
+{ cat: 'Restoran', level: 'A1', de: 'Wir möchten gerne zahlen.', tr: 'Hesabı ödemek istiyoruz.' },
+{ cat: 'Restoran', level: 'A1', de: 'Zahlen Sie zusammen oder getrennt?', tr: 'Birlikte mi ayrı ayrı mı ödüyorsunuz?' },
+{ cat: 'Restoran', level: 'A2', de: 'Können wir einen Tisch am Fenster haben?', tr: 'Pencere kenarında bir masa alabilir miyiz?' },
+{ cat: 'Alışveriş', level: 'A1', de: 'Haben Sie das auch eine Nummer größer?', tr: 'Bunun bir beden büyüğü var mı?' },
+{ cat: 'Alışveriş', level: 'A1', de: 'Kann ich das anprobieren?', tr: 'Bunu deneyebilir miyim?' },
+{ cat: 'Alışveriş', level: 'A2', de: 'Ich möchte diese Jacke umtauschen.', tr: 'Bu ceketi değiştirmek istiyorum.' },
+{ cat: 'Alışveriş', level: 'A2', de: 'Kann ich bar oder mit Karte bezahlen?', tr: 'Nakit mi yoksa kartla mı ödeyebilirim?' },
+{ cat: 'Yol & Ulaşım', level: 'A1', de: 'Wo ist die nächste U-Bahn-Station?', tr: 'En yakın metro istasyonu nerede?' },
+{ cat: 'Yol & Ulaşım', level: 'A1', de: 'Fährt dieser Bus zum Zentrum?', tr: 'Bu otobüs merkeze gidiyor mu?' },
+{ cat: 'Yol & Ulaşım', level: 'A2', de: 'Muss ich einmal umsteigen?', tr: 'Bir kez aktarma yapmam gerekiyor mu?' },
+{ cat: 'Yol & Ulaşım', level: 'A2', de: 'Von welchem Gleis fährt der Zug ab?', tr: 'Tren hangi perondan kalkıyor?' },
+{ cat: 'Doktor', level: 'A1', de: 'Ich habe seit gestern Fieber.', tr: 'Dünden beri ateşim var.' },
+{ cat: 'Doktor', level: 'A2', de: 'Können Sie mir ein Rezept geben?', tr: 'Bana bir reçete verebilir misiniz?' },
+{ cat: 'Doktor', level: 'A2', de: 'Wie oft soll ich die Tabletten nehmen?', tr: 'Hapları ne sıklıkla almalıyım?' },
+{ cat: 'Otel', level: 'A1', de: 'Ich habe ein Zimmer reserviert.', tr: 'Bir oda ayırttım.' },
+{ cat: 'Otel', level: 'A1', de: 'Ist das Frühstück inklusive?', tr: 'Kahvaltı dahil mi?' },
+{ cat: 'Otel', level: 'A2', de: 'Wann muss man auschecken?', tr: 'Çıkış (check-out) ne zaman yapılmalı?' },
+{ cat: 'İş & Telefon', level: 'A2', de: 'Könnte ich bitte Frau Müller sprechen?', tr: 'Bayan Müller ile görüşebilir miyim lütfen?' },
+{ cat: 'İş & Telefon', level: 'A2', de: 'Ich rufe später noch einmal zurück.', tr: 'Daha sonra tekrar ararım.' },
+{ cat: 'Tanışma & Sınav', level: 'A1', de: 'Können Sie das bitte wiederholen?', tr: 'Bunu tekrar edebilir misiniz lütfen?' },
+{ cat: 'Tanışma & Sınav', level: 'A2', de: 'Das kommt darauf an.', tr: 'Bu duruma göre değişir.' },
+{ cat: 'Tanışma & Sınav', level: 'A2', de: 'Ich bin ganz deiner Meinung.', tr: 'Tamamen seninle aynı fikirdeyim.' },
+{ cat: 'Tanışma & Sınav', level: 'A2', de: 'Wie wäre es mit morgen Nachmittag?', tr: 'Yarın öğleden sonraya ne dersin?' }
 ];
 let activeRedemittelCat = 'Tümü';
 function setRedemittelCat(cat) {
@@ -11873,6 +12194,33 @@ const ROLEPLAY_SCENARIOS = [
       { npc: 'Cool! Wie gefällt es dir bis jetzt?', tr: 'Güzel! Şu ana kadar nasıl buluyorsun?', check: ['gut','schön','super','toll','gefällt','sehr','stadt','leute'], model: 'Es gefällt mir sehr gut! Die Stadt ist sehr schön.' },
       { npc: 'Hast du am Wochenende Lust, zusammen einen Kaffee zu trinken?', tr: 'Hafta sonu birlikte kahve içmeye ne dersin?', check: ['ja','gerne','lust','samstag','sonntag','zeit','leider','super'], model: 'Ja, sehr gerne! Am Samstag habe ich Zeit.' }
     ]
+  },
+  {
+    id: 'bahnhof', icon: '🚆', title: 'Am Bahnhof', sub: 'Tren bileti, peron & aktarma',
+    steps: [
+      { npc: 'Guten Tag! Wohin möchten Sie fahren?', tr: 'İyi günler! Nereye gitmek istiyorsunuz?', check: ['nach','berlin','münchen','hamburg','ticket','fahrkarte','möchte'], model: 'Guten Tag! Ich möchte eine Fahrkarte nach Berlin.' },
+      { npc: 'Möchten Sie einfach oder hin und zurück?', tr: 'Tek yön mü yoksa gidiş-dönüş mü istersiniz?', check: ['einfach','hin','zurück','bitte'], model: 'Hin und zurück, bitte.' },
+      { npc: 'Wann möchten Sie abfahren?', tr: 'Ne zaman hareket etmek istiyorsunuz?', check: ['heute','morgen','uhr','vormittag','nachmittag','sofort','nächsten'], model: 'Am besten heute Nachmittag um 15 Uhr.' },
+      { npc: 'Der ICE fährt um 15:10 Uhr von Gleis 4. Das kostet 49 Euro.', tr: 'ICE 15:10’da 4. perondan kalkıyor. 49 Euro.', check: ['umsteigen','karte','bar','danke','hier','bitte','zahlen'], model: 'Muss ich umsteigen? Kann ich mit Karte zahlen?' }
+    ]
+  },
+  {
+    id: 'wohnung', icon: '🏠', title: 'Wohnungssuche', sub: 'Ev kiralama, oda & kira bilgisi',
+    steps: [
+      { npc: 'Hallo! Sie interessieren sich für die Zwei-Zimmer-Wohnung?', tr: 'Merhaba! İki odalı daireyle ilgileniyor musunuz?', check: ['ja','gerne','wohnung','besichtigen','termin','mieten'], model: 'Ja, genau! Ich möchte die Wohnung gerne besichtigen.' },
+      { npc: 'Wie viele Personen möchten hier einziehen?', tr: 'Buraya kaç kişi taşınmak istiyor?', check: ['ich','allein','zwei','person','familie','partner','wir'], model: 'Ich ziehe allein ein.' },
+      { npc: 'Haben Sie Haustiere oder rauchen Sie?', tr: 'Evcil hayvanınız var mı veya sigara içiyor musunuz?', check: ['nein','kein','keine','nicht','hund','katze','rauche'], model: 'Nein, ich habe keine Haustiere und ich rauche nicht.' },
+      { npc: 'Wann können Sie die Wohnung besichtigen?', tr: 'Daireyi ne zaman görebilirsiniz?', check: ['morgen','samstag','sonntag','montag','dienstag','uhr','zeit','passt'], model: 'Morgen um 17 Uhr passt mir sehr gut. Danke!' }
+    ]
+  },
+  {
+    id: 'telefon', icon: '📞', title: 'Telefonat', sub: 'Randevu, mesaj bırakma & kibar kapanış',
+    steps: [
+      { npc: 'Firma Schmidt, guten Tag! Wie kann ich Ihnen helfen?', tr: 'Schmidt Şirketi, iyi günler! Nasıl yardımcı olabilirim?', check: ['hallo','guten','tag','sprechen','bitte','herr','frau','termin'], model: 'Guten Tag! Könnte ich bitte Frau Becker sprechen?' },
+      { npc: 'Frau Becker ist leider gerade in einer Besprechung. Möchten Sie eine Nachricht hinterlassen?', tr: 'Bayan Becker şu an toplantıda. Mesaj bırakmak ister misiniz?', check: ['ja','bitte','nachricht','zurückrufen','später','nummer','sagen'], model: 'Ja, bitte. Könnte sie mich später zurückrufen?' },
+      { npc: 'Natürlich! Wie ist Ihr Name und Ihre Telefonnummer?', tr: 'Tabii! Adınız ve telefon numaranız nedir?', check: ['mein','name','ich','heiße','bin','nummer','null','eins','zwei'], model: 'Mein Name ist Arda. Meine Nummer ist 0176 123456.' },
+      { npc: 'Alles klar, ich gebe es weiter. Auf Wiederhören!', tr: 'Tamamdır, iletiyorum. Hoşça kalın!', check: ['danke','vielen','wiederhören','tschüss','schönen','tag'], model: 'Vielen Dank! Auf Wiederhören!' }
+    ]
   }
 ];
 
@@ -12460,7 +12808,9 @@ setTimeout(() => {
    GÜNLÜK ALMANCA WORDLE (5 HARFLİ, FİİL ÇEKİMLİ & ÖRNEK CÜMLELİ)
    ========================================================= */
 const WORDLE_STORAGE_KEY = 'deutschlab_wordle_v1';
-const WORDLE_DE_WORDS = [{"word": "GEHEN", "type": "Fiil", "isVerb": true, "tr": "gitmek, yürümek", "perfekt": "ist gegangen", "conj": {"ich": "gehe", "du": "gehst", "er/sie/es": "geht", "wir": "gehen", "ihr": "geht", "sie/Sie": "gehen"}, "exDe": "Ich gehe jeden Tag zu Fuß zur Arbeit.", "exTr": "Her gün işe yürüyerek gidiyorum."}, {"word": "HABEN", "type": "Fiil", "isVerb": true, "tr": "sahip olmak, -ı/-i olmak", "perfekt": "hat gehabt", "conj": {"ich": "habe", "du": "hast", "er/sie/es": "hat", "wir": "haben", "ihr": "habt", "sie/Sie": "haben"}, "exDe": "Wir haben heute viel Zeit für Deutsch.", "exTr": "Bugün Almanca için çok zamanımız var."}, {"word": "LEBEN", "type": "Fiil", "isVerb": true, "tr": "yaşamak", "perfekt": "hat gelebt", "conj": {"ich": "lebe", "du": "lebst", "er/sie/es": "lebt", "wir": "leben", "ihr": "lebt", "sie/Sie": "leben"}, "exDe": "Meine Tante lebt seit fünf Jahren in Berlin.", "exTr": "Teyzem beş yıldır Berlin'de yaşıyor."}, {"word": "LESEN", "type": "Fiil", "isVerb": true, "tr": "okumak", "perfekt": "hat gelesen", "conj": {"ich": "lese", "du": "liest", "er/sie/es": "liest", "wir": "lesen", "ihr": "lest", "sie/Sie": "lesen"}, "exDe": "Abends lese ich gern ein spannendes Buch.", "exTr": "Akşamları heyecanlı bir kitap okumayı severim."}, {"word": "ESSEN", "type": "Fiil", "isVerb": true, "tr": "yemek yemek", "perfekt": "hat gegessen", "conj": {"ich": "esse", "du": "isst", "er/sie/es": "isst", "wir": "essen", "ihr": "esst", "sie/Sie": "essen"}, "exDe": "Was isst du normalerweise zum Frühstück?", "exTr": "Kahvaltıda normalde ne yersin?"}, {"word": "GEBEN", "type": "Fiil", "isVerb": true, "tr": "vermek", "perfekt": "hat gegeben", "conj": {"ich": "gebe", "du": "gibst", "er/sie/es": "gibt", "wir": "geben", "ihr": "gebt", "sie/Sie": "geben"}, "exDe": "Kannst du mir bitte dein Heft geben?", "exTr": "Bana lütfen defterini verebilir misin?"}, {"word": "SEHEN", "type": "Fiil", "isVerb": true, "tr": "görmek, izlemek", "perfekt": "hat gesehen", "conj": {"ich": "sehe", "du": "siehst", "er/sie/es": "sieht", "wir": "sehen", "ihr": "seht", "sie/Sie": "sehen"}, "exDe": "Siehst du den Zug dort drüben?", "exTr": "Şuradaki treni görüyor musun?"}, {"word": "SAGEN", "type": "Fiil", "isVerb": true, "tr": "söylemek, demek", "perfekt": "hat gesagt", "conj": {"ich": "sage", "du": "sagst", "er/sie/es": "sagt", "wir": "sagen", "ihr": "sagt", "sie/Sie": "sagen"}, "exDe": "Kannst du das bitte noch einmal sagen?", "exTr": "Bunu lütfen bir kez daha söyleyebilir misin?"}, {"word": "HOLEN", "type": "Fiil", "isVerb": true, "tr": "getirmek, gidip almak", "perfekt": "hat geholt", "conj": {"ich": "hole", "du": "holst", "er/sie/es": "holt", "wir": "holen", "ihr": "holt", "sie/Sie": "holen"}, "exDe": "Ich hole kurz frisches Brot vom Bäcker.", "exTr": "Fırından hemen taze ekmek alıp geliyorum."}, {"word": "REDEN", "type": "Fiil", "isVerb": true, "tr": "konuşmak, sohbet etmek", "perfekt": "hat geredet", "conj": {"ich": "rede", "du": "redest", "er/sie/es": "redet", "wir": "reden", "ihr": "redet", "sie/Sie": "reden"}, "exDe": "Wir reden oft über unsere Pläne.", "exTr": "Planlarımız hakkında sık sık konuşuruz."}, {"word": "RUFEN", "type": "Fiil", "isVerb": true, "tr": "çağırmak, seslenmek", "perfekt": "hat gerufen", "conj": {"ich": "rufe", "du": "rufst", "er/sie/es": "ruft", "wir": "rufen", "ihr": "ruft", "sie/Sie": "rufen"}, "exDe": "Die Mutter ruft ihre Kinder zum Essen.", "exTr": "Anne çocuklarını yemeğe çağırıyor."}, {"word": "MALEN", "type": "Fiil", "isVerb": true, "tr": "resim yapmak, boyamak", "perfekt": "hat gemalt", "conj": {"ich": "male", "du": "malst", "er/sie/es": "malt", "wir": "malen", "ihr": "malt", "sie/Sie": "malen"}, "exDe": "Das Kind malt ein großes Haus mit Garten.", "exTr": "Çocuk bahçeli büyük bir ev çiziyor."}, {"word": "BADEN", "type": "Fiil", "isVerb": true, "tr": "banyo yapmak, yüzmek", "perfekt": "hat gebadet", "conj": {"ich": "bade", "du": "badest", "er/sie/es": "badet", "wir": "baden", "ihr": "badet", "sie/Sie": "baden"}, "exDe": "Im Sommer baden wir gern im Meer.", "exTr": "Yazın denizde yüzmeyi severiz."}, {"word": "BAUEN", "type": "Fiil", "isVerb": true, "tr": "inşa etmek, yapmak", "perfekt": "hat gebaut", "conj": {"ich": "baue", "du": "baust", "er/sie/es": "baut", "wir": "bauen", "ihr": "baut", "sie/Sie": "bauen"}, "exDe": "Sie bauen ein neues Haus neben dem Park.", "exTr": "Parkın yanına yeni bir ev inşa ediyorlar."}, {"word": "HÖREN", "type": "Fiil", "isVerb": true, "tr": "duymak, dinlemek", "perfekt": "hat gehört", "conj": {"ich": "höre", "du": "hörst", "er/sie/es": "hört", "wir": "hören", "ihr": "hört", "sie/Sie": "hören"}, "exDe": "Ich höre morgens gern ruhige Musik.", "exTr": "Sabahları sakin müzik dinlemeyi severim."}, {"word": "LÖSEN", "type": "Fiil", "isVerb": true, "tr": "çözmek (sorun/görev)", "perfekt": "hat gelöst", "conj": {"ich": "löse", "du": "löst", "er/sie/es": "löst", "wir": "lösen", "ihr": "löst", "sie/Sie": "lösen"}, "exDe": "Zusammen können wir das Problem lösen.", "exTr": "Birlikte bu sorunu çözebiliriz."}, {"word": "MÖGEN", "type": "Modal Fiil", "isVerb": true, "tr": "sevmek, hoşlanmak", "perfekt": "hat gemocht", "conj": {"ich": "mag", "du": "magst", "er/sie/es": "mag", "wir": "mögen", "ihr": "mögt", "sie/Sie": "mögen"}, "exDe": "Ich mag Kaffee ohne Zucker.", "exTr": "Şekersiz kahveyi severim."}, {"word": "LEGEN", "type": "Fiil", "isVerb": true, "tr": "koymak (yatay)", "perfekt": "hat gelegt", "conj": {"ich": "lege", "du": "legst", "er/sie/es": "legt", "wir": "legen", "ihr": "legt", "sie/Sie": "legen"}, "exDe": "Bitte leg das Buch auf den Tisch.", "exTr": "Lütfen kitabı masanın üzerine koy."}, {"word": "RATEN", "type": "Fiil", "isVerb": true, "tr": "tavsiye etmek, tahmin etmek", "perfekt": "hat geraten", "conj": {"ich": "rate", "du": "rätst", "er/sie/es": "rät", "wir": "raten", "ihr": "ratet", "sie/Sie": "raten"}, "exDe": "Ich rate dir, früh ins Bett zu gehen.", "exTr": "Sana erken yatmanı tavsiye ederim."}, {"word": "LOBEN", "type": "Fiil", "isVerb": true, "tr": "övmek, takdir etmek", "perfekt": "hat gelobt", "conj": {"ich": "lobe", "du": "lobst", "er/sie/es": "lobt", "wir": "loben", "ihr": "lobt", "sie/Sie": "loben"}, "exDe": "Die Lehrerin lobt die guten Ergebnisse.", "exTr": "Öğretmen güzel sonuçları övüyor."}, {"word": "LÜGEN", "type": "Fiil", "isVerb": true, "tr": "yalan söylemek", "perfekt": "hat gelogen", "conj": {"ich": "lüge", "du": "lügst", "er/sie/es": "lügt", "wir": "lügen", "ihr": "lügt", "sie/Sie": "lügen"}, "exDe": "Man soll seinen Freunden nicht lügen.", "exTr": "İnsan arkadaşlarına yalan söylememeli."}, {"word": "HEBEN", "type": "Fiil", "isVerb": true, "tr": "kaldırmak", "perfekt": "hat gehoben", "conj": {"ich": "hebe", "du": "hebst", "er/sie/es": "hebt", "wir": "heben", "ihr": "hebt", "sie/Sie": "heben"}, "exDe": "Er kann die schwere Kiste allein heben.", "exTr": "Ağır kutuyu tek başına kaldırabilir."}, {"word": "NÄHEN", "type": "Fiil", "isVerb": true, "tr": "dikiş dikmek", "perfekt": "hat genäht", "conj": {"ich": "nähe", "du": "nähst", "er/sie/es": "näht", "wir": "nähen", "ihr": "näht", "sie/Sie": "nähen"}, "exDe": "Oma näht einen Knopf an meinen Mantel.", "exTr": "Büyükanne paltoma bir düğme dikiyor."}, {"word": "WAGEN", "type": "Fiil", "isVerb": true, "tr": "cesaret etmek", "perfekt": "hat gewagt", "conj": {"ich": "wage", "du": "wagst", "er/sie/es": "wagt", "wir": "wagen", "ihr": "wagt", "sie/Sie": "wagen"}, "exDe": "Sie wagt endlich einen neuen Anfang.", "exTr": "Sonunda yeni bir başlangıca cesaret ediyor."}, {"word": "TISCH", "type": "İsim (der)", "isVerb": false, "tr": "masa", "exDe": "Der Kaffee steht schon auf dem Tisch.", "exTr": "Kahve çoktan masanın üzerinde duruyor."}, {"word": "STUHL", "type": "İsim (der)", "isVerb": false, "tr": "sandalye", "exDe": "Dieser Stuhl ist sehr bequem.", "exTr": "Bu sandalye çok rahat."}, {"word": "APFEL", "type": "İsim (der)", "isVerb": false, "tr": "elma", "exDe": "Ich esse jeden Morgen einen frischen Apfel.", "exTr": "Her sabah taze bir elma yerim."}, {"word": "LAMPE", "type": "İsim (die)", "isVerb": false, "tr": "lamba", "exDe": "Die Lampe im Wohnzimmer ist sehr hell.", "exTr": "Oturma odasındaki lamba çok parlak."}, {"word": "SONNE", "type": "İsim (die)", "isVerb": false, "tr": "güneş", "exDe": "Heute scheint die Sonne den ganzen Tag.", "exTr": "Bugün güneş bütün gün parlıyor."}, {"word": "REGEN", "type": "İsim (der)", "isVerb": false, "tr": "yağmur", "exDe": "Nimm einen Schirm mit, es gibt Regen.", "exTr": "Yanına şemsiye al, yağmur var."}, {"word": "WOLKE", "type": "İsim (die)", "isVerb": false, "tr": "bulut", "exDe": "Es gibt keine einzige Wolke am Himmel.", "exTr": "Gökyüzünde tek bir bulut bile yok."}, {"word": "BLUME", "type": "İsim (die)", "isVerb": false, "tr": "çiçek", "exDe": "Diese rote Blume riecht wunderbar.", "exTr": "Bu kırmızı çiçek harika kokuyor."}, {"word": "STADT", "type": "İsim (die)", "isVerb": false, "tr": "şehir, kent", "exDe": "Hamburg ist eine schöne Stadt im Norden.", "exTr": "Hamburg kuzeyde güzel bir şehirdir."}, {"word": "MARKT", "type": "İsim (der)", "isVerb": false, "tr": "pazar, çarşı", "exDe": "Auf dem Markt kaufen wir frisches Gemüse.", "exTr": "Pazardan taze sebze alıyoruz."}, {"word": "PREIS", "type": "İsim (der)", "isVerb": false, "tr": "fiyat, ödül", "exDe": "Der Preis für dieses Ticket ist fair.", "exTr": "Bu biletin fiyatı uygun."}, {"word": "HOTEL", "type": "İsim (das)", "isVerb": false, "tr": "otel", "exDe": "Unser Hotel liegt direkt neben dem Bahnhof.", "exTr": "Otelimiz tam tren istasyonunun yanında."}, {"word": "MUSIK", "type": "İsim (die)", "isVerb": false, "tr": "müzik", "exDe": "Ohne Musik macht die Party keinen Spaß.", "exTr": "Müzik olmadan parti eğlenceli olmuyor."}, {"word": "SPORT", "type": "İsim (der)", "isVerb": false, "tr": "spor", "exDe": "Zweimal pro Woche mache ich Sport.", "exTr": "Haftada iki kez spor yaparım."}, {"word": "SPIEL", "type": "İsim (das)", "isVerb": false, "tr": "oyun, maç", "exDe": "Das Spiel beginnt um zwanzig Uhr.", "exTr": "Maç saat yirmide başlıyor."}, {"word": "BRIEF", "type": "İsim (der)", "isVerb": false, "tr": "mektup", "exDe": "Ich habe gestern einen Brief bekommen.", "exTr": "Dün bir mektup aldım."}, {"word": "HANDY", "type": "İsim (das)", "isVerb": false, "tr": "cep telefonu", "exDe": "Mein Handy liegt auf dem Sofa.", "exTr": "Telefonum kanepenin üzerinde duruyor."}, {"word": "TASSE", "type": "İsim (die)", "isVerb": false, "tr": "fincan", "exDe": "Ich trinke eine Tasse heißen Tee.", "exTr": "Bir fincan sıcak çay içiyorum."}, {"word": "GLÜCK", "type": "İsim (das)", "isVerb": false, "tr": "şans, mutluluk", "exDe": "Viel Glück bei der Prüfung morgen!", "exTr": "Yarınki sınavda bol şans!"}, {"word": "TRAUM", "type": "İsim (der)", "isVerb": false, "tr": "rüya, hayal", "exDe": "Ein Studium in München ist mein Traum.", "exTr": "Münih'te okumak benim hayalim."}, {"word": "NACHT", "type": "İsim (die)", "isVerb": false, "tr": "gece", "exDe": "In der Nacht ist die Straße ganz ruhig.", "exTr": "Geceleyin sokak tamamen sakin."}, {"word": "ABEND", "type": "İsim (der)", "isVerb": false, "tr": "akşam", "exDe": "Heute Abend gehen wir ins Kino.", "exTr": "Bu akşam sinemaya gidiyoruz."}, {"word": "WOCHE", "type": "İsim (die)", "isVerb": false, "tr": "hafta", "exDe": "Nächste Woche habe ich endlich Urlaub.", "exTr": "Gelecek hafta sonunda tatilim var."}, {"word": "MONAT", "type": "İsim (der)", "isVerb": false, "tr": "ay", "exDe": "Ein Monat hat meistens dreißig Tage.", "exTr": "Bir ay genellikle otuz gün sürer."}, {"word": "BERUF", "type": "İsim (der)", "isVerb": false, "tr": "meslek", "exDe": "Was sind Sie von Beruf?", "exTr": "Mesleğiniz nedir?"}, {"word": "FIRMA", "type": "İsim (die)", "isVerb": false, "tr": "şirket, firma", "exDe": "Er arbeitet bei einer großen Firma.", "exTr": "Büyük bir şirkette çalışıyor."}, {"word": "KLEIN", "type": "Sıfat", "isVerb": false, "tr": "küçük", "exDe": "Die Wohnung ist klein, aber sehr gemütlich.", "exTr": "Daire küçük ama çok şirin."}, {"word": "STARK", "type": "Sıfat", "isVerb": false, "tr": "güçlü, sert", "exDe": "Dieser Kaffee ist mir ein bisschen zu stark.", "exTr": "Bu kahve bana biraz fazla sert."}, {"word": "TEUER", "type": "Sıfat", "isVerb": false, "tr": "pahalı", "exDe": "Die Schuhe sind leider zu teuer.", "exTr": "Ayakkabılar maalesef çok pahalı."}, {"word": "LEISE", "type": "Sıfat", "isVerb": false, "tr": "sessiz, alçak sesli", "exDe": "Sei bitte leise, das Baby schläft.", "exTr": "Lütfen sessiz ol, bebek uyuyor."}, {"word": "HEUTE", "type": "Zarf", "isVerb": false, "tr": "bugün", "exDe": "Heute lerne ich fünf neue Wörter.", "exTr": "Bugün beş yeni kelime öğreniyorum."}, {"word": "JETZT", "type": "Zarf", "isVerb": false, "tr": "şimdi", "exDe": "Ich muss jetzt leider losgehen.", "exTr": "Maalesef şimdi çıkmam gerekiyor."}, {"word": "IMMER", "type": "Zarf", "isVerb": false, "tr": "her zaman, daima", "exDe": "Sie kommt immer pünktlich zum Unterricht.", "exTr": "Derse her zaman vaktinde gelir."}, {"word": "UNTEN", "type": "Zarf", "isVerb": false, "tr": "aşağıda", "exDe": "Dein Fahrrad steht unten vor der Tür.", "exTr": "Bisikletin aşağıda kapının önünde."}, {"word": "SCHÖN", "type": "Sıfat", "isVerb": false, "tr": "güzel, hoş", "exDe": "Wir hatten gestern einen sehr schönen Tag.", "exTr": "Dün çok güzel bir gün geçirdik."}, {"word": "BLOND", "type": "Sıfat", "isVerb": false, "tr": "sarışın", "exDe": "Meine Schwester hat blonde Haare.", "exTr": "Kız kardeşimin sarı saçları var."}, {"word": "BREIT", "type": "Sıfat", "isVerb": false, "tr": "geniş", "exDe": "Die Straße ist hier sehr breit.", "exTr": "Cadde burada çok geniş."}, {"word": "GLATT", "type": "Sıfat", "isVerb": false, "tr": "kaygan, düz", "exDe": "Vorsicht, im Winter ist der Weg oft glatt!", "exTr": "Dikkat, kışın yol sık sık kaygan olur!"}, {"word": "KRAFT", "type": "İsim (die)", "isVerb": false, "tr": "güç, kuvvet", "exDe": "Nach der Pause habe ich wieder Kraft.", "exTr": "Moladan sonra tekrar gücüm var."}, {"word": "VOGEL", "type": "İsim (der)", "isVerb": false, "tr": "kuş", "exDe": "Ein kleiner Vogel singt auf dem Baum.", "exTr": "Küçük bir kuş ağacın üstünde şarkı söylüyor."}, {"word": "KATZE", "type": "İsim (die)", "isVerb": false, "tr": "kedi", "exDe": "Unsere Katze schläft den ganzen Nachmittag.", "exTr": "Kedimiz bütün öğleden sonra uyuyor."}, {"word": "PFERD", "type": "İsim (das)", "isVerb": false, "tr": "at", "exDe": "Das Pferd läuft schnell über die Wiese.", "exTr": "At çayırda hızlıca koşuyor."}, {"word": "FISCH", "type": "İsim (der)", "isVerb": false, "tr": "balık", "exDe": "Freitags essen wir oft Fisch mit Reis.", "exTr": "Cumaları sık sık pilavlı balık yeriz."}, {"word": "MILCH", "type": "İsim (die)", "isVerb": false, "tr": "süt", "exDe": "Möchtest du deinen Kaffee mit Milch?", "exTr": "Kahveni sütlü mü istersin?"}, {"word": "HONIG", "type": "İsim (der)", "isVerb": false, "tr": "bal", "exDe": "Zum Tee nehme ich einen Löffel Honig.", "exTr": "Çaya bir kaşık bal alırım."}, {"word": "SALAT", "type": "İsim (der)", "isVerb": false, "tr": "salata", "exDe": "Ich bestelle einen großen Salat ohne Zwiebeln.", "exTr": "Soğansız büyük bir salata sipariş ediyorum."}, {"word": "SUPPE", "type": "İsim (die)", "isVerb": false, "tr": "çorba", "exDe": "Die warme Suppe schmeckt heute besonders gut.", "exTr": "Sıcak çorba bugün özellikle çok güzel."}, {"word": "NUDEL", "type": "İsim (die)", "isVerb": false, "tr": "makarna, erişte", "exDe": "Die Kinder essen am liebsten Nudeln.", "exTr": "Çocuklar en çok makarna yemeyi sever."}, {"word": "PIZZA", "type": "İsim (die)", "isVerb": false, "tr": "pizza", "exDe": "Am Freitagabend backen wir selbst Pizza.", "exTr": "Cuma akşamı kendimiz pizza pişiriyoruz."}, {"word": "JACKE", "type": "İsim (die)", "isVerb": false, "tr": "ceket, mont", "exDe": "Es ist kalt, zieh deine warme Jacke an!", "exTr": "Hava soğuk, sıcak ceketini giy!"}, {"word": "MÜTZE", "type": "İsim (die)", "isVerb": false, "tr": "bere, şapka", "exDe": "Im Winter trage ich immer eine Mütze.", "exTr": "Kışın her zaman bere takarım."}, {"word": "KREIS", "type": "İsim (der)", "isVerb": false, "tr": "daire, çember", "exDe": "Bitte setzt euch in einen Kreis.", "exTr": "Lütfen bir daire şeklinde oturun."}, {"word": "PLATZ", "type": "İsim (der)", "isVerb": false, "tr": "yer, meydan", "exDe": "Ist dieser Platz noch frei?", "exTr": "Bu yer hâlâ boş mu?"}, {"word": "PUNKT", "type": "İsim (der)", "isVerb": false, "tr": "nokta, puan", "exDe": "Ich komme Punkt acht Uhr.", "exTr": "Tam saat sekizde geliyorum."}, {"word": "GRUND", "type": "İsim (der)", "isVerb": false, "tr": "sebep, neden", "exDe": "Das ist ein guter Grund zum Feiern.", "exTr": "Bu kutlamak için iyi bir sebep."}, {"word": "PAUSE", "type": "İsim (die)", "isVerb": false, "tr": "mola, teneffüs", "exDe": "Um elf Uhr machen wir eine kurze Pause.", "exTr": "Saat on birde kısa bir mola veriyoruz."}, {"word": "STOFF", "type": "İsim (der)", "isVerb": false, "tr": "kumaş, konu/madde", "exDe": "Wir haben heute viel Stoff wiederholt.", "exTr": "Bugün çok fazla konu tekrar ettik."}, {"word": "STERN", "type": "İsim (der)", "isVerb": false, "tr": "yıldız", "exDe": "Heute Nacht sieht man viele Sterne.", "exTr": "Bu gece çok sayıda yıldız görünüyor."}, {"word": "WÄNDE", "type": "İsim (çoğul, die)", "isVerb": false, "tr": "duvarlar", "exDe": "Die Wände im Zimmer sind weiß gestrichen.", "exTr": "Odadaki duvarlar beyaza boyanmış."}, {"word": "KÜCHE", "type": "İsim (die)", "isVerb": false, "tr": "mutfak", "exDe": "Wir sitzen gern zusammen in der Küche.", "exTr": "Mutfakta birlikte oturmayı severiz."}, {"word": "BLICK", "type": "İsim (der)", "isVerb": false, "tr": "bakış, manzara", "exDe": "Vom Balkon hat man einen tollen Blick.", "exTr": "Balkondan harika bir manzara var."}, {"word": "STÜCK", "type": "İsim (das)", "isVerb": false, "tr": "parça, dilim", "exDe": "Ich hätte gern ein Stück Kuchen.", "exTr": "Bir dilim pasta rica ediyorum."}, {"word": "FROHE", "type": "Sıfat", "isVerb": false, "tr": "mutlu, neşeli", "exDe": "Ich wünsche dir frohe Feiertage!", "exTr": "Sana mutlu bayramlar dilerim!"}, {"word": "WEICH", "type": "Sıfat", "isVerb": false, "tr": "yumuşak", "exDe": "Das neue Kissen ist wunderbar weich.", "exTr": "Yeni yastık harika derecede yumuşak."}, {"word": "BLASS", "type": "Sıfat", "isVerb": false, "tr": "solgun, soluk", "exDe": "Du siehst heute ein wenig blass aus.", "exTr": "Bugün biraz solgun görünüyorsun."}, {"word": "DICHT", "type": "Sıfat", "isVerb": false, "tr": "yoğun, sık", "exDe": "Der Nebel ist heute Morgen sehr dicht.", "exTr": "Bu sabah sis çok yoğun."}];
+const WORDLE_DE_WORDS = [{"word": "GEHEN", "type": "Fiil", "isVerb": true, "tr": "gitmek, yürümek", "perfekt": "ist gegangen", "conj": {"ich": "gehe", "du": "gehst", "er/sie/es": "geht", "wir": "gehen", "ihr": "geht", "sie/Sie": "gehen"}, "exDe": "Ich gehe jeden Tag zu Fuß zur Arbeit.", "exTr": "Her gün işe yürüyerek gidiyorum."}, {"word": "HABEN", "type": "Fiil", "isVerb": true, "tr": "sahip olmak, -ı/-i olmak", "perfekt": "hat gehabt", "conj": {"ich": "habe", "du": "hast", "er/sie/es": "hat", "wir": "haben", "ihr": "habt", "sie/Sie": "haben"}, "exDe": "Wir haben heute viel Zeit für Deutsch.", "exTr": "Bugün Almanca için çok zamanımız var."}, {"word": "LEBEN", "type": "Fiil", "isVerb": true, "tr": "yaşamak", "perfekt": "hat gelebt", "conj": {"ich": "lebe", "du": "lebst", "er/sie/es": "lebt", "wir": "leben", "ihr": "lebt", "sie/Sie": "leben"}, "exDe": "Meine Tante lebt seit fünf Jahren in Berlin.", "exTr": "Teyzem beş yıldır Berlin'de yaşıyor."}, {"word": "LESEN", "type": "Fiil", "isVerb": true, "tr": "okumak", "perfekt": "hat gelesen", "conj": {"ich": "lese", "du": "liest", "er/sie/es": "liest", "wir": "lesen", "ihr": "lest", "sie/Sie": "lesen"}, "exDe": "Abends lese ich gern ein spannendes Buch.", "exTr": "Akşamları heyecanlı bir kitap okumayı severim."}, {"word": "ESSEN", "type": "Fiil", "isVerb": true, "tr": "yemek yemek", "perfekt": "hat gegessen", "conj": {"ich": "esse", "du": "isst", "er/sie/es": "isst", "wir": "essen", "ihr": "esst", "sie/Sie": "essen"}, "exDe": "Was isst du normalerweise zum Frühstück?", "exTr": "Kahvaltıda normalde ne yersin?"}, {"word": "GEBEN", "type": "Fiil", "isVerb": true, "tr": "vermek", "perfekt": "hat gegeben", "conj": {"ich": "gebe", "du": "gibst", "er/sie/es": "gibt", "wir": "geben", "ihr": "gebt", "sie/Sie": "geben"}, "exDe": "Kannst du mir bitte dein Heft geben?", "exTr": "Bana lütfen defterini verebilir misin?"}, {"word": "SEHEN", "type": "Fiil", "isVerb": true, "tr": "görmek, izlemek", "perfekt": "hat gesehen", "conj": {"ich": "sehe", "du": "siehst", "er/sie/es": "sieht", "wir": "sehen", "ihr": "seht", "sie/Sie": "sehen"}, "exDe": "Siehst du den Zug dort drüben?", "exTr": "Şuradaki treni görüyor musun?"}, {"word": "SAGEN", "type": "Fiil", "isVerb": true, "tr": "söylemek, demek", "perfekt": "hat gesagt", "conj": {"ich": "sage", "du": "sagst", "er/sie/es": "sagt", "wir": "sagen", "ihr": "sagt", "sie/Sie": "sagen"}, "exDe": "Kannst du das bitte noch einmal sagen?", "exTr": "Bunu lütfen bir kez daha söyleyebilir misin?"}, {"word": "HOLEN", "type": "Fiil", "isVerb": true, "tr": "getirmek, gidip almak", "perfekt": "hat geholt", "conj": {"ich": "hole", "du": "holst", "er/sie/es": "holt", "wir": "holen", "ihr": "holt", "sie/Sie": "holen"}, "exDe": "Ich hole kurz frisches Brot vom Bäcker.", "exTr": "Fırından hemen taze ekmek alıp geliyorum."}, {"word": "REDEN", "type": "Fiil", "isVerb": true, "tr": "konuşmak, sohbet etmek", "perfekt": "hat geredet", "conj": {"ich": "rede", "du": "redest", "er/sie/es": "redet", "wir": "reden", "ihr": "redet", "sie/Sie": "reden"}, "exDe": "Wir reden oft über unsere Pläne.", "exTr": "Planlarımız hakkında sık sık konuşuruz."}, {"word": "RUFEN", "type": "Fiil", "isVerb": true, "tr": "çağırmak, seslenmek", "perfekt": "hat gerufen", "conj": {"ich": "rufe", "du": "rufst", "er/sie/es": "ruft", "wir": "rufen", "ihr": "ruft", "sie/Sie": "rufen"}, "exDe": "Die Mutter ruft ihre Kinder zum Essen.", "exTr": "Anne çocuklarını yemeğe çağırıyor."}, {"word": "MALEN", "type": "Fiil", "isVerb": true, "tr": "resim yapmak, boyamak", "perfekt": "hat gemalt", "conj": {"ich": "male", "du": "malst", "er/sie/es": "malt", "wir": "malen", "ihr": "malt", "sie/Sie": "malen"}, "exDe": "Das Kind malt ein großes Haus mit Garten.", "exTr": "Çocuk bahçeli büyük bir ev çiziyor."}, {"word": "BADEN", "type": "Fiil", "isVerb": true, "tr": "banyo yapmak, yüzmek", "perfekt": "hat gebadet", "conj": {"ich": "bade", "du": "badest", "er/sie/es": "badet", "wir": "baden", "ihr": "badet", "sie/Sie": "baden"}, "exDe": "Im Sommer baden wir gern im Meer.", "exTr": "Yazın denizde yüzmeyi severiz."}, {"word": "BAUEN", "type": "Fiil", "isVerb": true, "tr": "inşa etmek, yapmak", "perfekt": "hat gebaut", "conj": {"ich": "baue", "du": "baust", "er/sie/es": "baut", "wir": "bauen", "ihr": "baut", "sie/Sie": "bauen"}, "exDe": "Sie bauen ein neues Haus neben dem Park.", "exTr": "Parkın yanına yeni bir ev inşa ediyorlar."}, {"word": "HÖREN", "type": "Fiil", "isVerb": true, "tr": "duymak, dinlemek", "perfekt": "hat gehört", "conj": {"ich": "höre", "du": "hörst", "er/sie/es": "hört", "wir": "hören", "ihr": "hört", "sie/Sie": "hören"}, "exDe": "Ich höre morgens gern ruhige Musik.", "exTr": "Sabahları sakin müzik dinlemeyi severim."}, {"word": "LÖSEN", "type": "Fiil", "isVerb": true, "tr": "çözmek (sorun/görev)", "perfekt": "hat gelöst", "conj": {"ich": "löse", "du": "löst", "er/sie/es": "löst", "wir": "lösen", "ihr": "löst", "sie/Sie": "lösen"}, "exDe": "Zusammen können wir das Problem lösen.", "exTr": "Birlikte bu sorunu çözebiliriz."}, {"word": "MÖGEN", "type": "Modal Fiil", "isVerb": true, "tr": "sevmek, hoşlanmak", "perfekt": "hat gemocht", "conj": {"ich": "mag", "du": "magst", "er/sie/es": "mag", "wir": "mögen", "ihr": "mögt", "sie/Sie": "mögen"}, "exDe": "Ich mag Kaffee ohne Zucker.", "exTr": "Şekersiz kahveyi severim."}, {"word": "LEGEN", "type": "Fiil", "isVerb": true, "tr": "koymak (yatay)", "perfekt": "hat gelegt", "conj": {"ich": "lege", "du": "legst", "er/sie/es": "legt", "wir": "legen", "ihr": "legt", "sie/Sie": "legen"}, "exDe": "Bitte leg das Buch auf den Tisch.", "exTr": "Lütfen kitabı masanın üzerine koy."}, {"word": "RATEN", "type": "Fiil", "isVerb": true, "tr": "tavsiye etmek, tahmin etmek", "perfekt": "hat geraten", "conj": {"ich": "rate", "du": "rätst", "er/sie/es": "rät", "wir": "raten", "ihr": "ratet", "sie/Sie": "raten"}, "exDe": "Ich rate dir, früh ins Bett zu gehen.", "exTr": "Sana erken yatmanı tavsiye ederim."}, {"word": "LOBEN", "type": "Fiil", "isVerb": true, "tr": "övmek, takdir etmek", "perfekt": "hat gelobt", "conj": {"ich": "lobe", "du": "lobst", "er/sie/es": "lobt", "wir": "loben", "ihr": "lobt", "sie/Sie": "loben"}, "exDe": "Die Lehrerin lobt die guten Ergebnisse.", "exTr": "Öğretmen güzel sonuçları övüyor."}, {"word": "LÜGEN", "type": "Fiil", "isVerb": true, "tr": "yalan söylemek", "perfekt": "hat gelogen", "conj": {"ich": "lüge", "du": "lügst", "er/sie/es": "lügt", "wir": "lügen", "ihr": "lügt", "sie/Sie": "lügen"}, "exDe": "Man soll seinen Freunden nicht lügen.", "exTr": "İnsan arkadaşlarına yalan söylememeli."}, {"word": "HEBEN", "type": "Fiil", "isVerb": true, "tr": "kaldırmak", "perfekt": "hat gehoben", "conj": {"ich": "hebe", "du": "hebst", "er/sie/es": "hebt", "wir": "heben", "ihr": "hebt", "sie/Sie": "heben"}, "exDe": "Er kann die schwere Kiste allein heben.", "exTr": "Ağır kutuyu tek başına kaldırabilir."}, {"word": "NÄHEN", "type": "Fiil", "isVerb": true, "tr": "dikiş dikmek", "perfekt": "hat genäht", "conj": {"ich": "nähe", "du": "nähst", "er/sie/es": "näht", "wir": "nähen", "ihr": "näht", "sie/Sie": "nähen"}, "exDe": "Oma näht einen Knopf an meinen Mantel.", "exTr": "Büyükanne paltoma bir düğme dikiyor."}, {"word": "WAGEN", "type": "Fiil", "isVerb": true, "tr": "cesaret etmek", "perfekt": "hat gewagt", "conj": {"ich": "wage", "du": "wagst", "er/sie/es": "wagt", "wir": "wagen", "ihr": "wagt", "sie/Sie": "wagen"}, "exDe": "Sie wagt endlich einen neuen Anfang.", "exTr": "Sonunda yeni bir başlangıca cesaret ediyor."}, {"word": "TISCH", "type": "İsim (der)", "isVerb": false, "tr": "masa", "exDe": "Der Kaffee steht schon auf dem Tisch.", "exTr": "Kahve çoktan masanın üzerinde duruyor."}, {"word": "STUHL", "type": "İsim (der)", "isVerb": false, "tr": "sandalye", "exDe": "Dieser Stuhl ist sehr bequem.", "exTr": "Bu sandalye çok rahat."}, {"word": "APFEL", "type": "İsim (der)", "isVerb": false, "tr": "elma", "exDe": "Ich esse jeden Morgen einen frischen Apfel.", "exTr": "Her sabah taze bir elma yerim."}, {"word": "LAMPE", "type": "İsim (die)", "isVerb": false, "tr": "lamba", "exDe": "Die Lampe im Wohnzimmer ist sehr hell.", "exTr": "Oturma odasındaki lamba çok parlak."}, {"word": "SONNE", "type": "İsim (die)", "isVerb": false, "tr": "güneş", "exDe": "Heute scheint die Sonne den ganzen Tag.", "exTr": "Bugün güneş bütün gün parlıyor."}, {"word": "REGEN", "type": "İsim (der)", "isVerb": false, "tr": "yağmur", "exDe": "Nimm einen Schirm mit, es gibt Regen.", "exTr": "Yanına şemsiye al, yağmur var."}, {"word": "WOLKE", "type": "İsim (die)", "isVerb": false, "tr": "bulut", "exDe": "Es gibt keine einzige Wolke am Himmel.", "exTr": "Gökyüzünde tek bir bulut bile yok."}, {"word": "BLUME", "type": "İsim (die)", "isVerb": false, "tr": "çiçek", "exDe": "Diese rote Blume riecht wunderbar.", "exTr": "Bu kırmızı çiçek harika kokuyor."}, {"word": "STADT", "type": "İsim (die)", "isVerb": false, "tr": "şehir, kent", "exDe": "Hamburg ist eine schöne Stadt im Norden.", "exTr": "Hamburg kuzeyde güzel bir şehirdir."}, {"word": "MARKT", "type": "İsim (der)", "isVerb": false, "tr": "pazar, çarşı", "exDe": "Auf dem Markt kaufen wir frisches Gemüse.", "exTr": "Pazardan taze sebze alıyoruz."}, {"word": "PREIS", "type": "İsim (der)", "isVerb": false, "tr": "fiyat, ödül", "exDe": "Der Preis für dieses Ticket ist fair.", "exTr": "Bu biletin fiyatı uygun."}, {"word": "HOTEL", "type": "İsim (das)", "isVerb": false, "tr": "otel", "exDe": "Unser Hotel liegt direkt neben dem Bahnhof.", "exTr": "Otelimiz tam tren istasyonunun yanında."}, {"word": "MUSIK", "type": "İsim (die)", "isVerb": false, "tr": "müzik", "exDe": "Ohne Musik macht die Party keinen Spaß.", "exTr": "Müzik olmadan parti eğlenceli olmuyor."}, {"word": "SPORT", "type": "İsim (der)", "isVerb": false, "tr": "spor", "exDe": "Zweimal pro Woche mache ich Sport.", "exTr": "Haftada iki kez spor yaparım."}, {"word": "SPIEL", "type": "İsim (das)", "isVerb": false, "tr": "oyun, maç", "exDe": "Das Spiel beginnt um zwanzig Uhr.", "exTr": "Maç saat yirmide başlıyor."}, {"word": "BRIEF", "type": "İsim (der)", "isVerb": false, "tr": "mektup", "exDe": "Ich habe gestern einen Brief bekommen.", "exTr": "Dün bir mektup aldım."}, {"word": "HANDY", "type": "İsim (das)", "isVerb": false, "tr": "cep telefonu", "exDe": "Mein Handy liegt auf dem Sofa.", "exTr": "Telefonum kanepenin üzerinde duruyor."}, {"word": "TASSE", "type": "İsim (die)", "isVerb": false, "tr": "fincan", "exDe": "Ich trinke eine Tasse heißen Tee.", "exTr": "Bir fincan sıcak çay içiyorum."}, {"word": "GLÜCK", "type": "İsim (das)", "isVerb": false, "tr": "şans, mutluluk", "exDe": "Viel Glück bei der Prüfung morgen!", "exTr": "Yarınki sınavda bol şans!"}, {"word": "TRAUM", "type": "İsim (der)", "isVerb": false, "tr": "rüya, hayal", "exDe": "Ein Studium in München ist mein Traum.", "exTr": "Münih'te okumak benim hayalim."}, {"word": "NACHT", "type": "İsim (die)", "isVerb": false, "tr": "gece", "exDe": "In der Nacht ist die Straße ganz ruhig.", "exTr": "Geceleyin sokak tamamen sakin."}, {"word": "ABEND", "type": "İsim (der)", "isVerb": false, "tr": "akşam", "exDe": "Heute Abend gehen wir ins Kino.", "exTr": "Bu akşam sinemaya gidiyoruz."}, {"word": "WOCHE", "type": "İsim (die)", "isVerb": false, "tr": "hafta", "exDe": "Nächste Woche habe ich endlich Urlaub.", "exTr": "Gelecek hafta sonunda tatilim var."}, {"word": "MONAT", "type": "İsim (der)", "isVerb": false, "tr": "ay", "exDe": "Ein Monat hat meistens dreißig Tage.", "exTr": "Bir ay genellikle otuz gün sürer."}, {"word": "BERUF", "type": "İsim (der)", "isVerb": false, "tr": "meslek", "exDe": "Was sind Sie von Beruf?", "exTr": "Mesleğiniz nedir?"}, {"word": "FIRMA", "type": "İsim (die)", "isVerb": false, "tr": "şirket, firma", "exDe": "Er arbeitet bei einer großen Firma.", "exTr": "Büyük bir şirkette çalışıyor."}, {"word": "KLEIN", "type": "Sıfat", "isVerb": false, "tr": "küçük", "exDe": "Die Wohnung ist klein, aber sehr gemütlich.", "exTr": "Daire küçük ama çok şirin."}, {"word": "STARK", "type": "Sıfat", "isVerb": false, "tr": "güçlü, sert", "exDe": "Dieser Kaffee ist mir ein bisschen zu stark.", "exTr": "Bu kahve bana biraz fazla sert."}, {"word": "TEUER", "type": "Sıfat", "isVerb": false, "tr": "pahalı", "exDe": "Die Schuhe sind leider zu teuer.", "exTr": "Ayakkabılar maalesef çok pahalı."}, {"word": "LEISE", "type": "Sıfat", "isVerb": false, "tr": "sessiz, alçak sesli", "exDe": "Sei bitte leise, das Baby schläft.", "exTr": "Lütfen sessiz ol, bebek uyuyor."}, {"word": "HEUTE", "type": "Zarf", "isVerb": false, "tr": "bugün", "exDe": "Heute lerne ich fünf neue Wörter.", "exTr": "Bugün beş yeni kelime öğreniyorum."}, {"word": "JETZT", "type": "Zarf", "isVerb": false, "tr": "şimdi", "exDe": "Ich muss jetzt leider losgehen.", "exTr": "Maalesef şimdi çıkmam gerekiyor."}, {"word": "IMMER", "type": "Zarf", "isVerb": false, "tr": "her zaman, daima", "exDe": "Sie kommt immer pünktlich zum Unterricht.", "exTr": "Derse her zaman vaktinde gelir."}, {"word": "UNTEN", "type": "Zarf", "isVerb": false, "tr": "aşağıda", "exDe": "Dein Fahrrad steht unten vor der Tür.", "exTr": "Bisikletin aşağıda kapının önünde."}, {"word": "SCHÖN", "type": "Sıfat", "isVerb": false, "tr": "güzel, hoş", "exDe": "Wir hatten gestern einen sehr schönen Tag.", "exTr": "Dün çok güzel bir gün geçirdik."}, {"word": "BLOND", "type": "Sıfat", "isVerb": false, "tr": "sarışın", "exDe": "Meine Schwester hat blonde Haare.", "exTr": "Kız kardeşimin sarı saçları var."}, {"word": "BREIT", "type": "Sıfat", "isVerb": false, "tr": "geniş", "exDe": "Die Straße ist hier sehr breit.", "exTr": "Cadde burada çok geniş."}, {"word": "GLATT", "type": "Sıfat", "isVerb": false, "tr": "kaygan, düz", "exDe": "Vorsicht, im Winter ist der Weg oft glatt!", "exTr": "Dikkat, kışın yol sık sık kaygan olur!"}, {"word": "KRAFT", "type": "İsim (die)", "isVerb": false, "tr": "güç, kuvvet", "exDe": "Nach der Pause habe ich wieder Kraft.", "exTr": "Moladan sonra tekrar gücüm var."}, {"word": "VOGEL", "type": "İsim (der)", "isVerb": false, "tr": "kuş", "exDe": "Ein kleiner Vogel singt auf dem Baum.", "exTr": "Küçük bir kuş ağacın üstünde şarkı söylüyor."}, {"word": "KATZE", "type": "İsim (die)", "isVerb": false, "tr": "kedi", "exDe": "Unsere Katze schläft den ganzen Nachmittag.", "exTr": "Kedimiz bütün öğleden sonra uyuyor."}, {"word": "PFERD", "type": "İsim (das)", "isVerb": false, "tr": "at", "exDe": "Das Pferd läuft schnell über die Wiese.", "exTr": "At çayırda hızlıca koşuyor."}, {"word": "FISCH", "type": "İsim (der)", "isVerb": false, "tr": "balık", "exDe": "Freitags essen wir oft Fisch mit Reis.", "exTr": "Cumaları sık sık pilavlı balık yeriz."}, {"word": "MILCH", "type": "İsim (die)", "isVerb": false, "tr": "süt", "exDe": "Möchtest du deinen Kaffee mit Milch?", "exTr": "Kahveni sütlü mü istersin?"}, {"word": "HONIG", "type": "İsim (der)", "isVerb": false, "tr": "bal", "exDe": "Zum Tee nehme ich einen Löffel Honig.", "exTr": "Çaya bir kaşık bal alırım."}, {"word": "SALAT", "type": "İsim (der)", "isVerb": false, "tr": "salata", "exDe": "Ich bestelle einen großen Salat ohne Zwiebeln.", "exTr": "Soğansız büyük bir salata sipariş ediyorum."}, {"word": "SUPPE", "type": "İsim (die)", "isVerb": false, "tr": "çorba", "exDe": "Die warme Suppe schmeckt heute besonders gut.", "exTr": "Sıcak çorba bugün özellikle çok güzel."}, {"word": "NUDEL", "type": "İsim (die)", "isVerb": false, "tr": "makarna, erişte", "exDe": "Die Kinder essen am liebsten Nudeln.", "exTr": "Çocuklar en çok makarna yemeyi sever."}, {"word": "PIZZA", "type": "İsim (die)", "isVerb": false, "tr": "pizza", "exDe": "Am Freitagabend backen wir selbst Pizza.", "exTr": "Cuma akşamı kendimiz pizza pişiriyoruz."}, {"word": "JACKE", "type": "İsim (die)", "isVerb": false, "tr": "ceket, mont", "exDe": "Es ist kalt, zieh deine warme Jacke an!", "exTr": "Hava soğuk, sıcak ceketini giy!"}, {"word": "MÜTZE", "type": "İsim (die)", "isVerb": false, "tr": "bere, şapka", "exDe": "Im Winter trage ich immer eine Mütze.", "exTr": "Kışın her zaman bere takarım."}, {"word": "KREIS", "type": "İsim (der)", "isVerb": false, "tr": "daire, çember", "exDe": "Bitte setzt euch in einen Kreis.", "exTr": "Lütfen bir daire şeklinde oturun."}, {"word": "PLATZ", "type": "İsim (der)", "isVerb": false, "tr": "yer, meydan", "exDe": "Ist dieser Platz noch frei?", "exTr": "Bu yer hâlâ boş mu?"}, {"word": "PUNKT", "type": "İsim (der)", "isVerb": false, "tr": "nokta, puan", "exDe": "Ich komme Punkt acht Uhr.", "exTr": "Tam saat sekizde geliyorum."}, {"word": "GRUND", "type": "İsim (der)", "isVerb": false, "tr": "sebep, neden", "exDe": "Das ist ein guter Grund zum Feiern.", "exTr": "Bu kutlamak için iyi bir sebep."}, {"word": "PAUSE", "type": "İsim (die)", "isVerb": false, "tr": "mola, teneffüs", "exDe": "Um elf Uhr machen wir eine kurze Pause.", "exTr": "Saat on birde kısa bir mola veriyoruz."}, {"word": "STOFF", "type": "İsim (der)", "isVerb": false, "tr": "kumaş, konu/madde", "exDe": "Wir haben heute viel Stoff wiederholt.", "exTr": "Bugün çok fazla konu tekrar ettik."}, {"word": "STERN", "type": "İsim (der)", "isVerb": false, "tr": "yıldız", "exDe": "Heute Nacht sieht man viele Sterne.", "exTr": "Bu gece çok sayıda yıldız görünüyor."}, {"word": "WÄNDE", "type": "İsim (çoğul, die)", "isVerb": false, "tr": "duvarlar", "exDe": "Die Wände im Zimmer sind weiß gestrichen.", "exTr": "Odadaki duvarlar beyaza boyanmış."}, {"word": "KÜCHE", "type": "İsim (die)", "isVerb": false, "tr": "mutfak", "exDe": "Wir sitzen gern zusammen in der Küche.", "exTr": "Mutfakta birlikte oturmayı severiz."}, {"word": "BLICK", "type": "İsim (der)", "isVerb": false, "tr": "bakış, manzara", "exDe": "Vom Balkon hat man einen tollen Blick.", "exTr": "Balkondan harika bir manzara var."}, {"word": "STÜCK", "type": "İsim (das)", "isVerb": false, "tr": "parça, dilim", "exDe": "Ich hätte gern ein Stück Kuchen.", "exTr": "Bir dilim pasta rica ediyorum."}, {"word": "FROHE", "type": "Sıfat", "isVerb": false, "tr": "mutlu, neşeli", "exDe": "Ich wünsche dir frohe Feiertage!", "exTr": "Sana mutlu bayramlar dilerim!"}, {"word": "WEICH", "type": "Sıfat", "isVerb": false, "tr": "yumuşak", "exDe": "Das neue Kissen ist wunderbar weich.", "exTr": "Yeni yastık harika derecede yumuşak."}, {"word": "BLASS", "type": "Sıfat", "isVerb": false, "tr": "solgun, soluk", "exDe": "Du siehst heute ein wenig blass aus.", "exTr": "Bugün biraz solgun görünüyorsun."}, {"word": "DICHT", "type": "Sıfat", "isVerb": false, "tr": "yoğun, sık", "exDe": "Der Nebel ist heute Morgen sehr dicht.", "exTr": "Bu sabah sis çok yoğun."},
+{"word": "ANGST", "type": "İsim (die)", "isVerb": false, "tr": "korku", "exDe": "Ich habe keine Angst vor dem Test.", "exTr": "Sınavdan korkmuyorum."}, {"word": "BIRNE", "type": "İsim (die)", "isVerb": false, "tr": "armut", "exDe": "Diese Birne ist sehr süß.", "exTr": "Bu armut çok tatlı."}, {"word": "DANKT", "type": "Fiil (danken)", "isVerb": true, "tr": "teşekkür etmek", "conj": {"ich": "danke", "du": "dankst", "er/sie/es": "dankt", "wir": "danken", "ihr": "dankt", "sie/Sie": "danken"}, "perfekt": "hat gedankt", "exDe": "Sie dankt mir für die Hilfe.", "exTr": "Yardımım için bana teşekkür ediyor."}, {"word": "DENKT", "type": "Fiil (denken)", "isVerb": true, "tr": "düşünmek", "conj": {"ich": "denke", "du": "denkst", "er/sie/es": "denkt", "wir": "denken", "ihr": "denkt", "sie/Sie": "denken"}, "perfekt": "hat gedacht", "exDe": "Er denkt an den Urlaub.", "exTr": "Tatili düşünüyor."}, {"word": "DURST", "type": "İsim (der)", "isVerb": false, "tr": "susuzluk", "exDe": "Nach dem Sport habe ich großen Durst.", "exTr": "Spordan sonra çok susadım."}, {"word": "ERNST", "type": "Sıfat", "isVerb": false, "tr": "ciddi", "exDe": "Das ist eine ernste Frage.", "exTr": "Bu ciddi bir soru."}, {"word": "FARBE", "type": "İsim (die)", "isVerb": false, "tr": "renk", "exDe": "Blau ist meine Lieblingsfarbe.", "exTr": "Mavi en sevdiğim renk."}, {"word": "FEUER", "type": "İsim (das)", "isVerb": false, "tr": "ateş", "exDe": "Im Winter machen wir ein Feuer.", "exTr": "Kışın ateş yakarız."}, {"word": "FRAGE", "type": "İsim (die)", "isVerb": false, "tr": "soru", "exDe": "Ich habe eine kurze Frage.", "exTr": "Kısa bir sorum var."}, {"word": "GABEL", "type": "İsim (die)", "isVerb": false, "tr": "çatal", "exDe": "Gib mir bitte eine Gabel.", "exTr": "Bana bir çatal ver lütfen."}, {"word": "HALLE", "type": "İsim (die)", "isVerb": false, "tr": "salon, hol", "exDe": "Wir treffen uns in der Halle.", "exTr": "Salonda buluşuyoruz."}, {"word": "KARTE", "type": "İsim (die)", "isVerb": false, "tr": "kart, bilet, harita", "exDe": "Kann ich mit Karte zahlen?", "exTr": "Kartla ödeyebilir miyim?"}, {"word": "KLEID", "type": "İsim (das)", "isVerb": false, "tr": "elbise", "exDe": "Dieses Kleid passt dir gut.", "exTr": "Bu elbise sana çok yakışıyor."}, {"word": "LEUTE", "type": "İsim (die, çoğul)", "isVerb": false, "tr": "insanlar", "exDe": "Viele Leute kommen zur Party.", "exTr": "Partiye çok insan geliyor."}, {"word": "ONKEL", "type": "İsim (der)", "isVerb": false, "tr": "amca, dayı", "exDe": "Mein Onkel wohnt in Köln.", "exTr": "Amcam Köln’de yaşıyor."}, {"word": "REISE", "type": "İsim (die)", "isVerb": false, "tr": "seyahat, yolculuk", "exDe": "Gute Reise und viel Spaß!", "exTr": "İyi yolculuklar ve iyi eğlenceler!"}, {"word": "TANTE", "type": "İsim (die)", "isVerb": false, "tr": "teyze, hala", "exDe": "Meine Tante backt tollen Kuchen.", "exTr": "Teyzem harika kek yapar."}
+];
 
 let _wdTimer = null;
 
@@ -12845,20 +13195,35 @@ function getWordleValidSet() {
   return s;
 }
 
+const _wdOnlineCheckCache = new Map();
+
 async function _wdIsValidGermanWordOnline(upperGuess) {
-  const lower = upperGuess.replace(/ẞ/g, 'ß').toLowerCase();
+  const lower = String(upperGuess || '').trim().replace(/ẞ/g, 'ß').toLowerCase();
+  if (!lower) return false;
+  if (_wdOnlineCheckCache.has(lower)) return _wdOnlineCheckCache.get(lower);
   const cap = lower.charAt(0).toUpperCase() + lower.slice(1);
-  // Wiktionary Almanca API: hem küçük (fiil/sıfat) hem büyük (isim) halini kontrol et
-  const url = `https://de.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(lower + '|' + cap)}&format=json&origin=*`;
+  // Wiktionary Almanca API: SADECE {{Sprache|Deutsch}} etiketi taşıyan gerçek Almanca maddeleri kabul et
+  // (İngilizce, Fransızca, Türkçe vb. kelimelerin de.wiktionary.org sayfalarını reddeder!)
+  const titles = (lower === cap) ? lower : (lower + '|' + cap);
+  const url = `https://de.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=revisions&rvprop=content&rvslots=main&formatversion=2&format=json&origin=*`;
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
   try {
     const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
     if (timer) clearTimeout(timer);
     if (!res.ok) return false;
     const data = await res.json();
-    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-    return pages.some(p => p && p.pageid && Number(p.pageid) > 0);
+    const pages = data && data.query && Array.isArray(data.query.pages) ? data.query.pages : [];
+    const ok = pages.some(p => {
+      if (!p || p.missing || !p.pageid || Number(p.pageid) <= 0) return false;
+      const rev = Array.isArray(p.revisions) && p.revisions[0];
+      const content = (rev && rev.slots && rev.slots.main && rev.slots.main.content) || (rev && rev.content) || '';
+      if (!content || typeof content !== 'string') return false;
+      return /\{\{\s*Sprache\s*\|\s*Deutsch\s*\}\}/i.test(content)
+          || /\{\{\s*Wortart\s*\|[^|}]+\|\s*Deutsch\s*\}\}/i.test(content);
+    });
+    _wdOnlineCheckCache.set(lower, ok);
+    return ok;
   } catch (e) {
     if (timer) clearTimeout(timer);
     return false;
@@ -14910,6 +15275,228 @@ showView = function(viewName) {
 };
 
 setTimeout(updateHomeMoreGameBadges, 200);
+
+
+
+/* =========================================================
+   ZORUNLU GİRİŞ EKRANI & ŞİFRE DEĞİŞTİRME
+   ========================================================= */
+function _setGateMsg(text, tone) {
+  const el = document.getElementById('gate-auth-msg');
+  if (!el) return;
+  if (!text) { el.classList.add('hidden'); return; }
+  el.textContent = text;
+  el.className = 'text-[11px] font-bold rounded-xl px-3 py-2 border ' + (
+    tone === 'ok' ? 'bg-[#122E1E] border-[#1F5C38] text-emerald-300' :
+    tone === 'err' ? 'bg-[#2B1416] border-[#5B272D] text-red-300' :
+    'bg-[#0E2336] border-[#1E476E] text-sky-300'
+  );
+  el.classList.remove('hidden');
+}
+
+function _setPwChangeMsg(text, tone) {
+  const el = document.getElementById('pw-change-msg');
+  if (!el) return;
+  if (!text) { el.classList.add('hidden'); return; }
+  el.textContent = text;
+  el.className = 'text-[10px] font-bold rounded-xl px-2.5 py-1.5 border ' + (
+    tone === 'ok' ? 'bg-[#122E1E] border-[#1F5C38] text-emerald-300' :
+    tone === 'err' ? 'bg-[#2B1416] border-[#5B272D] text-red-300' :
+    'bg-[#0E2336] border-[#1E476E] text-sky-300'
+  );
+  el.classList.remove('hidden');
+}
+
+function toggleGatePwVisibility() {
+  const inp = document.getElementById('gate-password-input');
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function toggleChangePwForm() {
+  const form = document.getElementById('pw-change-form');
+  const arrow = document.getElementById('pw-change-arrow');
+  if (!form) return;
+  const open = form.classList.contains('hidden');
+  form.classList.toggle('hidden', !open);
+  if (arrow) arrow.textContent = open ? '▴' : '▾';
+  if (!open) _setPwChangeMsg('', '');
+}
+
+function syncAuthGate() {
+  const gate = document.getElementById('auth-gate-overlay');
+  if (!gate) return;
+  const loggedIn = !!(typeof activeUsername !== 'undefined' && activeUsername);
+  gate.classList.toggle('hidden', loggedIn);
+  try {
+    document.body.style.overflow = loggedIn ? '' : 'hidden';
+  } catch (e) {}
+  if (!loggedIn) {
+    setTimeout(() => {
+      const u = document.getElementById('gate-username-input');
+      if (u && !u.value) u.focus();
+    }, 120);
+  }
+}
+
+// setAccountAuthMsg mesajlarını giriş ekranına da aynala
+if (typeof setAccountAuthMsg === 'function') {
+  const _origSetAccMsgGate = setAccountAuthMsg;
+  setAccountAuthMsg = function(text, tone) {
+    _origSetAccMsgGate(text, tone);
+    const gate = document.getElementById('auth-gate-overlay');
+    if (gate && !gate.classList.contains('hidden')) {
+      _setGateMsg(text, tone);
+    }
+  };
+}
+
+async function gateSubmitLogin() {
+  const gUser = document.getElementById('gate-username-input');
+  const gPass = document.getElementById('gate-password-input');
+  const uInp = document.getElementById('account-username-input');
+  const pInp = document.getElementById('account-password-input');
+  const btn = document.getElementById('gate-submit-btn');
+
+  if (uInp && gUser) uInp.value = gUser.value;
+  if (pInp && gPass) pInp.value = gPass.value;
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Kontrol ediliyor...'; }
+  try {
+    await loginAccount();
+    if (activeUsername) {
+      if (gPass) gPass.value = '';
+      syncAuthGate();
+      if (typeof pollVsRooms === 'function') pollVsRooms();
+      if (typeof pollMiniGameRooms === 'function') pollMiniGameRooms();
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Giriş Yap / Kayıt Ol'; }
+  }
+}
+
+// loginAccount ve logoutAccount sonrası kapı ekranını senkron tut
+const _origLoginGateHook = loginAccount;
+loginAccount = async function() {
+  const res = await _origLoginGateHook();
+  syncAuthGate();
+  return res;
+};
+
+const _origLogoutGateHook = logoutAccount;
+logoutAccount = function() {
+  _origLogoutGateHook();
+  if (typeof closeAccountModal === 'function') closeAccountModal();
+  const pwForm = document.getElementById('pw-change-form');
+  if (pwForm) pwForm.classList.add('hidden');
+  const arrow = document.getElementById('pw-change-arrow');
+  if (arrow) arrow.textContent = '▾';
+  _setGateMsg('', '');
+  syncAuthGate();
+};
+
+// Hesap içi "Şifremi Değiştir" (yerel + Firebase senkron)
+async function changeAccountPassword() {
+  const u = (typeof activeUsername !== 'undefined') ? normalizeAccountName(activeUsername) : '';
+  if (!u) {
+    _setPwChangeMsg('Önce bir hesaba giriş yapmalısın.', 'err');
+    return;
+  }
+  const curInp = document.getElementById('pw-change-current');
+  const newInp = document.getElementById('pw-change-new');
+  const confInp = document.getElementById('pw-change-confirm');
+  const btn = document.getElementById('pw-change-btn');
+
+  const curPw = String(curInp ? curInp.value : '');
+  const newPw = String(newInp ? newInp.value : '');
+  const confPw = String(confInp ? confInp.value : '');
+
+  if (curPw.length < 4) {
+    _setPwChangeMsg('Mevcut şifreni gir.', 'err');
+    return;
+  }
+  if (newPw.length < 4) {
+    _setPwChangeMsg('Yeni şifre en az 4 karakter olmalı.', 'err');
+    return;
+  }
+  if (newPw !== confPw) {
+    _setPwChangeMsg('Yeni şifreler birbiriyle eşleşmiyor.', 'err');
+    return;
+  }
+  if (newPw === curPw) {
+    _setPwChangeMsg('Yeni şifre mevcut şifrenle aynı olamaz.', 'err');
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Güncelleniyor...'; }
+  _setPwChangeMsg('Mevcut şifre doğrulanıyor...', 'info');
+
+  try {
+    const curHash = await hashAccountPassword(u, curPw);
+    const newHash = await hashAccountPassword(u, newPw);
+    const base = getFirebaseDbUrl();
+
+    // Önce Firebase'deki güncel şifre hash'ini kontrol et (varsa)
+    let storedHash = safeStorageGet(AUTH_HASH_PREFIX + u) || '';
+    if (base) {
+      try {
+        const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(u)}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && typeof remote === 'object' && remote.passwordHash) {
+            storedHash = remote.passwordHash;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (storedHash && storedHash !== curHash) {
+      _setPwChangeMsg('Mevcut şifre hatalı!', 'err');
+      return;
+    }
+
+    // 1) Yerel şifre hash'ini ve snapshot'ı güncelle
+    safeStorageSet(AUTH_HASH_PREFIX + u, newHash);
+    try {
+      const rawSnap = safeStorageGet(ACCOUNT_PREFIX + u);
+      const snap = rawSnap ? JSON.parse(rawSnap) : buildAccountSnapshot();
+      snap.passwordHash = newHash;
+      snap.updatedAt = Date.now();
+      safeStorageSet(ACCOUNT_PREFIX + u, JSON.stringify(snap));
+    } catch (e) {}
+
+    // 2) Firebase'de şifre hash'ini anında güncelle
+    if (base) {
+      const patchRes = await fetch(`${base}/deutschlab_users/${encodeURIComponent(u)}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passwordHash: newHash, updatedAt: Date.now() })
+      });
+      if (!patchRes.ok) {
+        _setPwChangeMsg('Yerelde güncellendi ama buluta yazılamadı. İnternetini kontrol et.', 'err');
+        return;
+      }
+    }
+
+    if (curInp) curInp.value = '';
+    if (newInp) newInp.value = '';
+    if (confInp) confInp.value = '';
+    _setPwChangeMsg('Şifren değiştirildi! Sonraki girişlerde yeni şifreni kullan.', 'ok');
+    if (typeof showToast === 'function') showToast('🔑 Şifren başarıyla güncellendi!');
+  } catch (e) {
+    _setPwChangeMsg('Bir hata oluştu. Tekrar dene.', 'err');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Şifreyi Güncelle'; }
+  }
+}
+
+// İlk yüklemede hesapsız girişi hemen engelle
+syncAuthGate();
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', () => setTimeout(syncAuthGate, 30));
+} else {
+  setTimeout(syncAuthGate, 30);
+}
 
 </script>
 
