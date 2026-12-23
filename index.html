@@ -1955,9 +1955,9 @@ Ana Sayfa
   <div class="bn-grid">
     <button type="button" class="bn-btn bn-active" data-bnav="home" onclick="navGo('home')"><span class="bn-ico">🏠</span><span>Ana</span></button>
     <button type="button" class="bn-btn" data-bnav="practice" onclick="navGo('practice')"><span class="bn-ico">🎯</span><span>Pratik</span></button>
-    <button type="button" class="bn-btn" data-bnav="media" onclick="navGo('media')"><span class="bn-ico">📚</span><span>Oku/Dinle</span></button>
     <button type="button" class="bn-btn" data-bnav="exam" onclick="navGo('exam')"><span class="bn-ico">🎓</span><span>Sınav</span></button>
-    <button type="button" class="bn-btn" data-bnav="track" onclick="navGo('track')"><span class="bn-ico">📊</span><span>Takip</span></button>
+    <button type="button" class="bn-btn" data-bnav="review" onclick="navGo('review')"><span class="bn-ico">🔁</span><span>Tekrar</span></button>
+    <button type="button" class="bn-btn" data-bnav="games" onclick="navGo('games')"><span class="bn-ico">🎮</span><span>Oyun</span></button>
   </div>
 </nav>
 
@@ -8566,12 +8566,14 @@ function syncBottomNav(viewName) {
   let activeKey = 'home';
   if (viewName === 'home') {
     activeKey = activeHomeTab || 'home';
-  } else if (['stories', 'listening', 'srs'].includes(viewName)) {
-    activeKey = 'media';
-  } else if (['goethe', 'notes', 'redemittel'].includes(viewName)) {
+  } else if (['wordle'].includes(viewName)) {
+    activeKey = 'games';
+  } else if (['stories', 'listening', 'words', 'roleplay', 'vs'].includes(viewName)) {
+    activeKey = 'practice';
+  } else if (['goethe', 'mock-exam'].includes(viewName)) {
     activeKey = 'exam';
-  } else if (['mistakes', 'stats', 'words'].includes(viewName)) {
-    activeKey = 'track';
+  } else if (['notes', 'srs', 'redemittel', 'stats', 'mistakes'].includes(viewName)) {
+    activeKey = 'review';
   }
   document.querySelectorAll('#bottom-nav .bn-btn').forEach(btn => {
     btn.classList.toggle('bn-active', btn.getAttribute('data-bnav') === activeKey);
@@ -8588,7 +8590,7 @@ function navGo(target) {
   }
   showView('home');
   setHomeTab(target);
-  const seg = document.querySelector('.home-seg');
+  const seg = document.querySelector('.home-seg-3') || document.querySelector('.home-seg');
   if (seg) {
     const y = seg.getBoundingClientRect().top + window.scrollY - 76;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -12032,6 +12034,188 @@ function renderWordleView() {
   updateHomeWordleBadge();
 }
 
+let _wdChecking = false;
+let _wdValidSetCache = null;
+
+function _wdShakeActiveRow() {
+  const row = document.querySelector('#wd-grid .wd-active-row');
+  if (row) {
+    row.classList.remove('wd-shake');
+    void row.offsetWidth;
+    row.classList.add('wd-shake');
+  }
+}
+
+function _wdAddTokensToSet(set, text) {
+  if (!text) return;
+  const toks = String(text).match(/[A-Za-zÄÖÜäöüßẞ]+/g);
+  if (!toks) return;
+  toks.forEach(tok => {
+    if (Array.from(tok).length !== 5) return;
+    const up = _wdUpperDe(tok);
+    if (Array.from(up).length === 5) set.add(up);
+  });
+}
+
+function getWordleValidSet() {
+  if (_wdValidSetCache) return _wdValidSetCache;
+  const s = new Set();
+  // 1) Günlük Wordle kelime havuzu
+  WORDLE_DE_WORDS.forEach(x => { if (x && x.word) s.add(_wdUpperDe(x.word)); });
+  // 2) Sitedeki tüm Almanca kelime, cümle ve hikâye kelimelerinden 5 harfli olanlar
+  try {
+    if (typeof DEFAULT_WORDS !== 'undefined' && Array.isArray(DEFAULT_WORDS)) {
+      DEFAULT_WORDS.forEach(w => {
+        if (!w) return;
+        _wdAddTokensToSet(s, w.de);
+        _wdAddTokensToSet(s, w.plural);
+        _wdAddTokensToSet(s, w.exampleDe);
+      });
+    }
+    if (typeof words !== 'undefined' && Array.isArray(words)) {
+      words.forEach(w => {
+        if (!w) return;
+        _wdAddTokensToSet(s, w.de);
+        _wdAddTokensToSet(s, w.exampleDe);
+      });
+    }
+    if (typeof A2_STORIES !== 'undefined' && Array.isArray(A2_STORIES)) {
+      A2_STORIES.forEach(st => {
+        if (!st || !Array.isArray(st.sentences)) return;
+        st.sentences.forEach(sn => _wdAddTokensToSet(s, sn && sn.de));
+      });
+    }
+    if (typeof BUILD_EXERCISES !== 'undefined' && Array.isArray(BUILD_EXERCISES)) {
+      BUILD_EXERCISES.forEach(ex => {
+        if (!ex) return;
+        _wdAddTokensToSet(s, ex.answer);
+        if (Array.isArray(ex.tokens)) ex.tokens.forEach(t => _wdAddTokensToSet(s, t && t.base));
+      });
+    }
+  } catch (e) {}
+
+  // 3) Yaygın ek 5 harfli Almanca kelimeler (günlük kelimeler & çekimler)
+  const extra = [
+    'ABEND','ALLES','ALLEM','ALLEN','ALLER','ALTER','ANFANG','ANGST','APFEL','ARBEI','ATMEN','AUGEN',
+    'BADEN','BAUEN','BÄREN','BEVOR','BIENE','BIRNE','BITTE','BLASS','BLATT','BLICK','BLOND','BLUME',
+    'BOHNE','BRAUN','BRAVO','BREIT','BRIEF','DACH','DABEI','DAFÜR','DAHER','DAMIT','DANKE',
+    'DARAN','DARIN','DARUM','DAVON','DEINE','DENEN','DEREN','DICHT','DIESE','DRAUF','DURCH',
+    'EBENE','EIGEN','EINEM','EINEN','EINER','EINES','ELTER','ENDET','ENGEL','ENTEN','ERSTE','ESSEN',
+    'ETWAS','FAHRT','FARBE','FEIER','FEIND','FERNE','FEUER','FIRMA','FISCH','FLEIS','FLUSS',
+    'FRAGE','FRAUEN','FRECH','FREIE','FROHE','FRUCH','FUCHS','FÜSSE','GABEL','GANZE','GARDE','GAST',
+    'GEBEN','GEGEN','GEHEN','GEIST','GENAU','GERNE','GLATT','GLEIS','GLÜCK','GRÖSE','GROSS','GRUND',
+    'GURKE','HABEN','HAFEN','HALBE','HALLE','HALLO','HANDY','HÄNDE','HAARE','HAUSE','HEBEN','HEISS',
+    'HELLE','HERBE','HERRN','HEUTE','HILFE','HITZE','HONIG','HÖREN','HOTEL','HUMOR','HUNDE',
+    'IMMER','INSEL','JACKE','JAGEN','JAHRE','JEDER','JEDEM','JEDEN','JEDES','JETZT','JUGEND','JUNGE',
+    'KÄFER','KAMPF','KARTE','KASSE','KATZE','KAUFT','KEINE','KEINS','KLEID','KLEIN',
+    'KLUGE','KNOPF','KÖRPR','KRAFT','KRANK','KREIS','KRIEG','KÜCHE','KUGEL','KÜHLE','KULIS',
+    'KUNDE','KUNST','KURSE','KURZE','KÜSTE','LACHN','LADEN','LAMPE','LANGE','LAUNE','LAUTE',
+    'LEBEN','LEERE','LEGEN','LEHRN','LEISE','LESEN','LEUTE','LICHT','LIEBE','LIEGT','LINKS','LISTE',
+    'LOBEN','LOKAL','LÖSEN','LÖWEN','LÜGEN','MACHE','MACHT','MAGEN','MALEN','MANCH','MARKE','MARKT',
+    'MASSE','MEINE','MENGE','MESSN','MIETE','MILCH','MITTE','MÖBEL','MÖGEN','MONAT','MORGN','MOTOR',
+    'MÜDEN','MUSIK','MÜTZE','NACHT','NÄHEN','NÄHER','NAMEN','NATUR','NEBEL','NEBEN','NETTE',
+    'NICHT','NUDEL','OFFEN','OHREN','ONKEL','ORDEN','OSTEN','PAKET','PAPIER','PARTY','PAUSE',
+    'PFERD','PFUND','PIZZA','PLANE','PLATZ','PREIS','PRIMA','PROBE','PUNKT','PUPPE','RACHE',
+    'RASCH','RATEN','RAUCH','RECHT','REDEN','REGAL','REGEL','REGEN','REICH','REIHE','REISE',
+    'RENNE','RESTE','RIND','RINGE','RITTE','ROLLE','ROSEN','RUDER','RUFEN','RUHIG','RUNDE',
+    'SACHE','SAGEN','SALAT','SALZE','SANFT','SAUER','SCHAF','SCHAR','SCHAU','SCHEN','SCHICK','SCHLAF',
+    'SCHUH','SCHÖN','SEELE','SEHEN','SEHR','SEIFE','SEINE','SEITE','SELBE','SENDE','SENF',
+    'SICHT','SIEHE','SILBE','SINGE','SINNE','SITZE','SOHN','SOLCH','SOMIT','SONNE','SONST','SORGE',
+    'SPASS','SPÄTE','SPIEL','SPORT','STADT','STAHL','STALL','STAMM','STAND','STARK','START','STERN',
+    'STETS','STICH','STIFT','STILL','STIM','STIRN','STOCK','STOFF','STOLZ','STROM','STUBE','STÜCK',
+    'STUFE','STUHL','STURM','SUCHE','SUMME','SUPER','SUPPE','SÜSSE','TAFEL','TAGEN','TANKE','TANTE',
+    'TANZE','TASSE','TAUBE','TAUSN','TEICH','TEILE','TEUER','TEXTE','TIEFE','TIERE','TISCH','TITEL',
+    'TORTE','TRAUM','TREFF','TRENN','TREUE','TRINK','TROST','TUCH','ÜBUNG','UHREN',
+    'UMWEG','UMZUG','UNSER','UNTEN','UNTER','URLAU','VATER','VIELE','VOGEL','VOLLE','VORAN',
+    'VORNE','WACHE','WAGEN','WAHRE','WÄNDE','WAREN','WARME','WARTE','WARUM','WASSN',
+    'WEGEN','WEICH','WEISE','WEISS','WELLE','WELCH','WERDE','WERFE','WERTE','WESEN','WESTE','WIESE',
+    'WILDE','WINDE','WINKT','WIRKT','WISSE','WITZE','WOCHE','WOFÜR','WOHER','WOHIN','WOLKE',
+    'WOLLE','WOMIT','WORAN','WORTE','WOVON','WUNDE','WURST','ZAHLE','ZÄHNE','ZEIGE','ZEILE','ZELTE',
+    'ZIEGE','ZIEHT','ZITTE','ZORN','ZUCHT','ZÜGEL','ZUNGEN','ZUTAT','ZUVOR','ZWAR','ZWEIG','ZWÖLF'
+  ];
+  extra.forEach(w => {
+    const up = _wdUpperDe(w);
+    if (Array.from(up).length === 5 && /^[A-ZÄÖÜẞ]+$/.test(up)) s.add(up);
+  });
+
+  // Remove any accidental non-word placeholder entries
+  ['ARBEI','FLEIS','FRUCH','GRÖSE','KÖRPR','LACHN','LEHRN','MESSN','MORGN','SCHEN','STIM','TAUSN','URLAU','WASSN','ZITTE','ANFANG','FRAUEN','JUGEND','PAPIER','SCHICK','SCHLAF','ZUNGEN'].forEach(x => {
+    const up = _wdUpperDe(x);
+    if (Array.from(up).length !== 5 || ['ARBEI','FLEIS','FRUCH','GRÖSE','KÖRPR','LACHN','LEHRN','MESSN','MORGN','SCHEN','TAUSN','URLAU','WASSN','ZITTE'].includes(up)) {
+      s.delete(up);
+    }
+  });
+
+  _wdValidSetCache = s;
+  return s;
+}
+
+async function _wdIsValidGermanWordOnline(upperGuess) {
+  const lower = upperGuess.replace(/ẞ/g, 'ß').toLowerCase();
+  const cap = lower.charAt(0).toUpperCase() + lower.slice(1);
+  // Wiktionary Almanca API: hem küçük (fiil/sıfat) hem büyük (isim) halini kontrol et
+  const url = `https://de.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(lower + '|' + cap)}&format=json&origin=*`;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (timer) clearTimeout(timer);
+    if (!res.ok) return false;
+    const data = await res.json();
+    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+    return pages.some(p => p && p.pageid && Number(p.pageid) > 0);
+  } catch (e) {
+    if (timer) clearTimeout(timer);
+    return false;
+  }
+}
+
+async function _wdCheckAndSubmitGuess(guess) {
+  const validSet = getWordleValidSet();
+  if (!validSet.has(guess)) {
+    _wdChecking = true;
+    const okOnline = await _wdIsValidGermanWordOnline(guess);
+    _wdChecking = false;
+    if (!okOnline) {
+      _wdShakeActiveRow();
+      showToast('Geçerli bir Almanca kelime değil!');
+      return;
+    }
+    validSet.add(guess);
+  }
+
+  const { target, dayKey, item } = getDailyWordleEntry();
+  _wdState.guesses.push(guess);
+  _wdState.current = '';
+
+  if (guess === target) {
+    _wdState.status = 'won';
+    _wdState.stats.played = (_wdState.stats.played || 0) + 1;
+    _wdState.stats.won = (_wdState.stats.won || 0) + 1;
+    const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
+    const yKey = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, '0')}-${String(yDate.getDate()).padStart(2, '0')}`;
+    _wdState.stats.streak = (_wdState.stats.lastWinDay === yKey) ? ((_wdState.stats.streak || 0) + 1) : 1;
+    _wdState.stats.maxStreak = Math.max(_wdState.stats.maxStreak || 0, _wdState.stats.streak);
+    _wdState.stats.lastWinDay = dayKey;
+    const xpGain = Math.max(20, 55 - (_wdState.guesses.length * 5));
+    if (typeof stats !== 'undefined') {
+      stats.xp = (Number(stats.xp) || 0) + xpGain;
+      if (typeof saveStats === 'function') saveStats();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    }
+    showToast(`🎉 Doğru! +${xpGain} Puan • ${item.tr}`);
+    if (typeof loadLeaderboard === 'function') setTimeout(loadLeaderboard, 900);
+  } else if (_wdState.guesses.length >= 6) {
+    _wdState.status = 'lost';
+    _wdState.stats.played = (_wdState.stats.played || 0) + 1;
+    _wdState.stats.streak = 0;
+    showToast(`Bugünün kelimesi: ${item.word} (${item.tr})`);
+  }
+
+  saveWordleState();
+  renderWordleView();
+}
+
 function wordleKeyPress(key) {
   if (!_wdState || _wdState.dayKey !== _wdTodayKey()) _wdState = loadWordleState();
   if (_wdState.status !== 'playing') return;
@@ -12043,48 +12227,15 @@ function wordleKeyPress(key) {
   }
 
   if (key === 'ENTER') {
+    if (_wdChecking) return;
     const len = Array.from(_wdState.current).length;
     if (len < 5) {
-      const row = document.querySelector('#wd-grid .wd-active-row');
-      if (row) {
-        row.classList.remove('wd-shake');
-        void row.offsetWidth;
-        row.classList.add('wd-shake');
-      }
+      _wdShakeActiveRow();
       showToast('Lütfen 5 harfli bir kelime yaz.');
       return;
     }
-    const { target, dayKey, item } = getDailyWordleEntry();
     const guess = _wdUpperDe(_wdState.current);
-    _wdState.guesses.push(guess);
-    _wdState.current = '';
-
-    if (guess === target) {
-      _wdState.status = 'won';
-      _wdState.stats.played = (_wdState.stats.played || 0) + 1;
-      _wdState.stats.won = (_wdState.stats.won || 0) + 1;
-      const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
-      const yKey = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, '0')}-${String(yDate.getDate()).padStart(2, '0')}`;
-      _wdState.stats.streak = (_wdState.stats.lastWinDay === yKey) ? ((_wdState.stats.streak || 0) + 1) : 1;
-      _wdState.stats.maxStreak = Math.max(_wdState.stats.maxStreak || 0, _wdState.stats.streak);
-      _wdState.stats.lastWinDay = dayKey;
-      const xpGain = Math.max(20, 55 - (_wdState.guesses.length * 5));
-      if (typeof stats !== 'undefined') {
-        stats.xp = (Number(stats.xp) || 0) + xpGain;
-        if (typeof saveStats === 'function') saveStats();
-        if (typeof updateStatsUI === 'function') updateStatsUI();
-      }
-      showToast(`🎉 Doğru! +${xpGain} Puan • ${item.tr}`);
-      if (typeof loadLeaderboard === 'function') setTimeout(loadLeaderboard, 900);
-    } else if (_wdState.guesses.length >= 6) {
-      _wdState.status = 'lost';
-      _wdState.stats.played = (_wdState.stats.played || 0) + 1;
-      _wdState.stats.streak = 0;
-      showToast(`Bugünün kelimesi: ${item.word} (${item.tr})`);
-    }
-
-    saveWordleState();
-    renderWordleView();
+    _wdCheckAndSubmitGuess(guess);
     return;
   }
 
