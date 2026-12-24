@@ -14107,6 +14107,7 @@ async function wcSubmitWord() {
   if (userCount > wcState.best) {
     wcState.best = userCount;
     safeStorageSet(WC_BEST_KEY, String(wcState.best));
+    if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
   }
 
   inp.value = '';
@@ -14428,6 +14429,7 @@ function abFinish() {
   if (isNewBest) {
     abState.best = abState.score;
     safeStorageSet(AB_BEST_KEY, String(abState.best));
+    if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
   }
 
   const xp = Math.min(60, Math.round(abState.score / 10));
@@ -15285,6 +15287,7 @@ function bgFinishMatch() {
   if (bgState.myScore > bgState.best) {
     bgState.best = bgState.myScore;
     safeStorageSet(BG_BEST_KEY, String(bgState.best));
+    if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
   }
 
   document.getElementById('bg-sum-emoji').textContent = won ? '🏆' : (draw ? '🤝' : '🔥');
@@ -16284,6 +16287,326 @@ async function refreshAdminPanel() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAdminButtonVisibility);
   else syncAdminButtonVisibility();
   setTimeout(syncAdminButtonVisibility, 300);
+})();
+</script>
+
+
+<script>
+/* === BULUT SENKRONİZASYON GÜÇLENDİRME & OYUN REKORLARI EŞİTLEME === */
+(function(){
+  function _readIntKey(k) {
+    try { return Math.max(0, parseInt(localStorage.getItem(k) || '0', 10) || 0); } catch (e) { return 0; }
+  }
+  function _safeJsonObj(k) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      return (v && typeof v === 'object') ? v : null;
+    } catch (e) { return null; }
+  }
+
+  // 1) buildAccountSnapshot: tüm oyun rekorlarını ve Wordle durumunu dahil et
+  if (typeof buildAccountSnapshot === 'function') {
+    const _prevBuildSnap = buildAccountSnapshot;
+    buildAccountSnapshot = function() {
+      const snap = _prevBuildSnap();
+      snap.wcBest = _readIntKey('dl_wordchain_best_v1');
+      snap.abBest = _readIntKey('dl_artikelblitz_best_v1');
+      snap.bgBest = _readIntKey('dl_boggle_best_v1');
+      snap.wordleState = _safeJsonObj('deutschlab_wordle_v1');
+      snap.updatedAt = Date.now();
+      return snap;
+    };
+  }
+
+  // 2) mergeAccountSnapshots: XP, Seri, Goethe, Kelime Türetme, Artikel Blitz, Harf Avı ve Wordle asla geriye gitmez
+  if (typeof mergeAccountSnapshots === 'function') {
+    const _prevMergeSnap = mergeAccountSnapshots;
+    mergeAccountSnapshots = function(localSnap, remoteSnap) {
+      const merged = _prevMergeSnap(localSnap, remoteSnap);
+      const l = (localSnap && typeof localSnap === 'object') ? localSnap : {};
+      const r = (remoteSnap && typeof remoteSnap === 'object') ? remoteSnap : {};
+
+      merged.wcBest = Math.max(Number(l.wcBest || 0), Number(r.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
+      merged.abBest = Math.max(Number(l.abBest || 0), Number(r.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
+      merged.bgBest = Math.max(Number(l.bgBest || 0), Number(r.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
+
+      // Wordle birleştirme: daha yüksek played/won veya aynı gün için daha ileri tahmin sayısını koru
+      const lw = (l.wordleState && typeof l.wordleState === 'object') ? l.wordleState : null;
+      const rw = (r.wordleState && typeof r.wordleState === 'object') ? r.wordleState : null;
+      if (lw && rw) {
+        const lPlayed = Number((lw.stats && lw.stats.played) || 0);
+        const rPlayed = Number((rw.stats && rw.stats.played) || 0);
+        const lWon = Number((lw.stats && lw.stats.won) || 0);
+        const rWon = Number((rw.stats && rw.stats.won) || 0);
+        const lDay = String(lw.dayKey || '');
+        const rDay = String(rw.dayKey || '');
+        const baseW = (lDay > rDay) ? lw : ((rDay > lDay) ? rw : (((lw.guesses || []).length >= (rw.guesses || []).length) ? lw : rw));
+        merged.wordleState = {
+          ...baseW,
+          stats: {
+            ...(rw.stats || {}),
+            ...(lw.stats || {}),
+            played: Math.max(lPlayed, rPlayed),
+            won: Math.max(lWon, rWon),
+            streak: Math.max(Number((lw.stats && lw.stats.streak) || 0), Number((rw.stats && rw.stats.streak) || 0)),
+            maxStreak: Math.max(Number((lw.stats && lw.stats.maxStreak) || 0), Number((rw.stats && rw.stats.maxStreak) || 0))
+          }
+        };
+      } else {
+        merged.wordleState = lw || rw || null;
+      }
+
+      return merged;
+    };
+  }
+
+  // 3) applyAccountSnapshot: oyun rekorlarını ve rozetlerini geri yükle
+  if (typeof applyAccountSnapshot === 'function') {
+    const _prevApplySnap = applyAccountSnapshot;
+    applyAccountSnapshot = function(data) {
+      _prevApplySnap(data);
+      if (!data || typeof data !== 'object') return;
+      try {
+        if (Number(data.wcBest || 0) > 0) {
+          const val = Math.max(Number(data.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
+          localStorage.setItem('dl_wordchain_best_v1', String(val));
+          if (typeof wcState !== 'undefined' && wcState) wcState.best = val;
+          const b = document.getElementById('home-wordchain-badge');
+          if (b && val > 0) b.textContent = `Rekor: ${val}`;
+        }
+        if (Number(data.abBest || 0) > 0) {
+          const val = Math.max(Number(data.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
+          localStorage.setItem('dl_artikelblitz_best_v1', String(val));
+          if (typeof abState !== 'undefined' && abState) abState.best = val;
+          const b = document.getElementById('home-artikelblitz-badge');
+          if (b && val > 0) b.textContent = `Rekor: ${val}`;
+        }
+        if (Number(data.bgBest || 0) > 0) {
+          const val = Math.max(Number(data.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
+          localStorage.setItem('dl_boggle_best_v1', String(val));
+          if (typeof bgState !== 'undefined' && bgState) bgState.best = val;
+        }
+        if (data.wordleState && typeof data.wordleState === 'object') {
+          localStorage.setItem('deutschlab_wordle_v1', JSON.stringify(data.wordleState));
+          if (typeof _wdState !== 'undefined') _wdState = data.wordleState;
+        }
+      } catch (e) {}
+    };
+  }
+
+  // 4) saveStats, saveMistakes ve saveWordleState çağrıldığında bulut eşitlemeyi TETİKLE!
+  if (typeof saveStats === 'function') {
+    const _origSaveStatsSync = saveStats;
+    saveStats = function() {
+      _origSaveStatsSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
+    };
+  }
+
+  if (typeof saveMistakes === 'function') {
+    const _origSaveMistakesSync = saveMistakes;
+    saveMistakes = function() {
+      _origSaveMistakesSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
+    };
+  }
+
+  if (typeof saveWordleState === 'function') {
+    const _origSaveWordleSync = saveWordleState;
+    saveWordleState = function() {
+      _origSaveWordleSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
+    };
+  }
+
+  // 5) saveCurrentAccountSnapshot: _fbHasPulledOnce false ise değişikliği çöpe ATMAK yerine
+  //    güvenli birleştirme (pull -> merge -> push) çalıştır!
+  let _safeMergeRetryTimer = null;
+  if (typeof saveCurrentAccountSnapshot === 'function') {
+    const _prevSaveCur = saveCurrentAccountSnapshot;
+    saveCurrentAccountSnapshot = function() {
+      if (typeof _origSaveCurAcc === 'function') _origSaveCurAcc();
+      if (typeof activeUsername === 'undefined' || !activeUsername) return;
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      if (typeof getFirebaseDbUrl !== 'function' || !getFirebaseDbUrl()) return;
+
+      if (typeof _fbHasPulledOnce !== 'undefined' && !_fbHasPulledOnce) {
+        clearTimeout(_safeMergeRetryTimer);
+        _safeMergeRetryTimer = setTimeout(() => {
+          if (typeof fbPullUser === 'function' && activeUsername) {
+            fbPullUser(activeUsername, true);
+          }
+        }, 400);
+        return;
+      }
+
+      clearTimeout(_fbSyncTimer);
+      _fbSyncTimer = setTimeout(() => {
+        if (typeof fbPushUser === 'function') fbPushUser(activeUsername);
+      }, 300);
+    };
+  }
+
+  // 6) fbPullUser: localHasNewer kontrolüne mistakeTombs ve oyun rekorlarını ekle!
+  if (typeof fbPullUser === 'function') {
+    const _prevPullUser = fbPullUser;
+    fbPullUser = async function(user, pushAfterMerge) {
+      const ok = await _prevPullUser.apply(this, arguments);
+      if (!ok || !user || !getFirebaseDbUrl()) return ok;
+      // Güvenlik: ilk birleştirmeden sonra yerel rekorlar / çözülmüş yanlışlar buluttan daha yüksekse hemen yaz
+      try {
+        const res = await fetch(`${getFirebaseDbUrl()}/deutschlab_users/${encodeURIComponent(user)}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return ok;
+        const remoteData = await res.json();
+        const localSnap = buildAccountSnapshot();
+        const rStats = (remoteData && remoteData.stats && typeof remoteData.stats === 'object') ? remoteData.stats : {};
+        const lTombs = Object.keys((localSnap && localSnap.mistakeTombs) || {}).length;
+        const rTombs = Object.keys((remoteData && remoteData.mistakeTombs) || {}).length;
+        const needsPush =
+          !remoteData ||
+          Number(localSnap.stats.xp || 0) > Number(rStats.xp || 0) ||
+          Number(localSnap.stats.streak || 1) > Number(rStats.streak || 1) ||
+          Number(localSnap.wcBest || 0) > Number(remoteData.wcBest || 0) ||
+          Number(localSnap.abBest || 0) > Number(remoteData.abBest || 0) ||
+          Number(localSnap.bgBest || 0) > Number(remoteData.bgBest || 0) ||
+          Number(localSnap.bestGoetheScore || -1) > Number(remoteData.bestGoetheScore || -1) ||
+          lTombs > rTombs;
+        if (needsPush && typeof fbPushUser === 'function') {
+          await fbPushUser(user);
+        }
+      } catch (e) {}
+      return ok;
+    };
+  }
+})();
+</script>
+
+
+<script>
+/* === FIREBASE HTTP 400 FIX: GEÇERSİZ ANAHTAR TEMİZLEYİCİ (., #, $, [, ], /) === */
+function _fbSafeKey(rawKey) {
+  let k = String(rawKey == null ? '' : rawKey).trim();
+  if (!k) k = '_empty_';
+  k = k.replace(/[.#$\[\]\/\x00-\x1F\x7F]/g, '_');
+  if (k.length > 180) k = k.slice(0, 180);
+  return k || '_empty_';
+}
+
+function _fbSanitizeValue(val) {
+  if (val === null || val === undefined) return null;
+  const t = typeof val;
+  if (t === 'number') return Number.isFinite(val) ? val : 0;
+  if (t === 'string' || t === 'boolean') return val;
+  if (Array.isArray(val)) return val.map(v => _fbSanitizeValue(v));
+  if (t === 'object') {
+    const out = {};
+    for (const rawK of Object.keys(val)) {
+      const safeK = _fbSafeKey(rawK);
+      const nextV = _fbSanitizeValue(val[rawK]);
+      if (safeK in out) {
+        if (typeof out[safeK] === 'number' && typeof nextV === 'number') {
+          out[safeK] = Math.max(out[safeK], nextV);
+        } else {
+          out[safeK] = nextV;
+        }
+      } else {
+        out[safeK] = nextV;
+      }
+    }
+    return out;
+  }
+  return null;
+}
+
+// setMistakeTomb: Firebase'de yasaklı karakter (., #, $, [, ], /) içeren anahtarları temizle
+(function(){
+  if (typeof setMistakeTomb === 'function') {
+    const _origSetTomb = setMistakeTomb;
+    setMistakeTomb = function(key) {
+      return _origSetTomb(_fbSafeKey(key));
+    };
+  }
+
+  // getMistakeTombs: eski kirli anahtarları da okurken temizlenmiş anahtara normalize et
+  if (typeof getMistakeTombs === 'function') {
+    const _origGetTombs = getMistakeTombs;
+    getMistakeTombs = function() {
+      const raw = _origGetTombs() || {};
+      const clean = {};
+      for (const k of Object.keys(raw)) {
+        const sk = _fbSafeKey(k);
+        clean[sk] = Math.max(Number(clean[sk] || 0), Number(raw[k] || 0));
+      }
+      return clean;
+    };
+  }
+
+  // _mergeMistakes: hem ham hem temizlenmiş mezar taşı (tombstone) anahtarlarını eşleştir
+  if (typeof _mergeMistakes === 'function') {
+    const _origMergeMistakes = _mergeMistakes;
+    _mergeMistakes = function(localArr, remoteArr, localTombs, remoteTombs) {
+      const cleanL = _fbSanitizeValue(localTombs || {}) || {};
+      const cleanR = _fbSanitizeValue(remoteTombs || {}) || {};
+      const res = _origMergeMistakes(localArr, remoteArr, cleanL, cleanR);
+      if (res && Array.isArray(res.merged)) {
+        const t = res.tombs || {};
+        res.merged = res.merged.filter(m => {
+          if (!m || typeof m !== 'object') return false;
+          const sk = _fbSafeKey(m.key || m.id || '');
+          const tombTs = Math.max(Number(t[m.key] || 0), Number(t[sk] || 0));
+          const itemTs = Number(m.updatedAt || m.ts || 0);
+          return !(tombTs && tombTs >= itemTs);
+        });
+      }
+      if (res && res.tombs) res.tombs = _fbSanitizeValue(res.tombs);
+      return res;
+    };
+  }
+
+  // fbPushUser: göndermeden önce TÜM nesne anahtarlarını Firebase kurallarına uygun temizle
+  // ve hata olursa Firebase'in tam sebebini ekranda göster
+  if (typeof fbPushUser === 'function') {
+    fbPushUser = async function(user, opts) {
+      const base = getFirebaseDbUrl();
+      if (!base || !user) return false;
+      try {
+        const rawSnap = buildAccountSnapshot();
+        const savedHash = safeStorageGet(AUTH_HASH_PREFIX + user);
+        if (savedHash) rawSnap.passwordHash = savedHash;
+        const cleanSnap = _fbSanitizeValue(rawSnap);
+        const fetchOpts = {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cleanSnap)
+        };
+        if (opts && opts.keepalive) fetchOpts.keepalive = true;
+        const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(user)}.json`, fetchOpts);
+        if (!res.ok) {
+          let errDetail = '';
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error) errDetail = ' — ' + String(errJson.error).slice(0, 80);
+          } catch (e) {}
+          const msg = (res.status === 401 || res.status === 403)
+            ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı kuralları (Rules) süresi dolmuş olabilir.`
+            : `Buluta kaydedilemedi (HTTP ${res.status})${errDetail}`;
+          _fbLastError = msg;
+          setFbStatus(msg);
+          return false;
+        }
+        _fbLastError = '';
+        setFbStatus(`@${user} buluta kaydedildi ✓ (${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})`);
+        return true;
+      } catch (e) {
+        _fbLastError = 'Ağ hatası: Buluta ulaşılamadı.';
+        setFbStatus(_fbLastError);
+        return false;
+      }
+    };
+  }
 })();
 </script>
 
