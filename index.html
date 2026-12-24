@@ -1432,20 +1432,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.mode-card,.dl-cta-card{transition:none!important}}
 
 
-/* === ADMIN PANELİ EN ÜST KATMAN (Z-INDEX FIX) === */
+/* === ADMIN PANELİ PRO (EN ÜST KATMAN + MODERN TASARIM) === */
 #admin-modal {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  inset: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   height: 100dvh !important;
   z-index: 2147483500 !important;
-  background: rgba(5, 9, 7, 0.86) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  background: radial-gradient(circle at 20% 0%, rgba(46, 158, 96, 0.16), rgba(4, 8, 6, 0.90) 48%, rgba(4, 8, 6, 0.94) 100%) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1453,34 +1450,174 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   box-sizing: border-box;
   isolation: isolate;
 }
-#admin-modal.hidden {
-  display: none !important;
-}
+#admin-modal.hidden { display: none !important; }
 #admin-modal > .admin-dialog {
   position: relative !important;
   z-index: 2147483501 !important;
   width: 100%;
-  max-width: 980px;
+  max-width: 1040px;
   max-height: calc(100dvh - 24px);
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  background: #101814;
-  border: 1.5px solid #26372f;
+  background: linear-gradient(180deg, #131e19 0%, #0d1411 100%);
+  border: 1px solid rgba(110, 231, 183, 0.18);
   color: #ecf4ef;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
-body.admin-open {
-  overflow: hidden !important;
+#admin-modal .adm-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+#admin-modal .adm-scroll::-webkit-scrollbar-thumb { background: #294035; border-radius: 99px; }
+#admin-modal .adm-scroll::-webkit-scrollbar-track { background: transparent; }
+#admin-modal .adm-kpi {
+  background: linear-gradient(160deg, #17251e 0%, #111a16 100%);
+  border: 1px solid #24382f;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
-body.admin-open .home-seg-3 {
-  z-index: 1 !important;
+#admin-modal .adm-kpi-ico {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
 }
+#admin-modal .adm-tab-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #0f1713;
+  border-bottom: 1px solid #1f3028;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#admin-modal .adm-tab-bar::-webkit-scrollbar { display: none; }
+#admin-modal .admin-tab-btn {
+  white-space: nowrap;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  transition: all .15s ease;
+  cursor: pointer;
+}
+#admin-modal .admin-tab-btn.adm-tab-active {
+  background: linear-gradient(135deg, #2e9e60 0%, #237c4b 100%);
+  color: #ffffff;
+  border-color: rgba(110, 231, 183, 0.35);
+  box-shadow: 0 4px 14px rgba(46, 158, 96, 0.28);
+}
+#admin-modal .admin-tab-btn:not(.adm-tab-active) {
+  background: #16211c;
+  color: #94a89d;
+  border-color: #24352d;
+}
+#admin-modal .admin-tab-btn:not(.adm-tab-active):hover {
+  color: #ecf4ef;
+  border-color: #365244;
+}
+#admin-modal .adm-user-card {
+  background: linear-gradient(180deg, #15211c 0%, #111a16 100%);
+  border: 1px solid #24362e;
+  border-radius: 18px;
+  padding: 14px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#admin-modal .adm-user-card:hover { border-color: #345445; }
+#admin-modal .adm-user-card.adm-expanded {
+  border-color: #3b7c5b;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+#admin-modal .adm-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 14px;
+  text-transform: uppercase;
+  background: #1c2c24;
+  border: 1px solid #2e483c;
+  color: #d6e6dd;
+}
+#admin-modal .adm-avatar.adm-is-admin {
+  background: linear-gradient(135deg, #173c2a 0%, #112a1e 100%);
+  border-color: #2e9e60;
+  color: #6ee7b7;
+}
+#admin-modal .adm-avatar.adm-is-banned {
+  background: #33131b;
+  border-color: #8c2f44;
+  color: #fda4af;
+}
+#admin-modal .adm-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: filter .12s ease, transform .12s ease;
+}
+#admin-modal .adm-btn:hover { filter: brightness(1.1); }
+#admin-modal .adm-btn:active { transform: translateY(1px); }
+#admin-modal .adm-input {
+  background: #0b110e;
+  border: 1px solid #26382f;
+  color: #ecf4ef;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+}
+#admin-modal .adm-input:focus { border-color: #2e9e60; }
+.dl-global-announcement {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px));
+  z-index: 95;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+#dl-maintenance-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147482900 !important;
+  background: radial-gradient(circle at top, #1b2a22 0%, #0b110e 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#dl-maintenance-overlay.hidden { display: none !important; }
+body.admin-open { overflow: hidden !important; }
+body.admin-open .home-seg-3 { z-index: 1 !important; }
 body.admin-open #bottom-nav,
 body.admin-open header.sticky,
-body.admin-open #mg-global-alert {
-  z-index: 2 !important;
+body.admin-open #mg-global-alert,
+body.admin-open .dl-global-announcement { z-index: 2 !important; }
+@media (max-width: 640px) {
+  #admin-modal { padding: 6px; }
+  #admin-modal > .admin-dialog { border-radius: 20px; max-height: calc(100dvh - 12px); }
 }
 
 /* === PRATİK KOMPAKT DÜZEN + MOBİL ÜST MENÜ CİLASI === */
@@ -16289,41 +16426,58 @@ if (document.readyState === 'loading') {
   <div id="mg-global-alert-list" class="space-y-1.5"></div>
 </div>
 
-<!-- ADMIN PANELİ MODALI (SADECE arda HESABI — EN ÜST KATMAN) -->
+<!-- GLOBAL DUYURU & BAKIM MODU (Admin tarafından yönetilir) -->
+<div id="dl-global-announcement-bar" class="hidden dl-global-announcement"></div>
+<div id="dl-maintenance-overlay" class="hidden">
+  <div class="max-w-md w-full rounded-3xl p-6 text-center space-y-4" style="background:#131e19;border:1.5px solid #2e483c;color:#ecf4ef;">
+    <div class="text-5xl">🛠️</div>
+    <h2 class="text-xl font-black">Bakım Çalışması</h2>
+    <p id="dl-maintenance-msg" class="text-xs sm:text-sm font-semibold" style="color:#94a89d">DeutschLab şu anda güncelleniyor. Birkaç dakika içinde tekrar dene.</p>
+    <button type="button" onclick="location.reload()" class="px-5 py-2.5 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">↻ Yeniden Kontrol Et</button>
+  </div>
+</div>
+
+<!-- ADMIN PANELİ PRO MODALI (SADECE @arda HESABI) -->
 <div id="admin-modal" class="hidden" onclick="if(event.target===this) closeAdminModal()">
   <div class="admin-dialog">
-    <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5" style="background:#141f1a;border-bottom:1px solid #26372f;">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-lg shrink-0" style="background:#132a1e;border:1px solid #25523b;">🛡️</span>
+    <!-- Header -->
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5" style="background:linear-gradient(90deg,#15241d 0%,#111915 100%);border-bottom:1px solid #22352c;">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl text-lg shrink-0" style="background:linear-gradient(135deg,#18442f 0%,#102a1d 100%);border:1px solid #2e9e60;box-shadow:0 0 20px rgba(46,158,96,.22);">🛡️</span>
         <div class="min-w-0">
-          <div class="font-black text-sm sm:text-base truncate" style="color:#ecf4ef">DeutschLab Admin Paneli</div>
-          <div class="text-[10px] font-bold truncate" style="color:#6ee7b7">@arda yönetim merkezi • Kullanıcı müdahale &amp; canlı izleme</div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-sm sm:text-base truncate" style="color:#ecf4ef">Yönetim Merkezi</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#132f21;border:1px solid #2e9e60;color:#6ee7b7">
+              <span style="width:6px;height:6px;border-radius:99px;background:#4ade80;display:inline-block;"></span> CANLI
+            </span>
+          </div>
+          <div class="text-[10px] font-bold truncate" style="color:#8ea398">@arda tam yetki • Kullanıcı, oda, duyuru &amp; sistem kontrolü</div>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="refreshAdminPanel()" class="px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1e2d26;border:1px solid #2a3d34;color:#86efac;">↻ Yenile</button>
-        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl text-sm font-black flex items-center justify-center" style="background:#1c2923;border:1px solid #2a3d34;color:#cbd5e1;">✕</button>
+        <span id="admin-last-sync" class="hidden sm:inline text-[10px] font-bold" style="color:#8ea398"></span>
+        <button type="button" onclick="refreshAdminPanel()" class="adm-btn" style="background:#1a2b22;border-color:#2b4739;color:#86efac;">↻ Yenile</button>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl text-sm font-black flex items-center justify-center" style="background:#1b2621;border:1px solid #2b3d35;color:#cbd5e1;cursor:pointer;">✕</button>
       </div>
     </div>
 
-    <div class="flex items-center gap-2 px-4 sm:px-5 pt-3 pb-2 flex-wrap" style="border-bottom:1px solid #1e2d26;background:#111a16;">
-      <button type="button" data-admtab="users" onclick="setAdminTab('users')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">👥 Kullanıcılar</button>
-      <button type="button" data-admtab="logs" onclick="setAdminTab('logs')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">📜 Canlı Hareketler</button>
-      <button type="button" data-admtab="rooms" onclick="setAdminTab('rooms')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">🎮 Odalar &amp; Maçlar</button>
-      <span id="admin-last-sync" class="ml-auto text-[10px] font-bold" style="color:#8ea398"></span>
+    <!-- Tabs -->
+    <div class="adm-tab-bar">
+      <button type="button" data-admtab="users" onclick="setAdminTab('users')" class="admin-tab-btn adm-tab-active">👥 Kullanıcılar</button>
+      <button type="button" data-admtab="logs" onclick="setAdminTab('logs')" class="admin-tab-btn">📜 Hareketler</button>
+      <button type="button" data-admtab="rooms" onclick="setAdminTab('rooms')" class="admin-tab-btn">🎮 Odalar</button>
+      <button type="button" data-admtab="system" onclick="setAdminTab('system')" class="admin-tab-btn">⚙️ Duyuru &amp; Araçlar</button>
     </div>
 
-    <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
-      <div id="admin-kpi-row" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+    <!-- Body -->
+    <div class="adm-scroll p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+      <div id="admin-kpi-row" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
 
       <!-- KULLANICILAR -->
       <div id="admin-panel-users" class="space-y-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <input id="admin-user-search" type="text" placeholder="Kullanıcı ara (@isim)..." oninput="renderAdminUsers()"
-            class="flex-1 min-w-[180px] px-3 py-2 rounded-xl text-xs font-bold"
-            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;" />
-          <select id="admin-user-sort" onchange="renderAdminUsers()" class="px-3 py-2 rounded-xl text-xs font-bold"
-            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+          <input id="admin-user-search" type="text" placeholder="🔍 Kullanıcı ara (@isim)..." oninput="renderAdminUsers()" class="adm-input flex-1 min-w-[180px]" />
+          <select id="admin-user-sort" onchange="renderAdminUsers()" class="adm-input">
             <option value="xp">Sırala: En Yüksek XP</option>
             <option value="updated">Sırala: Son Aktif</option>
             <option value="streak">Sırala: En Yüksek Seri</option>
@@ -16337,15 +16491,11 @@ if (document.readyState === 'loading') {
       <!-- CANLI HAREKETLER -->
       <div id="admin-panel-logs" class="hidden space-y-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <select id="admin-log-user-filter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl text-xs font-bold"
-            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+          <select id="admin-log-user-filter" onchange="renderAdminLogs()" class="adm-input">
             <option value="">Tüm Kullanıcılar</option>
           </select>
-          <input id="admin-log-search" type="text" placeholder="İşlem veya detay ara..." oninput="renderAdminLogs()"
-            class="flex-1 min-w-[160px] px-3 py-2 rounded-xl text-xs font-bold"
-            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;" />
-          <button type="button" onclick="adminClearLogs()" class="px-3 py-2 rounded-xl text-xs font-black"
-            style="background:#2b161b;border:1px solid #6e262e;color:#fda4af;">Logları Temizle</button>
+          <input id="admin-log-search" type="text" placeholder="İşlem veya detay ara..." oninput="renderAdminLogs()" class="adm-input flex-1 min-w-[160px]" />
+          <button type="button" onclick="adminClearLogs()" class="adm-btn" style="background:#2b161b;border-color:#6e262e;color:#fda4af;">🗑 Logları Temizle</button>
         </div>
         <div id="admin-logs-list" class="space-y-1.5"></div>
       </div>
@@ -16353,8 +16503,7 @@ if (document.readyState === 'loading') {
       <!-- ODALAR & MAÇLAR -->
       <div id="admin-panel-rooms" class="hidden space-y-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <select id="admin-room-status-filter" onchange="renderAdminRooms()" class="px-3 py-2 rounded-xl text-xs font-bold"
-            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+          <select id="admin-room-status-filter" onchange="renderAdminRooms()" class="adm-input">
             <option value="">Tüm Durumlar</option>
             <option value="pending">Bekleyen</option>
             <option value="active">Aktif</option>
@@ -16363,22 +16512,71 @@ if (document.readyState === 'loading') {
             <option value="cancelled">İptal Edilen</option>
             <option value="declined">Reddedilen</option>
           </select>
-          <button type="button" onclick="adminCleanExpiredRooms()" class="px-3 py-2 rounded-xl text-xs font-black"
-            style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d;">🧹 Eski/İptal Odaları Temizle</button>
+          <button type="button" onclick="adminCleanExpiredRooms()" class="adm-btn" style="background:#2a1f10;border-color:#593a14;color:#fcd34d;">🧹 Eski/İptal Odaları Temizle</button>
         </div>
         <div id="admin-rooms-list" class="space-y-2"></div>
+      </div>
+
+      <!-- DUYURU, BAKIM, GLOBAL KELİMELER & YEDEK -->
+      <div id="admin-panel-system" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Global Duyuru -->
+          <div class="adm-user-card space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-sm" style="color:#ecf4ef">📢 Genel Duyuru</div>
+              <span id="adm-ann-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#1c2923;color:#94a89d">Pasif</span>
+            </div>
+            <p class="text-[11px] font-semibold" style="color:#94a89d">Tüm kullanıcıların ekranının üstünde canlı görünür.</p>
+            <textarea id="adm-ann-text" rows="2" placeholder="Örn: Bu akşam 21:00'da Düello turnuvası var!" class="adm-input w-full" style="resize:none;"></textarea>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="adm-ann-tone" class="adm-input">
+                <option value="info">Mavi (Bilgi)</option>
+                <option value="success">Yeşil (Başarı)</option>
+                <option value="warning">Sarı (Uyarı)</option>
+              </select>
+              <button type="button" onclick="adminPublishAnnouncement()" class="adm-btn" style="background:#2e9e60;color:#fff;">Yayınla</button>
+              <button type="button" onclick="adminClearAnnouncement()" class="adm-btn" style="background:#2b161b;border-color:#6e262e;color:#fda4af;">Kaldır</button>
+            </div>
+          </div>
+
+          <!-- Bakım Modu + Tam Yedek -->
+          <div class="adm-user-card space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-sm" style="color:#ecf4ef">🔒 Bakım Modu</div>
+              <span id="adm-maint-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#132a1e;color:#86efac">Kapalı</span>
+            </div>
+            <p class="text-[11px] font-semibold" style="color:#94a89d">Açıldığında <b>@arda</b> dışındaki tüm hesaplar bakım ekranını görür.</p>
+            <input id="adm-maint-msg" type="text" placeholder="Bakım mesajı (isteğe bağlı)" class="adm-input w-full" />
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="adminToggleMaintenance()" id="adm-maint-btn" class="adm-btn" style="background:#2a1f10;border-color:#593a14;color:#fcd34d;">Bakım Modunu Aç</button>
+              <button type="button" onclick="adminExportDatabase()" class="adm-btn ml-auto" style="background:#112030;border-color:#244260;color:#7dd3fc;">📤 JSON Yedek İndir</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ortak Bulut Kelimeleri -->
+        <div class="adm-user-card space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="font-black text-sm" style="color:#ecf4ef">🌐 Ortak Bulut Kelimeleri</div>
+            <span id="adm-gwords-count" class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#112030;color:#7dd3fc">0 kelime</span>
+          </div>
+          <div id="admin-global-words-list" class="space-y-1.5 max-h-[260px] overflow-y-auto adm-scroll"></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-/* === ADMIN PANELİ (SADECE arda HESABINA ÖZEL — GELİŞMİŞ YÖNETİM) === */
+/* === ADMIN PANELİ PRO (SADECE @arda HESABINA ÖZEL — TAM YETKİ) === */
 const _adminCache = {
   users: [],
   rawUsers: {},
   logs: [],
-  rooms: []
+  rooms: [],
+  globalWords: {},
+  announcement: null,
+  config: { maintenance: false, message: '' }
 };
 const _adminExpandedUsers = new Set();
 
@@ -16417,8 +16615,7 @@ function _admEsc(s) {
 function _admFmtTime(ts) {
   const n = (typeof _parseInviteTs === 'function') ? _parseInviteTs(ts) : (Number(ts) || 0);
   if (!n) return '—';
-  const d = new Date(n);
-  return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  return new Date(n).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 
 function logAdminEvent(action, detail) {
@@ -16445,14 +16642,12 @@ let _adminActiveTab = 'users';
 
 function setAdminTab(tab) {
   _adminActiveTab = tab;
-  ['users', 'logs', 'rooms'].forEach(t => {
+  ['users', 'logs', 'rooms', 'system'].forEach(t => {
     const p = document.getElementById('admin-panel-' + t);
     if (p) p.classList.toggle('hidden', t !== tab);
   });
   document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-    const active = btn.getAttribute('data-admtab') === tab;
-    btn.style.background = active ? '#2e9e60' : '#1a2620';
-    btn.style.color = active ? '#ffffff' : '#94a89d';
+    btn.classList.toggle('adm-tab-active', btn.getAttribute('data-admtab') === tab);
   });
 }
 
@@ -16463,7 +16658,6 @@ function openAdminModal() {
   }
   const modal = document.getElementById('admin-modal');
   if (!modal) return;
-  // Her zaman body'nin en sonuna taşı ki hiçbir stacking context altında kalmasın
   if (modal.parentNode !== document.body) document.body.appendChild(modal);
   modal.classList.remove('hidden');
   document.body.classList.add('admin-open');
@@ -16483,7 +16677,47 @@ function toggleAdminUserDetail(key) {
   renderAdminUsers();
 }
 
-// === ADMIN KULLANICI MÜDAHALE FONKSİYONLARI ===
+// === CANLI DUYURU & BAKIM MODU (TÜM KULLANICILARDA ÇALIŞIR) ===
+async function checkGlobalAnnouncementAndMaintenance() {
+  try {
+    const base = _admBaseUrl();
+    if (!base) return;
+    const [ann, cfg] = await Promise.all([
+      fetch(`${base}/deutschlab_admin/announcement.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_admin/config.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    // Duyuru şeridi
+    const bar = document.getElementById('dl-global-announcement-bar');
+    if (bar) {
+      const dismissedTs = localStorage.getItem('dl_ann_dismissed_ts') || '';
+      if (ann && ann.text && String(ann.ts || '') !== dismissedTs) {
+        const tones = {
+          info: 'background:#112334;border:1.5px solid #2b6ea3;color:#dbeafe',
+          success: 'background:#122c1f;border:1.5px solid #2e9e60;color:#d1fae5',
+          warning: 'background:#2b210e;border:1.5px solid #d97706;color:#fef3c7'
+        };
+        bar.setAttribute('style', tones[ann.tone] || tones.info);
+        bar.innerHTML = `<span class="min-w-0">📢 ${_admEsc(ann.text)}</span>
+          <button type="button" onclick="localStorage.setItem('dl_ann_dismissed_ts','${_admEsc(ann.ts || '')}');document.getElementById('dl-global-announcement-bar').classList.add('hidden')" style="background:rgba(0,0,0,.25);border:none;color:inherit;border-radius:8px;padding:3px 8px;font-weight:900;cursor:pointer;flex-shrink:0;">✕</button>`;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    // Bakım modu (@arda her zaman muaf!)
+    const maintEl = document.getElementById('dl-maintenance-overlay');
+    const maintMsgEl = document.getElementById('dl-maintenance-msg');
+    if (maintEl) {
+      const showMaint = Boolean(cfg && cfg.maintenance) && !isAdminUser();
+      maintEl.classList.toggle('hidden', !showMaint);
+      if (showMaint && maintMsgEl && cfg.message) maintMsgEl.textContent = cfg.message;
+    }
+  } catch (e) {}
+}
+
+// === KULLANICI MÜDAHALE FONKSİYONLARI ===
 async function adminAdjustXp(userKey, delta) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
@@ -16491,24 +16725,17 @@ async function adminAdjustXp(userKey, delta) {
   if (!u) return;
   const nextXp = Math.max(0, Math.round(u.xp + Number(delta || 0)));
   try {
-    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/xp.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextXp)
-    });
-    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/updatedAt.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Date.now())
-    });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/xp.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextXp) });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/updatedAt.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Date.now()) });
     logAdminEvent('Admin XP Güncelledi', `@${u.name}: ${u.xp} → ${nextXp}`);
     if (typeof showToast === 'function') showToast(`@${u.name} XP güncellendi: ${nextXp}`);
-    // Eğer kendi hesabımızı düzenlediysek yereli de eşitle
     if (u.name.toLowerCase() === 'arda' && typeof stats !== 'undefined') {
       stats.xp = nextXp;
       try { localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats)); } catch (e) {}
       if (typeof updateStatsUI === 'function') updateStatsUI();
     }
     refreshAdminPanel();
-  } catch (e) {
-    if (typeof showToast === 'function') showToast('XP güncellenemedi.');
-  }
+  } catch (e) {}
 }
 
 async function adminSetCustomXp(userKey) {
@@ -16518,7 +16745,7 @@ async function adminSetCustomXp(userKey) {
   const inp = prompt(`@${u.name} için yeni XP değerini gir (mevcut: ${u.xp}):`, String(u.xp));
   if (inp === null) return;
   const val = parseInt(inp, 10);
-  if (!Number.isFinite(val) || val < 0) { if (typeof showToast === 'function') showToast('Geçerli bir sayı gir.'); return; }
+  if (!Number.isFinite(val) || val < 0) return;
   await adminAdjustXp(userKey, val - u.xp);
 }
 
@@ -16530,13 +16757,25 @@ async function adminSetStreak(userKey) {
   const inp = prompt(`@${u.name} için yeni seri (gün) değerini gir (mevcut: ${u.streak}):`, String(u.streak));
   if (inp === null) return;
   const val = parseInt(inp, 10);
-  if (!Number.isFinite(val) || val < 0) { if (typeof showToast === 'function') showToast('Geçerli bir sayı gir.'); return; }
+  if (!Number.isFinite(val) || val < 0) return;
   try {
-    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/streak.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val)
-    });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/streak.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val) });
     logAdminEvent('Admin Seri Güncelledi', `@${u.name}: ${u.streak} → ${val}`);
-    if (typeof showToast === 'function') showToast(`@${u.name} serisi ${val} yapıldı.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminSetGoetheScore(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  const inp = prompt(`@${u.name} için Goethe puanını gir (0–100):`, String(u.goethe || 0));
+  if (inp === null) return;
+  const val = Math.max(0, Math.min(100, parseInt(inp, 10) || 0));
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/bestGoetheScore.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val) });
+    logAdminEvent('Admin Goethe Puanı', `@${u.name}: ${val}`);
     refreshAdminPanel();
   } catch (e) {}
 }
@@ -16545,31 +16784,22 @@ async function adminClearUserMistakes(userKey) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
   const u = _adminCache.users.find(x => x.key === userKey);
-  if (!u) return;
-  if (!confirm(`@${u.name} hesabındaki ${u.mistakes} yanlış kaydının tamamı silinsin mi?`)) return;
+  if (!u || !confirm(`@${u.name} hesabındaki ${u.mistakes} yanlış kaydının tamamı silinsin mi?`)) return;
   try {
-    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/mistakes.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([])
-    });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/mistakes.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([]) });
     logAdminEvent('Admin Yanlışları Temizledi', `@${u.name} (${u.mistakes} kayıt)`);
-    if (typeof showToast === 'function') showToast(`@${u.name} yanlışları temizlendi.`);
     refreshAdminPanel();
   } catch (e) {}
 }
 
-async function adminResetUserPassword(userKey) {
+async function adminResetUserStories(userKey) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
   const u = _adminCache.users.find(x => x.key === userKey);
-  if (!u) return;
-  if (!confirm(`@${u.name} hesabının mevcut şifresi sıfırlansın mı?
-(Kullanıcı bir sonraki girişte kendi yeni şifresini belirler.)`)) return;
+  if (!u || !confirm(`@${u.name} hesabının tamamlanan ${u.stories} hikâye kaydı sıfırlansın mı?`)) return;
   try {
-    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/passwordHash.json`, {
-      method: 'DELETE'
-    });
-    logAdminEvent('Admin Şifre Sıfırladı', `@${u.name}`);
-    if (typeof showToast === 'function') showToast(`@${u.name} şifresi sıfırlandı.`);
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/storiesDone.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([]) });
+    logAdminEvent('Admin Hikâyeleri Sıfırladı', `@${u.name}`);
     refreshAdminPanel();
   } catch (e) {}
 }
@@ -16578,16 +16808,47 @@ async function adminResetUserRecords(userKey) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
   const u = _adminCache.users.find(x => x.key === userKey);
-  if (!u) return;
-  if (!confirm(`@${u.name} hesabının mini oyun rekorları (Kelime Türetme, Artikel Blitz, Harf Avı) sıfırlansın mı?`)) return;
+  if (!u || !confirm(`@${u.name} hesabının tüm mini oyun rekorları sıfırlansın mı?`)) return;
   try {
     await Promise.all([
       fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/wcBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }),
       fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/abBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }),
-      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/bgBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' })
+      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/bgBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }),
+      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/hsBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' })
     ]);
     logAdminEvent('Admin Rekorları Sıfırladı', `@${u.name}`);
-    if (typeof showToast === 'function') showToast(`@${u.name} oyun rekorları sıfırlandı.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminResetUserPassword(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u || !confirm(`@${u.name} hesabının şifresi sıfırlansın mı?\n(Bir sonraki girişte yeni şifre belirleyebilir.)`)) return;
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/passwordHash.json`, { method: 'DELETE' });
+    logAdminEvent('Admin Şifre Sıfırladı', `@${u.name}`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminToggleBanUser(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u || u.name.toLowerCase() === 'arda') return;
+  const nextBan = !u.banned;
+  let reason = '';
+  if (nextBan) {
+    reason = prompt(`@${u.name} hesabını askıya alma sebebi (isteğe bağlı):`, 'Yönetici tarafından geçici olarak askıya alındı.');
+    if (reason === null) return;
+  }
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/banned.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextBan) });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/banReason.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextBan ? reason : '') });
+    logAdminEvent(nextBan ? 'Admin Askıya Aldı' : 'Admin Engel Kaldırdı', `@${u.name}${reason ? ' — ' + reason : ''}`);
+    if (typeof showToast === 'function') showToast(nextBan ? `@${u.name} askıya alındı.` : `@${u.name} engeli kaldırıldı.`);
     refreshAdminPanel();
   } catch (e) {}
 }
@@ -16596,85 +16857,130 @@ async function adminDeleteUser(userKey) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
   const u = _adminCache.users.find(x => x.key === userKey);
-  if (!u) return;
-  if (u.name.toLowerCase() === 'arda') {
-    if (typeof showToast === 'function') showToast('Ana admin hesabı (@arda) buradan silinemez.');
-    return;
-  }
-  if (!confirm(`DİKKAT: @${u.name} hesabı ve tüm bulut verileri kalıcı olarak silinecek. Emin misin?`)) return;
+  if (!u || u.name.toLowerCase() === 'arda') return;
+  if (!confirm(`DİKKAT: @${u.name} hesabı kalıcı olarak silinecek. Emin misin?`)) return;
   const verify = prompt(`Onaylamak için kullanıcı adını yaz: ${u.name}`);
-  if (String(verify || '').trim().toLowerCase() !== u.name.toLowerCase()) {
-    if (typeof showToast === 'function') showToast('İptal edildi.');
-    return;
-  }
+  if (String(verify || '').trim().toLowerCase() !== u.name.toLowerCase()) return;
   try {
     await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}.json`, { method: 'DELETE' });
     logAdminEvent('Admin Hesap Sildi', `@${u.name}`);
-    if (typeof showToast === 'function') showToast(`@${u.name} hesabı silindi.`);
     refreshAdminPanel();
   } catch (e) {}
 }
 
-// === ADMIN ODA / LOG MÜDAHALE FONKSİYONLARI ===
+// === DUYURU, BAKIM, GLOBAL KELİMELER, ODALAR, LOGLAR & YEDEK ===
+async function adminPublishAnnouncement() {
+  if (!isAdminUser()) return;
+  const text = String(document.getElementById('adm-ann-text')?.value || '').trim();
+  const tone = document.getElementById('adm-ann-tone')?.value || 'info';
+  if (!text) { if (typeof showToast === 'function') showToast('Duyuru metni boş olamaz.'); return; }
+  const base = _admBaseUrl();
+  await fetch(`${base}/deutschlab_admin/announcement.json`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, tone, ts: Date.now() })
+  });
+  logAdminEvent('Admin Duyuru Yayınladı', text.slice(0, 80));
+  if (typeof showToast === 'function') showToast('📢 Genel duyuru yayınlandı!');
+  checkGlobalAnnouncementAndMaintenance();
+  refreshAdminPanel();
+}
+
+async function adminClearAnnouncement() {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  await fetch(`${base}/deutschlab_admin/announcement.json`, { method: 'DELETE' });
+  logAdminEvent('Admin Duyuruyu Kaldırdı', '');
+  checkGlobalAnnouncementAndMaintenance();
+  refreshAdminPanel();
+}
+
+async function adminToggleMaintenance() {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const next = !Boolean(_adminCache.config && _adminCache.config.maintenance);
+  const message = String(document.getElementById('adm-maint-msg')?.value || '').trim() || 'DeutschLab şu anda güncelleniyor. Birkaç dakika içinde tekrar dene.';
+  if (next && !confirm('Bakım modunu açmak istediğine emin misin?\n@arda dışındaki tüm kullanıcılar geçici olarak erişemeyecek.')) return;
+  await fetch(`${base}/deutschlab_admin/config.json`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ maintenance: next, message, updatedAt: Date.now() })
+  });
+  logAdminEvent('Admin Bakım Modu', next ? 'Açıldı' : 'Kapatıldı');
+  if (typeof showToast === 'function') showToast(next ? '🔒 Bakım modu açıldı.' : '🔓 Bakım modu kapatıldı.');
+  refreshAdminPanel();
+}
+
+async function adminDeleteGlobalWord(key) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  if (!confirm('Bu ortak bulut kelimesi silinsin mi?')) return;
+  await fetch(`${base}/deutschlab_global_words/${encodeURIComponent(key)}.json`, { method: 'DELETE' });
+  logAdminEvent('Admin Kelime Sildi', key);
+  refreshAdminPanel();
+}
+
+async function adminExportDatabase() {
+  if (!isAdminUser()) return;
+  try {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      users: _adminCache.rawUsers,
+      rooms: _adminCache.rooms,
+      logs: _adminCache.logs,
+      globalWords: _adminCache.globalWords,
+      announcement: _adminCache.announcement,
+      config: _adminCache.config
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `deutschlab-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    if (typeof showToast === 'function') showToast('📤 JSON yedeği indirildi!');
+  } catch (e) {}
+}
+
 async function adminCancelRoom(path, label) {
   if (!isAdminUser()) return;
   const base = _admBaseUrl();
-  try {
-    await fetch(`${base}/${path}/status.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('cancelled')
-    });
-    logAdminEvent('Admin Odayı Kapatı', label);
-    if (typeof showToast === 'function') showToast('Oda iptal edildi.');
-    refreshAdminPanel();
-  } catch (e) {}
+  await fetch(`${base}/${path}/status.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('cancelled') });
+  logAdminEvent('Admin Odayı Kapatı', label);
+  refreshAdminPanel();
 }
 
 async function adminDeleteRoom(path, label) {
-  if (!isAdminUser()) return;
-  if (!confirm(`${label} odası kalıcı olarak silinsin mi?`)) return;
+  if (!isAdminUser() || !confirm(`${label} odası silinsin mi?`)) return;
   const base = _admBaseUrl();
-  try {
-    await fetch(`${base}/${path}.json`, { method: 'DELETE' });
-    logAdminEvent('Admin Odayı Sildi', label);
-    if (typeof showToast === 'function') showToast('Oda silindi.');
-    refreshAdminPanel();
-  } catch (e) {}
+  await fetch(`${base}/${path}.json`, { method: 'DELETE' });
+  logAdminEvent('Admin Odayı Sildi', label);
+  refreshAdminPanel();
 }
 
 async function adminCleanExpiredRooms() {
   if (!isAdminUser()) return;
   const toDelete = _adminCache.rooms.filter(r => ['expired', 'cancelled', 'declined'].includes(r.status));
-  if (!toDelete.length) {
-    if (typeof showToast === 'function') showToast('Temizlenecek eski/iptal oda yok.');
-    return;
-  }
-  if (!confirm(`${toDelete.length} adet eski/iptal/reddedilmiş oda silinsin mi?`)) return;
+  if (!toDelete.length) { if (typeof showToast === 'function') showToast('Temizlenecek eski oda yok.'); return; }
+  if (!confirm(`${toDelete.length} eski/iptal oda silinsin mi?`)) return;
   const base = _admBaseUrl();
-  try {
-    await Promise.all(toDelete.map(r => fetch(`${base}/${r.path}.json`, { method: 'DELETE' }).catch(() => {})));
-    logAdminEvent('Admin Odaları Temizledi', `${toDelete.length} oda silindi`);
-    if (typeof showToast === 'function') showToast(`${toDelete.length} eski oda temizlendi.`);
-    refreshAdminPanel();
-  } catch (e) {}
+  await Promise.all(toDelete.map(r => fetch(`${base}/${r.path}.json`, { method: 'DELETE' }).catch(() => {})));
+  logAdminEvent('Admin Odaları Temizledi', `${toDelete.length} oda`);
+  refreshAdminPanel();
 }
 
 async function adminClearLogs() {
-  if (!isAdminUser()) return;
-  if (!confirm('Tüm canlı hareket logları temizlensin mi?')) return;
+  if (!isAdminUser() || !confirm('Tüm hareket logları temizlensin mi?')) return;
   const base = _admBaseUrl();
-  try {
-    await fetch(`${base}/deutschlab_admin/logs.json`, { method: 'DELETE' });
-    if (typeof showToast === 'function') showToast('Loglar temizlendi.');
-    refreshAdminPanel();
-  } catch (e) {}
+  await fetch(`${base}/deutschlab_admin/logs.json`, { method: 'DELETE' });
+  refreshAdminPanel();
 }
 
-// === RENDER FONKSİYONLARI ===
+// === RENDER ===
 function renderAdminUsers() {
   const el = document.getElementById('admin-users-list');
   if (!el) return;
   const q = String(document.getElementById('admin-user-search')?.value || '').trim().toLowerCase().replace(/^@+/, '');
   const sortBy = document.getElementById('admin-user-sort')?.value || 'xp';
+  const maxXp = Math.max(1, ..._adminCache.users.map(u => u.xp));
 
   let list = _adminCache.users.filter(u => !q || u.name.toLowerCase().includes(q));
   list.sort((a, b) => {
@@ -16686,65 +16992,87 @@ function renderAdminUsers() {
   });
 
   if (!list.length) {
-    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Aramana uygun kullanıcı bulunamadı.</div>';
+    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#141f1a;color:#94a89d">Kullanıcı bulunamadı.</div>';
     return;
   }
 
   el.innerHTML = list.map(u => {
     const isExp = _adminExpandedUsers.has(u.key);
     const kEsc = _admEsc(u.key);
+    const isAdm = u.name.toLowerCase() === 'arda';
     const raw = _adminCache.rawUsers[u.fbKey] || {};
     const recentMistakes = Array.isArray(raw.mistakes) ? raw.mistakes.slice(-6).reverse() : [];
     const customWords = Array.isArray(raw.customWords) ? raw.customWords.slice(-6).reverse() : [];
-    return `<div class="rounded-2xl p-3.5 space-y-2.5" style="background:#16221c;border:1px solid ${isExp ? '#3c6e54' : '#26372f'};">
-      <div class="flex items-start justify-between gap-3 flex-wrap">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-black text-sm" style="color:#ecf4ef">@${_admEsc(u.name)}</span>
-            ${u.name.toLowerCase() === 'arda' ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#132a1e;border:1px solid #2e9e60;color:#6ee7b7">ADMIN</span>' : ''}
-            ${u.hasPassword ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#112030;color:#7dd3fc">🔒 Şifreli</span>' : '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#2a1f10;color:#fcd34d">Şifresiz</span>'}
+    const xpPct = Math.max(3, Math.round((u.xp / maxXp) * 100));
+    return `<div class="adm-user-card ${isExp ? 'adm-expanded' : ''} space-y-2.5">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="adm-avatar ${isAdm ? 'adm-is-admin' : (u.banned ? 'adm-is-banned' : '')}">${_admEsc(u.name.slice(0,2))}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-black text-sm" style="color:#ecf4ef">@${_admEsc(u.name)}</span>
+              ${isAdm ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#132f21;border:1px solid #2e9e60;color:#6ee7b7">ADMIN</span>' : ''}
+              ${u.banned ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#3d121d;border:1px solid #9b2c3a;color:#fecaca">ASKIDA</span>' : ''}
+              ${u.hasPassword ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#112030;color:#7dd3fc">🔒</span>' : '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#2a1f10;color:#fcd34d">Şifresiz</span>'}
+            </div>
+            <div class="text-[10px] font-bold" style="color:#8ea398">Son aktif: ${_admFmtTime(u.updatedAt)}</div>
           </div>
-          <div class="text-[10px] font-bold mt-0.5" style="color:#8ea398">Son aktif: ${_admFmtTime(u.updatedAt)}</div>
         </div>
-        <button type="button" onclick="toggleAdminUserDetail('${kEsc}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black"
-          style="background:${isExp ? '#2e9e60' : '#1e2d26'};color:${isExp ? '#fff' : '#86efac'};border:1px solid #2e5942;">
-          ${isExp ? 'Yönetimi Gizle ▲' : 'Detay &amp; Müdahale ▾'}
+        <button type="button" onclick="toggleAdminUserDetail('${kEsc}')" class="adm-btn"
+          style="background:${isExp ? '#2e9e60' : '#1b2b23'};color:${isExp ? '#fff' : '#86efac'};border-color:${isExp ? '#34b86f' : '#2e5942'};">
+          ${isExp ? 'Gizle ▲' : 'Yönet ▾'}
         </button>
       </div>
 
+      <div class="h-1.5 rounded-full overflow-hidden" style="background:#0b110e;">
+        <div class="h-full rounded-full" style="width:${xpPct}%;background:linear-gradient(90deg,#2e9e60,#6ee7b7);"></div>
+      </div>
+
       <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-black">
-        <span class="px-2 py-1 rounded-lg" style="background:#112030;color:#7dd3fc">⭐ ${u.xp} XP</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#2a1f10;color:#fcd34d">🔥 ${u.streak} seri</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#132a1e;color:#86efac">📖 ${u.stories} hikâye</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#2b161b;color:#fda4af">🔁 ${u.mistakes} yanlış</span>
-        ${u.goethe !== null ? `<span class="px-2 py-1 rounded-lg" style="background:#221c38;color:#d8ccff">🎓 Goethe: ${u.goethe}</span>` : ''}
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔗 Türetme: ${u.wcBest}</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">⚡ Blitz: ${u.abBest}</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔠 Avı: ${u.bgBest}</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🟩 Wordle: ${u.wordleWon}/${u.wordlePlayed}</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🧠 SRS: ${u.srsCount}</span>
-        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🗂️ +${u.words} kelime</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#112030;color:#7dd3fc">⭐ ${u.xp}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#2a1f10;color:#fcd34d">🔥 ${u.streak}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#132a1e;color:#86efac">📖 ${u.stories}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#2b161b;color:#fda4af">🔁 ${u.mistakes}</span>
+        ${u.goethe !== null ? `<span class="px-2 py-1 rounded-lg" style="background:#221c38;color:#d8ccff">🎓 ${u.goethe}</span>` : ''}
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔗 ${u.wcBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">⚡ ${u.abBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔠 ${u.bgBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🎧 ${u.hsBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🟩 ${u.wordleWon}/${u.wordlePlayed}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🧠 ${u.srsCount}</span>
       </div>
 
       ${isExp ? `
-      <div class="pt-2.5 space-y-3" style="border-top:1px solid #26372f;">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" onclick="adminAdjustXp('${kEsc}', 50)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#132a1e;border:1px solid #25523b;color:#86efac">+50 XP</button>
-          <button type="button" onclick="adminAdjustXp('${kEsc}', -50)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d">-50 XP</button>
-          <button type="button" onclick="adminSetCustomXp('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#112030;border:1px solid #244260;color:#7dd3fc">XP Belirle</button>
-          <button type="button" onclick="adminSetStreak('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#1e2d26;border:1px solid #2a3d34;color:#ecf4ef">Seri Düzenle</button>
-          <button type="button" onclick="adminClearUserMistakes('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2b161b;border:1px solid #6e262e;color:#fda4af">Yanlışları Temizle</button>
-          <button type="button" onclick="adminResetUserRecords('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#221c38;border:1px solid #4c3b82;color:#d8ccff">Rekor Sıfırla</button>
-          <button type="button" onclick="adminResetUserPassword('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d">Şifre Sıfırla</button>
-          ${u.name.toLowerCase() !== 'arda' ? `<button type="button" onclick="adminDeleteUser('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#451219;border:1px solid #9b2c3a;color:#fecaca">Hesabı Sil</button>` : ''}
+      <div class="pt-3 space-y-3" style="border-top:1px solid #22352c;">
+        <div class="space-y-1.5">
+          <div class="text-[9px] font-black uppercase tracking-wider" style="color:#8ea398">Puan &amp; İlerleme</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="adminAdjustXp('${kEsc}', 100)" class="adm-btn" style="background:#132a1e;border-color:#25523b;color:#86efac">+100 XP</button>
+            <button type="button" onclick="adminAdjustXp('${kEsc}', 50)" class="adm-btn" style="background:#132a1e;border-color:#25523b;color:#86efac">+50 XP</button>
+            <button type="button" onclick="adminAdjustXp('${kEsc}', -50)" class="adm-btn" style="background:#2a1f10;border-color:#593a14;color:#fcd34d">-50 XP</button>
+            <button type="button" onclick="adminSetCustomXp('${kEsc}')" class="adm-btn" style="background:#112030;border-color:#244260;color:#7dd3fc">XP Belirle</button>
+            <button type="button" onclick="adminSetStreak('${kEsc}')" class="adm-btn" style="background:#1e2d26;border-color:#2a3d34;color:#ecf4ef">Seri</button>
+            <button type="button" onclick="adminSetGoetheScore('${kEsc}')" class="adm-btn" style="background:#221c38;border-color:#4c3b82;color:#d8ccff">Goethe</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[9px] font-black uppercase tracking-wider" style="color:#8ea398">Güvenlik &amp; Moderasyon</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="adminClearUserMistakes('${kEsc}')" class="adm-btn" style="background:#2b161b;border-color:#6e262e;color:#fda4af">Yanlışları Temizle</button>
+            <button type="button" onclick="adminResetUserStories('${kEsc}')" class="adm-btn" style="background:#1e2d26;border-color:#2a3d34;color:#cbd5e1">Hikâyeleri Sıfırla</button>
+            <button type="button" onclick="adminResetUserRecords('${kEsc}')" class="adm-btn" style="background:#221c38;border-color:#4c3b82;color:#d8ccff">Rekorları Sıfırla</button>
+            <button type="button" onclick="adminResetUserPassword('${kEsc}')" class="adm-btn" style="background:#2a1f10;border-color:#593a14;color:#fcd34d">Şifre Sıfırla</button>
+            ${!isAdm ? `<button type="button" onclick="adminToggleBanUser('${kEsc}')" class="adm-btn" style="background:${u.banned ? '#132a1e' : '#3d151d'};border-color:${u.banned ? '#2e9e60' : '#9b2c3a'};color:${u.banned ? '#86efac' : '#fecaca'}">${u.banned ? 'Engeli Kaldır' : '⛔ Askıya Al'}</button>` : ''}
+            ${!isAdm ? `<button type="button" onclick="adminDeleteUser('${kEsc}')" class="adm-btn" style="background:#451219;border-color:#9b2c3a;color:#fecaca">🗑 Hesabı Sil</button>` : ''}
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
-          <div class="rounded-xl p-2.5 space-y-1" style="background:#0f1713;border:1px solid #22322b;">
+          <div class="rounded-xl p-2.5 space-y-1" style="background:#0c1310;border:1px solid #22322b;">
             <div class="font-black" style="color:#fda4af">Son Yanlışları (${u.mistakes})</div>
-            ${recentMistakes.length ? recentMistakes.map(m => `<div class="truncate" style="color:#cbd5e1">• ${_admEsc(m.prompt || m.de || m.question || m.answer || m.key || '—')} <span style="color:#86efac">→ ${_admEsc(m.correct || m.answer || '')}</span></div>`).join('') : '<div style="color:#8ea398">Yanlış kaydı yok</div>'}
+            ${recentMistakes.length ? recentMistakes.map(m => `<div class="truncate" style="color:#cbd5e1">• ${_admEsc(m.prompt || m.de || m.question || m.main || m.key || '—')} <span style="color:#86efac">→ ${_admEsc(m.correct || m.answer || '')}</span></div>`).join('') : '<div style="color:#8ea398">Yanlış yok</div>'}
           </div>
-          <div class="rounded-xl p-2.5 space-y-1" style="background:#0f1713;border:1px solid #22322b;">
-            <div class="font-black" style="color:#7dd3fc">Eklediği Özel Kelimeler (${u.words})</div>
+          <div class="rounded-xl p-2.5 space-y-1" style="background:#0c1310;border:1px solid #22322b;">
+            <div class="font-black" style="color:#7dd3fc">Özel Kelimeler (${u.words})</div>
             ${customWords.length ? customWords.map(w => `<div class="truncate" style="color:#cbd5e1">• ${_admEsc(w.de || w.word || '—')} <span style="color:#94a89d">(${_admEsc(w.tr || '')})</span></div>`).join('') : '<div style="color:#8ea398">Özel kelime yok</div>'}
           </div>
         </div>
@@ -16758,18 +17086,13 @@ function renderAdminLogs() {
   if (!el) return;
   const userF = String(document.getElementById('admin-log-user-filter')?.value || '').toLowerCase();
   const q = String(document.getElementById('admin-log-search')?.value || '').trim().toLowerCase();
-
   const list = _adminCache.logs.filter(l => {
     if (userF && String(l.user || '').toLowerCase() !== userF) return false;
     if (q && !(String(l.action || '').toLowerCase().includes(q) || String(l.detail || '').toLowerCase().includes(q) || String(l.user || '').toLowerCase().includes(q))) return false;
     return true;
   });
-
-  if (!list.length) {
-    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Eşleşen hareket kaydı yok.</div>';
-    return;
-  }
-  el.innerHTML = list.map(l => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+  if (!list.length) { el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#141f1a;color:#94a89d">Kayıt yok.</div>'; return; }
+  el.innerHTML = list.map(l => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#141f1a;border:1px solid #22322b;">
     <div class="min-w-0">
       <span class="text-xs font-black" style="color:#6ee7b7">@${_admEsc(l.user)}</span>
       <span class="text-xs font-black mx-1.5" style="color:#ecf4ef">• ${_admEsc(l.action)}</span>
@@ -16790,25 +17113,64 @@ function renderAdminRooms() {
     if (st === 'declined' || st === 'cancelled') return 'background:#2b161b;color:#fda4af;border:1px solid #6e262e';
     return 'background:#1a2420;color:#94a89d;border:1px solid #26372f';
   };
-  if (!list.length) {
-    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Bu filtreye uygun oda yok.</div>';
-    return;
-  }
+  if (!list.length) { el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#141f1a;color:#94a89d">Oda yok.</div>'; return; }
   el.innerHTML = list.slice(0, 100).map(r => {
     const pEsc = _admEsc(r.path);
     const lblEsc = _admEsc(`${r.type} @${r.from}→@${r.to}`);
-    return `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+    return `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#141f1a;border:1px solid #22322b;">
       <div class="min-w-0">
         <div class="text-xs font-black" style="color:#ecf4ef">${_admEsc(r.type)} • @${_admEsc(r.from)} → @${_admEsc(r.to)}</div>
         <div class="text-[10px] font-bold" style="color:#94a89d">${_admEsc(r.info)} • ${_admFmtTime(r.ts)}</div>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
+      <div class="flex items-center gap-1.5">
         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase" style="${badgeColor(r.status)}">${_admEsc(r.status)}</span>
-        ${(r.status === 'pending' || r.status === 'active') ? `<button type="button" onclick="adminCancelRoom('${pEsc}','${lblEsc}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#2a1f10;color:#fcd34d;border:1px solid #593a14">Kapat</button>` : ''}
-        <button type="button" onclick="adminDeleteRoom('${pEsc}','${lblEsc}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#2b161b;color:#fda4af;border:1px solid #6e262e">Sil</button>
+        ${(r.status === 'pending' || r.status === 'active') ? `<button type="button" onclick="adminCancelRoom('${pEsc}','${lblEsc}')" class="adm-btn" style="background:#2a1f10;color:#fcd34d;border-color:#593a14">Kapat</button>` : ''}
+        <button type="button" onclick="adminDeleteRoom('${pEsc}','${lblEsc}')" class="adm-btn" style="background:#2b161b;color:#fda4af;border-color:#6e262e">Sil</button>
       </div>
     </div>`;
   }).join('');
+}
+
+function renderAdminSystemTab() {
+  const annBadge = document.getElementById('adm-ann-badge');
+  const annTxt = document.getElementById('adm-ann-text');
+  const ann = _adminCache.announcement;
+  if (annBadge) {
+    if (ann && ann.text) { annBadge.textContent = 'Yayında'; annBadge.style.background = '#132f21'; annBadge.style.color = '#6ee7b7'; }
+    else { annBadge.textContent = 'Pasif'; annBadge.style.background = '#1c2923'; annBadge.style.color = '#94a89d'; }
+  }
+  if (annTxt && !annTxt.value && ann && ann.text) annTxt.value = ann.text;
+
+  const maint = Boolean(_adminCache.config && _adminCache.config.maintenance);
+  const mBadge = document.getElementById('adm-maint-badge');
+  const mBtn = document.getElementById('adm-maint-btn');
+  const mMsg = document.getElementById('adm-maint-msg');
+  if (mBadge) {
+    mBadge.textContent = maint ? 'AÇIK' : 'Kapalı';
+    mBadge.style.background = maint ? '#3d121d' : '#132a1e';
+    mBadge.style.color = maint ? '#fecaca' : '#86efac';
+  }
+  if (mBtn) {
+    mBtn.textContent = maint ? '🔓 Bakım Modunu Kapat' : '🔒 Bakım Modunu Aç';
+    mBtn.style.background = maint ? '#132a1e' : '#2a1f10';
+    mBtn.style.color = maint ? '#86efac' : '#fcd34d';
+  }
+  if (mMsg && !mMsg.value && _adminCache.config && _adminCache.config.message) mMsg.value = _adminCache.config.message;
+
+  const gwEntries = Object.entries(_adminCache.globalWords || {});
+  const gwCnt = document.getElementById('adm-gwords-count');
+  const gwList = document.getElementById('admin-global-words-list');
+  if (gwCnt) gwCnt.textContent = `${gwEntries.length} kelime`;
+  if (gwList) {
+    gwList.innerHTML = gwEntries.length ? gwEntries.slice(-60).reverse().map(([k, v]) => {
+      const de = (v && typeof v === 'object') ? (v.de || v.word || k) : k;
+      const tr = (v && typeof v === 'object') ? (v.tr || '') : '';
+      return `<div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2" style="background:#0c1310;border:1px solid #22322b;">
+        <span class="text-xs font-bold truncate" style="color:#ecf4ef">${_admEsc(de)} <span style="color:#94a89d">${tr ? '— ' + _admEsc(tr) : ''}</span></span>
+        <button type="button" onclick="adminDeleteGlobalWord('${_admEsc(k)}')" class="adm-btn" style="background:#2b161b;border-color:#6e262e;color:#fda4af">Sil</button>
+      </div>`;
+    }).join('') : '<div class="text-xs font-bold" style="color:#8ea398">Ortak bulut kelimesi yok.</div>';
+  }
 }
 
 async function refreshAdminPanel() {
@@ -16817,16 +17179,22 @@ async function refreshAdminPanel() {
   const syncEl = document.getElementById('admin-last-sync');
   if (syncEl) syncEl.textContent = 'Yükleniyor...';
   try {
-    const [usersRaw, lbRaw, logsRaw, vsRaw, bgRaw, hmRaw] = await Promise.all([
+    const [usersRaw, lbRaw, logsRaw, vsRaw, bgRaw, hmRaw, gwRaw, annRaw, cfgRaw] = await Promise.all([
       fetch(`${base}/deutschlab_users.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`${base}/deutschlab_vs/leaderboard.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`${base}/deutschlab_admin/logs.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`${base}/deutschlab_vs/rooms.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`${base}/deutschlab_minigames/boggle.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_minigames/hangman.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch(`${base}/deutschlab_minigames/hangman.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_global_words.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_admin/announcement.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_admin/config.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
     _adminCache.rawUsers = (usersRaw && typeof usersRaw === 'object') ? usersRaw : {};
+    _adminCache.globalWords = (gwRaw && typeof gwRaw === 'object') ? gwRaw : {};
+    _adminCache.announcement = (annRaw && typeof annRaw === 'object') ? annRaw : null;
+    _adminCache.config = (cfgRaw && typeof cfgRaw === 'object') ? cfgRaw : { maintenance: false, message: '' };
 
     const userMap = new Map();
     Object.entries(_adminCache.rawUsers).forEach(([fbKey, val]) => {
@@ -16834,9 +17202,7 @@ async function refreshAdminPanel() {
       const statsObj = (val.stats && typeof val.stats === 'object') ? val.stats : {};
       const ws = (val.wordleState && typeof val.wordleState === 'object' && val.wordleState.stats) ? val.wordleState.stats : {};
       userMap.set(fbKey.toLowerCase(), {
-        key: fbKey.toLowerCase(),
-        fbKey,
-        name: val.username || fbKey,
+        key: fbKey.toLowerCase(), fbKey, name: val.username || fbKey,
         xp: Number(statsObj.xp || val.xp || 0),
         streak: Number(statsObj.streak || val.streak || 0),
         stories: Array.isArray(val.storiesDone) ? val.storiesDone.length : (val.storiesDone && typeof val.storiesDone === 'object' ? Object.keys(val.storiesDone).length : 0),
@@ -16844,12 +17210,10 @@ async function refreshAdminPanel() {
         words: Array.isArray(val.customWords) ? val.customWords.length : 0,
         srsCount: (val.srsData && typeof val.srsData === 'object') ? Object.keys(val.srsData).length : 0,
         goethe: (val.bestGoetheScore !== null && val.bestGoetheScore !== undefined && Number.isFinite(Number(val.bestGoetheScore))) ? Number(val.bestGoetheScore) : null,
-        wcBest: Number(val.wcBest || 0),
-        abBest: Number(val.abBest || 0),
-        bgBest: Number(val.bgBest || 0),
-        wordlePlayed: Number(ws.played || 0),
-        wordleWon: Number(ws.won || 0),
+        wcBest: Number(val.wcBest || 0), abBest: Number(val.abBest || 0), bgBest: Number(val.bgBest || 0), hsBest: Number(val.hsBest || 0),
+        wordlePlayed: Number(ws.played || 0), wordleWon: Number(ws.won || 0),
         hasPassword: Boolean(val.passwordHash),
+        banned: Boolean(val.banned),
         updatedAt: val.updatedAt || val.lastSeen || val.lastLogin || 0
       });
     });
@@ -16860,8 +17224,8 @@ async function refreshAdminPanel() {
         const k = key.toLowerCase();
         const prev = userMap.get(k) || {
           key: k, fbKey: key, name: val.name || key, xp: 0, streak: 0, stories: 0, mistakes: 0,
-          words: 0, srsCount: 0, goethe: null, wcBest: 0, abBest: 0, bgBest: 0,
-          wordlePlayed: 0, wordleWon: 0, hasPassword: false, updatedAt: 0
+          words: 0, srsCount: 0, goethe: null, wcBest: 0, abBest: 0, bgBest: 0, hsBest: 0,
+          wordlePlayed: 0, wordleWon: 0, hasPassword: false, banned: false, updatedAt: 0
         };
         prev.xp = Math.max(prev.xp, Number(val.xp || 0));
         prev.streak = Math.max(prev.streak, Number(val.streak || 0));
@@ -16877,25 +17241,12 @@ async function refreshAdminPanel() {
       : [];
 
     const allRooms = [];
-    if (vsRaw && typeof vsRaw === 'object') {
-      Object.entries(vsRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_vs/rooms/${id}`, type: '⚔️ Düello', from: r.from, to: r.to, status: r.status || '—', info: Array.isArray(r.questions) ? `${r.questions.length} soru` : 'Düello', ts: r.createdAt });
-      });
-    }
-    if (bgRaw && typeof bgRaw === 'object') {
-      Object.entries(bgRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/boggle/${id}`, type: '🔠 Harf Avı', from: r.from, to: r.to, status: r.status || '—', info: `${r.fromScore || 0} – ${r.toScore || 0} puan`, ts: r.createdAt });
-      });
-    }
-    if (hmRaw && typeof hmRaw === 'object') {
-      Object.entries(hmRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/hangman/${id}`, type: '🪢 Adam Asmaca', from: r.from, to: r.to, status: r.status || '—', info: `Kelime: ${r.word || '—'}${r.hint ? ' (' + r.hint + ')' : ''}`, ts: r.createdAt });
-      });
-    }
+    if (vsRaw && typeof vsRaw === 'object') Object.entries(vsRaw).forEach(([id, r]) => { if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_vs/rooms/${id}`, type: '⚔️ Düello', from: r.from, to: r.to, status: r.status || '—', info: Array.isArray(r.questions) ? `${r.questions.length} soru` : 'Düello', ts: r.createdAt }); });
+    if (bgRaw && typeof bgRaw === 'object') Object.entries(bgRaw).forEach(([id, r]) => { if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/boggle/${id}`, type: '🔠 Harf Avı', from: r.from, to: r.to, status: r.status || '—', info: `${r.fromScore || 0} – ${r.toScore || 0} puan`, ts: r.createdAt }); });
+    if (hmRaw && typeof hmRaw === 'object') Object.entries(hmRaw).forEach(([id, r]) => { if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/hangman/${id}`, type: '🪢 Adam Asmaca', from: r.from, to: r.to, status: r.status || '—', info: `Kelime: ${r.word || '—'}${r.hint ? ' (' + r.hint + ')' : ''}`, ts: r.createdAt }); });
     allRooms.sort((a, b) => ((typeof _parseInviteTs === 'function' ? _parseInviteTs(b.ts) : 0) - (typeof _parseInviteTs === 'function' ? _parseInviteTs(a.ts) : 0)));
     _adminCache.rooms = allRooms;
 
-    // Populate log user filter dropdown
     const logSel = document.getElementById('admin-log-user-filter');
     if (logSel) {
       const curVal = logSel.value;
@@ -16904,33 +17255,36 @@ async function refreshAdminPanel() {
       logSel.value = curVal;
     }
 
-    // 6 KPI cards
     const totalXp = _adminCache.users.reduce((acc, u) => acc + u.xp, 0);
     const totalStories = _adminCache.users.reduce((acc, u) => acc + u.stories, 0);
     const pendingRooms = _adminCache.rooms.filter(r => r.status === 'pending').length;
     const activeRooms = _adminCache.rooms.filter(r => r.status === 'active').length;
     const kpiEl = document.getElementById('admin-kpi-row');
     if (kpiEl) {
-      const card = (lbl, val, col) => `<div class="rounded-2xl p-2.5" style="background:#16221c;border:1px solid #26372f;">
-        <div class="text-[9px] font-black uppercase tracking-wider" style="color:#8ea398">${lbl}</div>
-        <div class="text-lg font-black mt-0.5" style="color:${col}">${val}</div>
+      const kpi = (ico, bg, lbl, val, col) => `<div class="adm-kpi">
+        <div class="adm-kpi-ico" style="background:${bg}">${ico}</div>
+        <div class="min-w-0">
+          <div class="text-[9px] font-black uppercase tracking-wider truncate" style="color:#8ea398">${lbl}</div>
+          <div class="text-base font-black tabular-nums leading-tight" style="color:${col}">${val}</div>
+        </div>
       </div>`;
       kpiEl.innerHTML =
-        card('Kullanıcı', _adminCache.users.length, '#6ee7b7') +
-        card('Toplam XP', totalXp, '#7dd3fc') +
-        card('Hikâye', totalStories, '#86efac') +
-        card('Bekleyen', pendingRooms, '#fcd34d') +
-        card('Aktif Oda', activeRooms, '#c4b5fd') +
-        card('Log', _adminCache.logs.length, '#fda4af');
+        kpi('👥', '#132f21', 'Kullanıcı', _adminCache.users.length, '#6ee7b7') +
+        kpi('⭐', '#112030', 'Toplam XP', totalXp, '#7dd3fc') +
+        kpi('📖', '#152b20', 'Hikâye', totalStories, '#86efac') +
+        kpi('⏳', '#2a1f10', 'Bekleyen', pendingRooms, '#fcd34d') +
+        kpi('⚔️', '#221c38', 'Aktif Oda', activeRooms, '#c4b5fd') +
+        kpi('📜', '#2b161b', 'Hareket', _adminCache.logs.length, '#fda4af');
     }
 
     renderAdminUsers();
     renderAdminLogs();
     renderAdminRooms();
+    renderAdminSystemTab();
 
-    if (syncEl) syncEl.textContent = 'Güncellendi: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    if (syncEl) syncEl.textContent = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   } catch (e) {
-    if (syncEl) syncEl.textContent = 'Yükleme hatası';
+    if (syncEl) syncEl.textContent = 'Hata';
   }
 }
 
@@ -16966,21 +17320,15 @@ async function refreshAdminPanel() {
   }
   if (typeof hmAcceptRoom === 'function') {
     const _origHmAccAdm = hmAcceptRoom;
-    hmAcceptRoom = async function(id) {
-      logAdminEvent('Adam Asmaca Kabul', id);
-      return await _origHmAccAdm.apply(this, arguments);
-    };
+    hmAcceptRoom = async function(id) { logAdminEvent('Adam Asmaca Kabul', id); return await _origHmAccAdm.apply(this, arguments); };
   }
   if (typeof bgAcceptRoom === 'function') {
     const _origBgAccAdm = bgAcceptRoom;
-    bgAcceptRoom = async function(id) {
-      logAdminEvent('Harf Avı Kabul', id);
-      return await _origBgAccAdm.apply(this, arguments);
-    };
+    bgAcceptRoom = async function(id) { logAdminEvent('Harf Avı Kabul', id); return await _origBgAccAdm.apply(this, arguments); };
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAdminButtonVisibility);
-  else syncAdminButtonVisibility();
-  setTimeout(syncAdminButtonVisibility, 300);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { syncAdminButtonVisibility(); checkGlobalAnnouncementAndMaintenance(); });
+  else { syncAdminButtonVisibility(); checkGlobalAnnouncementAndMaintenance(); }
+  setTimeout(checkGlobalAnnouncementAndMaintenance, 600);
 })();
 </script>
 
