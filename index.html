@@ -1431,6 +1431,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.mode-card,.dl-cta-card{transition:none!important}}
 
+
+/* === ADMIN PANELİ EN ÜST KATMAN (Z-INDEX FIX) === */
+#admin-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 2147483500 !important;
+  background: rgba(5, 9, 7, 0.86) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+#admin-modal.hidden {
+  display: none !important;
+}
+#admin-modal > .admin-dialog {
+  position: relative !important;
+  z-index: 2147483501 !important;
+  width: 100%;
+  max-width: 980px;
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #101814;
+  border: 1.5px solid #26372f;
+  color: #ecf4ef;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+}
+body.admin-open {
+  overflow: hidden !important;
+}
+body.admin-open .home-seg-3 {
+  z-index: 1 !important;
+}
+body.admin-open #bottom-nav,
+body.admin-open header.sticky,
+body.admin-open #mg-global-alert {
+  z-index: 2 !important;
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -15959,42 +16010,99 @@ if (document.readyState === 'loading') {
   <div id="mg-global-alert-list" class="space-y-1.5"></div>
 </div>
 
-<!-- ADMIN PANELİ MODALI (SADECE arda HESABI) -->
-<div id="admin-modal" class="hidden fixed inset-0 z-[2147482000] flex items-center justify-center p-3 sm:p-5" style="background:rgba(6,10,8,.82);backdrop-filter:blur(6px);" onclick="if(event.target===this) closeAdminModal()">
-  <div class="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl" style="background:#121b17;border:1.5px solid #26372f;color:#ecf4ef;">
-    <div class="flex items-center justify-between gap-3 px-5 py-4" style="background:#15201b;border-bottom:1px solid #26372f;">
+<!-- ADMIN PANELİ MODALI (SADECE arda HESABI — EN ÜST KATMAN) -->
+<div id="admin-modal" class="hidden" onclick="if(event.target===this) closeAdminModal()">
+  <div class="admin-dialog">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5" style="background:#141f1a;border-bottom:1px solid #26372f;">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-lg" style="background:#132a1e;border:1px solid #25523b;">🛡️</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-lg shrink-0" style="background:#132a1e;border:1px solid #25523b;">🛡️</span>
         <div class="min-w-0">
           <div class="font-black text-sm sm:text-base truncate" style="color:#ecf4ef">DeutschLab Admin Paneli</div>
-          <div class="text-[10px] font-bold" style="color:#6ee7b7">Sadece @arda hesabına özel • Canlı Firebase verileri</div>
+          <div class="text-[10px] font-bold truncate" style="color:#6ee7b7">@arda yönetim merkezi • Kullanıcı müdahale &amp; canlı izleme</div>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="refreshAdminPanel()" class="px-3 py-1.5 rounded-xl text-xs font-black transition" style="background:#1e2d26;border:1px solid #2a3d34;color:#86efac;">↻ Yenile</button>
-        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl text-sm font-black flex items-center justify-center" style="background:#1c2923;border:1px solid #2a3d34;color:#94a89d;">✕</button>
+        <button type="button" onclick="refreshAdminPanel()" class="px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1e2d26;border:1px solid #2a3d34;color:#86efac;">↻ Yenile</button>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl text-sm font-black flex items-center justify-center" style="background:#1c2923;border:1px solid #2a3d34;color:#cbd5e1;">✕</button>
       </div>
     </div>
 
-    <div class="flex items-center gap-2 px-5 pt-3 pb-2 flex-wrap" style="border-bottom:1px solid #1e2d26;">
-      <button type="button" data-admtab="users" onclick="setAdminTab('users')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">👥 Kullanıcılar</button>
-      <button type="button" data-admtab="logs" onclick="setAdminTab('logs')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">📜 Canlı Hareketler</button>
-      <button type="button" data-admtab="rooms" onclick="setAdminTab('rooms')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">🎮 Odalar &amp; Maçlar</button>
+    <div class="flex items-center gap-2 px-4 sm:px-5 pt-3 pb-2 flex-wrap" style="border-bottom:1px solid #1e2d26;background:#111a16;">
+      <button type="button" data-admtab="users" onclick="setAdminTab('users')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">👥 Kullanıcılar</button>
+      <button type="button" data-admtab="logs" onclick="setAdminTab('logs')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">📜 Canlı Hareketler</button>
+      <button type="button" data-admtab="rooms" onclick="setAdminTab('rooms')" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-black" style="background:#1a2620;color:#94a89d;">🎮 Odalar &amp; Maçlar</button>
       <span id="admin-last-sync" class="ml-auto text-[10px] font-bold" style="color:#8ea398"></span>
     </div>
 
     <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
-      <div id="admin-kpi-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-      <div id="admin-panel-users" class="space-y-2.5"></div>
-      <div id="admin-panel-logs" class="hidden space-y-2.5"></div>
-      <div id="admin-panel-rooms" class="hidden space-y-2.5"></div>
+      <div id="admin-kpi-row" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+
+      <!-- KULLANICILAR -->
+      <div id="admin-panel-users" class="space-y-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <input id="admin-user-search" type="text" placeholder="Kullanıcı ara (@isim)..." oninput="renderAdminUsers()"
+            class="flex-1 min-w-[180px] px-3 py-2 rounded-xl text-xs font-bold"
+            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;" />
+          <select id="admin-user-sort" onchange="renderAdminUsers()" class="px-3 py-2 rounded-xl text-xs font-bold"
+            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+            <option value="xp">Sırala: En Yüksek XP</option>
+            <option value="updated">Sırala: Son Aktif</option>
+            <option value="streak">Sırala: En Yüksek Seri</option>
+            <option value="mistakes">Sırala: En Çok Yanlış</option>
+            <option value="stories">Sırala: En Çok Hikâye</option>
+          </select>
+        </div>
+        <div id="admin-users-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- CANLI HAREKETLER -->
+      <div id="admin-panel-logs" class="hidden space-y-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="admin-log-user-filter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl text-xs font-bold"
+            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+            <option value="">Tüm Kullanıcılar</option>
+          </select>
+          <input id="admin-log-search" type="text" placeholder="İşlem veya detay ara..." oninput="renderAdminLogs()"
+            class="flex-1 min-w-[160px] px-3 py-2 rounded-xl text-xs font-bold"
+            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;" />
+          <button type="button" onclick="adminClearLogs()" class="px-3 py-2 rounded-xl text-xs font-black"
+            style="background:#2b161b;border:1px solid #6e262e;color:#fda4af;">Logları Temizle</button>
+        </div>
+        <div id="admin-logs-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- ODALAR & MAÇLAR -->
+      <div id="admin-panel-rooms" class="hidden space-y-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="admin-room-status-filter" onchange="renderAdminRooms()" class="px-3 py-2 rounded-xl text-xs font-bold"
+            style="background:#0d1411;border:1px solid #26372f;color:#ecf4ef;">
+            <option value="">Tüm Durumlar</option>
+            <option value="pending">Bekleyen</option>
+            <option value="active">Aktif</option>
+            <option value="finished">Biten</option>
+            <option value="expired">Süresi Dolan</option>
+            <option value="cancelled">İptal Edilen</option>
+            <option value="declined">Reddedilen</option>
+          </select>
+          <button type="button" onclick="adminCleanExpiredRooms()" class="px-3 py-2 rounded-xl text-xs font-black"
+            style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d;">🧹 Eski/İptal Odaları Temizle</button>
+        </div>
+        <div id="admin-rooms-list" class="space-y-2"></div>
+      </div>
     </div>
   </div>
 </div>
 
-
 <script>
-/* === ADMIN PANELİ (SADECE arda HESABINA ÖZEL) & AKTİVİTE LOG === */
+/* === ADMIN PANELİ (SADECE arda HESABINA ÖZEL — GELİŞMİŞ YÖNETİM) === */
+const _adminCache = {
+  users: [],
+  rawUsers: {},
+  logs: [],
+  rooms: []
+};
+const _adminExpandedUsers = new Set();
+
 function isAdminUser() {
   try {
     const raw = (typeof activeUsername !== 'undefined' && activeUsername)
@@ -16015,6 +16123,7 @@ function syncAdminButtonVisibility() {
     btn.classList.remove('flex');
     const modal = document.getElementById('admin-modal');
     if (modal) modal.classList.add('hidden');
+    document.body.classList.remove('admin-open');
   }
 }
 
@@ -16027,7 +16136,7 @@ function _admEsc(s) {
 }
 
 function _admFmtTime(ts) {
-  const n = typeof _parseInviteTs === 'function' ? _parseInviteTs(ts) : (Number(ts) || 0);
+  const n = (typeof _parseInviteTs === 'function') ? _parseInviteTs(ts) : (Number(ts) || 0);
   if (!n) return '—';
   const d = new Date(n);
   return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -16074,7 +16183,11 @@ function openAdminModal() {
     return;
   }
   const modal = document.getElementById('admin-modal');
-  if (modal) modal.classList.remove('hidden');
+  if (!modal) return;
+  // Her zaman body'nin en sonuna taşı ki hiçbir stacking context altında kalmasın
+  if (modal.parentNode !== document.body) document.body.appendChild(modal);
+  modal.classList.remove('hidden');
+  document.body.classList.add('admin-open');
   setAdminTab(_adminActiveTab);
   refreshAdminPanel();
 }
@@ -16082,6 +16195,341 @@ function openAdminModal() {
 function closeAdminModal() {
   const modal = document.getElementById('admin-modal');
   if (modal) modal.classList.add('hidden');
+  document.body.classList.remove('admin-open');
+}
+
+function toggleAdminUserDetail(key) {
+  if (_adminExpandedUsers.has(key)) _adminExpandedUsers.delete(key);
+  else _adminExpandedUsers.add(key);
+  renderAdminUsers();
+}
+
+// === ADMIN KULLANICI MÜDAHALE FONKSİYONLARI ===
+async function adminAdjustXp(userKey, delta) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  const nextXp = Math.max(0, Math.round(u.xp + Number(delta || 0)));
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/xp.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextXp)
+    });
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/updatedAt.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Date.now())
+    });
+    logAdminEvent('Admin XP Güncelledi', `@${u.name}: ${u.xp} → ${nextXp}`);
+    if (typeof showToast === 'function') showToast(`@${u.name} XP güncellendi: ${nextXp}`);
+    // Eğer kendi hesabımızı düzenlediysek yereli de eşitle
+    if (u.name.toLowerCase() === 'arda' && typeof stats !== 'undefined') {
+      stats.xp = nextXp;
+      try { localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats)); } catch (e) {}
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    }
+    refreshAdminPanel();
+  } catch (e) {
+    if (typeof showToast === 'function') showToast('XP güncellenemedi.');
+  }
+}
+
+async function adminSetCustomXp(userKey) {
+  if (!isAdminUser()) return;
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  const inp = prompt(`@${u.name} için yeni XP değerini gir (mevcut: ${u.xp}):`, String(u.xp));
+  if (inp === null) return;
+  const val = parseInt(inp, 10);
+  if (!Number.isFinite(val) || val < 0) { if (typeof showToast === 'function') showToast('Geçerli bir sayı gir.'); return; }
+  await adminAdjustXp(userKey, val - u.xp);
+}
+
+async function adminSetStreak(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  const inp = prompt(`@${u.name} için yeni seri (gün) değerini gir (mevcut: ${u.streak}):`, String(u.streak));
+  if (inp === null) return;
+  const val = parseInt(inp, 10);
+  if (!Number.isFinite(val) || val < 0) { if (typeof showToast === 'function') showToast('Geçerli bir sayı gir.'); return; }
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/stats/streak.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val)
+    });
+    logAdminEvent('Admin Seri Güncelledi', `@${u.name}: ${u.streak} → ${val}`);
+    if (typeof showToast === 'function') showToast(`@${u.name} serisi ${val} yapıldı.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminClearUserMistakes(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  if (!confirm(`@${u.name} hesabındaki ${u.mistakes} yanlış kaydının tamamı silinsin mi?`)) return;
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/mistakes.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([])
+    });
+    logAdminEvent('Admin Yanlışları Temizledi', `@${u.name} (${u.mistakes} kayıt)`);
+    if (typeof showToast === 'function') showToast(`@${u.name} yanlışları temizlendi.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminResetUserPassword(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  if (!confirm(`@${u.name} hesabının mevcut şifresi sıfırlansın mı?
+(Kullanıcı bir sonraki girişte kendi yeni şifresini belirler.)`)) return;
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/passwordHash.json`, {
+      method: 'DELETE'
+    });
+    logAdminEvent('Admin Şifre Sıfırladı', `@${u.name}`);
+    if (typeof showToast === 'function') showToast(`@${u.name} şifresi sıfırlandı.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminResetUserRecords(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  if (!confirm(`@${u.name} hesabının mini oyun rekorları (Kelime Türetme, Artikel Blitz, Harf Avı) sıfırlansın mı?`)) return;
+  try {
+    await Promise.all([
+      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/wcBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }),
+      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/abBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }),
+      fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}/bgBest.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' })
+    ]);
+    logAdminEvent('Admin Rekorları Sıfırladı', `@${u.name}`);
+    if (typeof showToast === 'function') showToast(`@${u.name} oyun rekorları sıfırlandı.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminDeleteUser(userKey) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  const u = _adminCache.users.find(x => x.key === userKey);
+  if (!u) return;
+  if (u.name.toLowerCase() === 'arda') {
+    if (typeof showToast === 'function') showToast('Ana admin hesabı (@arda) buradan silinemez.');
+    return;
+  }
+  if (!confirm(`DİKKAT: @${u.name} hesabı ve tüm bulut verileri kalıcı olarak silinecek. Emin misin?`)) return;
+  const verify = prompt(`Onaylamak için kullanıcı adını yaz: ${u.name}`);
+  if (String(verify || '').trim().toLowerCase() !== u.name.toLowerCase()) {
+    if (typeof showToast === 'function') showToast('İptal edildi.');
+    return;
+  }
+  try {
+    await fetch(`${base}/deutschlab_users/${encodeURIComponent(u.fbKey)}.json`, { method: 'DELETE' });
+    logAdminEvent('Admin Hesap Sildi', `@${u.name}`);
+    if (typeof showToast === 'function') showToast(`@${u.name} hesabı silindi.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+// === ADMIN ODA / LOG MÜDAHALE FONKSİYONLARI ===
+async function adminCancelRoom(path, label) {
+  if (!isAdminUser()) return;
+  const base = _admBaseUrl();
+  try {
+    await fetch(`${base}/${path}/status.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('cancelled')
+    });
+    logAdminEvent('Admin Odayı Kapatı', label);
+    if (typeof showToast === 'function') showToast('Oda iptal edildi.');
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminDeleteRoom(path, label) {
+  if (!isAdminUser()) return;
+  if (!confirm(`${label} odası kalıcı olarak silinsin mi?`)) return;
+  const base = _admBaseUrl();
+  try {
+    await fetch(`${base}/${path}.json`, { method: 'DELETE' });
+    logAdminEvent('Admin Odayı Sildi', label);
+    if (typeof showToast === 'function') showToast('Oda silindi.');
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminCleanExpiredRooms() {
+  if (!isAdminUser()) return;
+  const toDelete = _adminCache.rooms.filter(r => ['expired', 'cancelled', 'declined'].includes(r.status));
+  if (!toDelete.length) {
+    if (typeof showToast === 'function') showToast('Temizlenecek eski/iptal oda yok.');
+    return;
+  }
+  if (!confirm(`${toDelete.length} adet eski/iptal/reddedilmiş oda silinsin mi?`)) return;
+  const base = _admBaseUrl();
+  try {
+    await Promise.all(toDelete.map(r => fetch(`${base}/${r.path}.json`, { method: 'DELETE' }).catch(() => {})));
+    logAdminEvent('Admin Odaları Temizledi', `${toDelete.length} oda silindi`);
+    if (typeof showToast === 'function') showToast(`${toDelete.length} eski oda temizlendi.`);
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+async function adminClearLogs() {
+  if (!isAdminUser()) return;
+  if (!confirm('Tüm canlı hareket logları temizlensin mi?')) return;
+  const base = _admBaseUrl();
+  try {
+    await fetch(`${base}/deutschlab_admin/logs.json`, { method: 'DELETE' });
+    if (typeof showToast === 'function') showToast('Loglar temizlendi.');
+    refreshAdminPanel();
+  } catch (e) {}
+}
+
+// === RENDER FONKSİYONLARI ===
+function renderAdminUsers() {
+  const el = document.getElementById('admin-users-list');
+  if (!el) return;
+  const q = String(document.getElementById('admin-user-search')?.value || '').trim().toLowerCase().replace(/^@+/, '');
+  const sortBy = document.getElementById('admin-user-sort')?.value || 'xp';
+
+  let list = _adminCache.users.filter(u => !q || u.name.toLowerCase().includes(q));
+  list.sort((a, b) => {
+    if (sortBy === 'updated') return ((typeof _parseInviteTs === 'function' ? _parseInviteTs(b.updatedAt) : Number(b.updatedAt) || 0) - (typeof _parseInviteTs === 'function' ? _parseInviteTs(a.updatedAt) : Number(a.updatedAt) || 0));
+    if (sortBy === 'streak') return b.streak - a.streak;
+    if (sortBy === 'mistakes') return b.mistakes - a.mistakes;
+    if (sortBy === 'stories') return b.stories - a.stories;
+    return (b.xp - a.xp) || (b.streak - a.streak);
+  });
+
+  if (!list.length) {
+    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Aramana uygun kullanıcı bulunamadı.</div>';
+    return;
+  }
+
+  el.innerHTML = list.map(u => {
+    const isExp = _adminExpandedUsers.has(u.key);
+    const kEsc = _admEsc(u.key);
+    const raw = _adminCache.rawUsers[u.fbKey] || {};
+    const recentMistakes = Array.isArray(raw.mistakes) ? raw.mistakes.slice(-6).reverse() : [];
+    const customWords = Array.isArray(raw.customWords) ? raw.customWords.slice(-6).reverse() : [];
+    return `<div class="rounded-2xl p-3.5 space-y-2.5" style="background:#16221c;border:1px solid ${isExp ? '#3c6e54' : '#26372f'};">
+      <div class="flex items-start justify-between gap-3 flex-wrap">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-black text-sm" style="color:#ecf4ef">@${_admEsc(u.name)}</span>
+            ${u.name.toLowerCase() === 'arda' ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#132a1e;border:1px solid #2e9e60;color:#6ee7b7">ADMIN</span>' : ''}
+            ${u.hasPassword ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#112030;color:#7dd3fc">🔒 Şifreli</span>' : '<span class="px-2 py-0.5 rounded-full text-[9px] font-black" style="background:#2a1f10;color:#fcd34d">Şifresiz</span>'}
+          </div>
+          <div class="text-[10px] font-bold mt-0.5" style="color:#8ea398">Son aktif: ${_admFmtTime(u.updatedAt)}</div>
+        </div>
+        <button type="button" onclick="toggleAdminUserDetail('${kEsc}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black"
+          style="background:${isExp ? '#2e9e60' : '#1e2d26'};color:${isExp ? '#fff' : '#86efac'};border:1px solid #2e5942;">
+          ${isExp ? 'Yönetimi Gizle ▲' : 'Detay &amp; Müdahale ▾'}
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-black">
+        <span class="px-2 py-1 rounded-lg" style="background:#112030;color:#7dd3fc">⭐ ${u.xp} XP</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#2a1f10;color:#fcd34d">🔥 ${u.streak} seri</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#132a1e;color:#86efac">📖 ${u.stories} hikâye</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#2b161b;color:#fda4af">🔁 ${u.mistakes} yanlış</span>
+        ${u.goethe !== null ? `<span class="px-2 py-1 rounded-lg" style="background:#221c38;color:#d8ccff">🎓 Goethe: ${u.goethe}</span>` : ''}
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔗 Türetme: ${u.wcBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">⚡ Blitz: ${u.abBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🔠 Avı: ${u.bgBest}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🟩 Wordle: ${u.wordleWon}/${u.wordlePlayed}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🧠 SRS: ${u.srsCount}</span>
+        <span class="px-2 py-1 rounded-lg" style="background:#1a2420;color:#cbd5e1">🗂️ +${u.words} kelime</span>
+      </div>
+
+      ${isExp ? `
+      <div class="pt-2.5 space-y-3" style="border-top:1px solid #26372f;">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="adminAdjustXp('${kEsc}', 50)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#132a1e;border:1px solid #25523b;color:#86efac">+50 XP</button>
+          <button type="button" onclick="adminAdjustXp('${kEsc}', -50)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d">-50 XP</button>
+          <button type="button" onclick="adminSetCustomXp('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#112030;border:1px solid #244260;color:#7dd3fc">XP Belirle</button>
+          <button type="button" onclick="adminSetStreak('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#1e2d26;border:1px solid #2a3d34;color:#ecf4ef">Seri Düzenle</button>
+          <button type="button" onclick="adminClearUserMistakes('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2b161b;border:1px solid #6e262e;color:#fda4af">Yanlışları Temizle</button>
+          <button type="button" onclick="adminResetUserRecords('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#221c38;border:1px solid #4c3b82;color:#d8ccff">Rekor Sıfırla</button>
+          <button type="button" onclick="adminResetUserPassword('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#2a1f10;border:1px solid #593a14;color:#fcd34d">Şifre Sıfırla</button>
+          ${u.name.toLowerCase() !== 'arda' ? `<button type="button" onclick="adminDeleteUser('${kEsc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black" style="background:#451219;border:1px solid #9b2c3a;color:#fecaca">Hesabı Sil</button>` : ''}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+          <div class="rounded-xl p-2.5 space-y-1" style="background:#0f1713;border:1px solid #22322b;">
+            <div class="font-black" style="color:#fda4af">Son Yanlışları (${u.mistakes})</div>
+            ${recentMistakes.length ? recentMistakes.map(m => `<div class="truncate" style="color:#cbd5e1">• ${_admEsc(m.prompt || m.de || m.question || m.answer || m.key || '—')} <span style="color:#86efac">→ ${_admEsc(m.correct || m.answer || '')}</span></div>`).join('') : '<div style="color:#8ea398">Yanlış kaydı yok</div>'}
+          </div>
+          <div class="rounded-xl p-2.5 space-y-1" style="background:#0f1713;border:1px solid #22322b;">
+            <div class="font-black" style="color:#7dd3fc">Eklediği Özel Kelimeler (${u.words})</div>
+            ${customWords.length ? customWords.map(w => `<div class="truncate" style="color:#cbd5e1">• ${_admEsc(w.de || w.word || '—')} <span style="color:#94a89d">(${_admEsc(w.tr || '')})</span></div>`).join('') : '<div style="color:#8ea398">Özel kelime yok</div>'}
+          </div>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderAdminLogs() {
+  const el = document.getElementById('admin-logs-list');
+  if (!el) return;
+  const userF = String(document.getElementById('admin-log-user-filter')?.value || '').toLowerCase();
+  const q = String(document.getElementById('admin-log-search')?.value || '').trim().toLowerCase();
+
+  const list = _adminCache.logs.filter(l => {
+    if (userF && String(l.user || '').toLowerCase() !== userF) return false;
+    if (q && !(String(l.action || '').toLowerCase().includes(q) || String(l.detail || '').toLowerCase().includes(q) || String(l.user || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if (!list.length) {
+    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Eşleşen hareket kaydı yok.</div>';
+    return;
+  }
+  el.innerHTML = list.map(l => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+    <div class="min-w-0">
+      <span class="text-xs font-black" style="color:#6ee7b7">@${_admEsc(l.user)}</span>
+      <span class="text-xs font-black mx-1.5" style="color:#ecf4ef">• ${_admEsc(l.action)}</span>
+      ${l.detail ? `<span class="text-[11px] font-semibold" style="color:#94a89d">${_admEsc(l.detail)}</span>` : ''}
+    </div>
+    <span class="text-[10px] font-bold shrink-0" style="color:#8ea398">${_admFmtTime(l.ts)}</span>
+  </div>`).join('');
+}
+
+function renderAdminRooms() {
+  const el = document.getElementById('admin-rooms-list');
+  if (!el) return;
+  const stF = String(document.getElementById('admin-room-status-filter')?.value || '');
+  const list = _adminCache.rooms.filter(r => !stF || r.status === stF);
+  const badgeColor = st => {
+    if (st === 'active') return 'background:#132a1e;color:#86efac;border:1px solid #25523b';
+    if (st === 'pending') return 'background:#2a1f10;color:#fcd34d;border:1px solid #593a14';
+    if (st === 'declined' || st === 'cancelled') return 'background:#2b161b;color:#fda4af;border:1px solid #6e262e';
+    return 'background:#1a2420;color:#94a89d;border:1px solid #26372f';
+  };
+  if (!list.length) {
+    el.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Bu filtreye uygun oda yok.</div>';
+    return;
+  }
+  el.innerHTML = list.slice(0, 100).map(r => {
+    const pEsc = _admEsc(r.path);
+    const lblEsc = _admEsc(`${r.type} @${r.from}→@${r.to}`);
+    return `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
+      <div class="min-w-0">
+        <div class="text-xs font-black" style="color:#ecf4ef">${_admEsc(r.type)} • @${_admEsc(r.from)} → @${_admEsc(r.to)}</div>
+        <div class="text-[10px] font-bold" style="color:#94a89d">${_admEsc(r.info)} • ${_admFmtTime(r.ts)}</div>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase" style="${badgeColor(r.status)}">${_admEsc(r.status)}</span>
+        ${(r.status === 'pending' || r.status === 'active') ? `<button type="button" onclick="adminCancelRoom('${pEsc}','${lblEsc}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#2a1f10;color:#fcd34d;border:1px solid #593a14">Kapat</button>` : ''}
+        <button type="button" onclick="adminDeleteRoom('${pEsc}','${lblEsc}')" class="px-2 py-1 rounded-lg text-[10px] font-black" style="background:#2b161b;color:#fda4af;border:1px solid #6e262e">Sil</button>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 async function refreshAdminPanel() {
@@ -16091,40 +16539,51 @@ async function refreshAdminPanel() {
   if (syncEl) syncEl.textContent = 'Yükleniyor...';
   try {
     const [usersRaw, lbRaw, logsRaw, vsRaw, bgRaw, hmRaw] = await Promise.all([
-      fetch(`${base}/deutschlab_users.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_vs/leaderboard.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_admin/logs.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_vs/rooms.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_minigames/boggle.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${base}/deutschlab_minigames/hangman.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch(`${base}/deutschlab_users.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_vs/leaderboard.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_admin/logs.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_vs/rooms.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_minigames/boggle.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${base}/deutschlab_minigames/hangman.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
-    // Merge user records
+    _adminCache.rawUsers = (usersRaw && typeof usersRaw === 'object') ? usersRaw : {};
+
     const userMap = new Map();
-    if (usersRaw && typeof usersRaw === 'object') {
-      Object.entries(usersRaw).forEach(([key, val]) => {
-        if (!val || typeof val !== 'object') return;
-        const uname = key;
-        const stats = (val.stats && typeof val.stats === 'object') ? val.stats : {};
-        const mistakesCount = Array.isArray(val.mistakes) ? val.mistakes.length : (val.mistakes && typeof val.mistakes === 'object' ? Object.keys(val.mistakes).length : 0);
-        const wordsCount = Array.isArray(val.words) ? val.words.length : 0;
-        const storiesDone = Array.isArray(val.storiesDone) ? val.storiesDone.length : (val.storiesDone && typeof val.storiesDone === 'object' ? Object.keys(val.storiesDone).length : 0);
-        userMap.set(uname.toLowerCase(), {
-          name: val.username || uname,
-          xp: Number(stats.xp || val.xp || 0),
-          streak: Number(stats.streak || val.streak || 0),
-          stories: storiesDone,
-          mistakes: mistakesCount,
-          words: wordsCount,
-          updatedAt: val.updatedAt || val.lastSeen || val.lastLogin || 0
-        });
+    Object.entries(_adminCache.rawUsers).forEach(([fbKey, val]) => {
+      if (!val || typeof val !== 'object') return;
+      const statsObj = (val.stats && typeof val.stats === 'object') ? val.stats : {};
+      const ws = (val.wordleState && typeof val.wordleState === 'object' && val.wordleState.stats) ? val.wordleState.stats : {};
+      userMap.set(fbKey.toLowerCase(), {
+        key: fbKey.toLowerCase(),
+        fbKey,
+        name: val.username || fbKey,
+        xp: Number(statsObj.xp || val.xp || 0),
+        streak: Number(statsObj.streak || val.streak || 0),
+        stories: Array.isArray(val.storiesDone) ? val.storiesDone.length : (val.storiesDone && typeof val.storiesDone === 'object' ? Object.keys(val.storiesDone).length : 0),
+        mistakes: Array.isArray(val.mistakes) ? val.mistakes.length : (val.mistakes && typeof val.mistakes === 'object' ? Object.keys(val.mistakes).length : 0),
+        words: Array.isArray(val.customWords) ? val.customWords.length : 0,
+        srsCount: (val.srsData && typeof val.srsData === 'object') ? Object.keys(val.srsData).length : 0,
+        goethe: (val.bestGoetheScore !== null && val.bestGoetheScore !== undefined && Number.isFinite(Number(val.bestGoetheScore))) ? Number(val.bestGoetheScore) : null,
+        wcBest: Number(val.wcBest || 0),
+        abBest: Number(val.abBest || 0),
+        bgBest: Number(val.bgBest || 0),
+        wordlePlayed: Number(ws.played || 0),
+        wordleWon: Number(ws.won || 0),
+        hasPassword: Boolean(val.passwordHash),
+        updatedAt: val.updatedAt || val.lastSeen || val.lastLogin || 0
       });
-    }
+    });
+
     if (lbRaw && typeof lbRaw === 'object') {
       Object.entries(lbRaw).forEach(([key, val]) => {
         if (!val || typeof val !== 'object') return;
         const k = key.toLowerCase();
-        const prev = userMap.get(k) || { name: val.name || key, xp: 0, streak: 0, stories: 0, mistakes: 0, words: 0, updatedAt: 0 };
+        const prev = userMap.get(k) || {
+          key: k, fbKey: key, name: val.name || key, xp: 0, streak: 0, stories: 0, mistakes: 0,
+          words: 0, srsCount: 0, goethe: null, wcBest: 0, abBest: 0, bgBest: 0,
+          wordlePlayed: 0, wordleWon: 0, hasPassword: false, updatedAt: 0
+        };
         prev.xp = Math.max(prev.xp, Number(val.xp || 0));
         prev.streak = Math.max(prev.streak, Number(val.streak || 0));
         prev.stories = Math.max(prev.stories, Number(val.stories || 0));
@@ -16133,105 +16592,62 @@ async function refreshAdminPanel() {
       });
     }
 
-    const users = [...userMap.values()].sort((a, b) => (b.xp - a.xp) || (b.streak - a.streak));
-    const logs = (logsRaw && typeof logsRaw === 'object')
-      ? Object.values(logsRaw).filter(x => x && typeof x === 'object').sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0)).slice(0, 80)
+    _adminCache.users = [...userMap.values()];
+    _adminCache.logs = (logsRaw && typeof logsRaw === 'object')
+      ? Object.values(logsRaw).filter(x => x && typeof x === 'object').sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0)).slice(0, 150)
       : [];
 
     const allRooms = [];
     if (vsRaw && typeof vsRaw === 'object') {
       Object.entries(vsRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ type: '⚔️ Düello', from: r.from, to: r.to, status: r.status || '—', info: Array.isArray(r.questions) ? `${r.questions.length} soru` : 'Düello', ts: r.createdAt });
+        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_vs/rooms/${id}`, type: '⚔️ Düello', from: r.from, to: r.to, status: r.status || '—', info: Array.isArray(r.questions) ? `${r.questions.length} soru` : 'Düello', ts: r.createdAt });
       });
     }
     if (bgRaw && typeof bgRaw === 'object') {
       Object.entries(bgRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ type: '🔠 Harf Avı', from: r.from, to: r.to, status: r.status || '—', info: `${r.fromScore || 0} – ${r.toScore || 0} puan`, ts: r.createdAt });
+        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/boggle/${id}`, type: '🔠 Harf Avı', from: r.from, to: r.to, status: r.status || '—', info: `${r.fromScore || 0} – ${r.toScore || 0} puan`, ts: r.createdAt });
       });
     }
     if (hmRaw && typeof hmRaw === 'object') {
       Object.entries(hmRaw).forEach(([id, r]) => {
-        if (r && typeof r === 'object') allRooms.push({ type: '🪢 Adam Asmaca', from: r.from, to: r.to, status: r.status || '—', info: `Kelime: ${r.word || '—'}${r.hint ? ' (' + r.hint + ')' : ''}`, ts: r.createdAt });
+        if (r && typeof r === 'object') allRooms.push({ path: `deutschlab_minigames/hangman/${id}`, type: '🪢 Adam Asmaca', from: r.from, to: r.to, status: r.status || '—', info: `Kelime: ${r.word || '—'}${r.hint ? ' (' + r.hint + ')' : ''}`, ts: r.createdAt });
       });
     }
     allRooms.sort((a, b) => ((typeof _parseInviteTs === 'function' ? _parseInviteTs(b.ts) : 0) - (typeof _parseInviteTs === 'function' ? _parseInviteTs(a.ts) : 0)));
+    _adminCache.rooms = allRooms;
 
-    // KPI row
-    const totalXp = users.reduce((acc, u) => acc + u.xp, 0);
-    const pendingRooms = allRooms.filter(r => r.status === 'pending').length;
+    // Populate log user filter dropdown
+    const logSel = document.getElementById('admin-log-user-filter');
+    if (logSel) {
+      const curVal = logSel.value;
+      const logUsers = [...new Set(_adminCache.logs.map(l => String(l.user || '').trim()).filter(Boolean))].sort();
+      logSel.innerHTML = '<option value="">Tüm Kullanıcılar</option>' + logUsers.map(u => `<option value="${_admEsc(u.toLowerCase())}">@${_admEsc(u)}</option>`).join('');
+      logSel.value = curVal;
+    }
+
+    // 6 KPI cards
+    const totalXp = _adminCache.users.reduce((acc, u) => acc + u.xp, 0);
+    const totalStories = _adminCache.users.reduce((acc, u) => acc + u.stories, 0);
+    const pendingRooms = _adminCache.rooms.filter(r => r.status === 'pending').length;
+    const activeRooms = _adminCache.rooms.filter(r => r.status === 'active').length;
     const kpiEl = document.getElementById('admin-kpi-row');
     if (kpiEl) {
-      const card = (lbl, val, sub) => `<div class="rounded-2xl p-3" style="background:#16221c;border:1px solid #26372f;">
-        <div class="text-[10px] font-black uppercase tracking-wider" style="color:#8ea398">${lbl}</div>
-        <div class="text-xl font-black mt-0.5" style="color:#6ee7b7">${val}</div>
-        <div class="text-[10px] font-bold" style="color:#94a89d">${sub}</div>
+      const card = (lbl, val, col) => `<div class="rounded-2xl p-2.5" style="background:#16221c;border:1px solid #26372f;">
+        <div class="text-[9px] font-black uppercase tracking-wider" style="color:#8ea398">${lbl}</div>
+        <div class="text-lg font-black mt-0.5" style="color:${col}">${val}</div>
       </div>`;
       kpiEl.innerHTML =
-        card('Kullanıcı', users.length, 'Kayıtlı hesap') +
-        card('Toplam XP', totalXp, 'Tüm hesaplar') +
-        card('Bekleyen İstek', pendingRooms, 'Şu an açık') +
-        card('Hareket Kaydı', logs.length, 'Son loglar');
+        card('Kullanıcı', _adminCache.users.length, '#6ee7b7') +
+        card('Toplam XP', totalXp, '#7dd3fc') +
+        card('Hikâye', totalStories, '#86efac') +
+        card('Bekleyen', pendingRooms, '#fcd34d') +
+        card('Aktif Oda', activeRooms, '#c4b5fd') +
+        card('Log', _adminCache.logs.length, '#fda4af');
     }
 
-    // Users tab
-    const uEl = document.getElementById('admin-panel-users');
-    if (uEl) {
-      if (!users.length) {
-        uEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz kayıtlı kullanıcı verisi bulunamadı.</div>';
-      } else {
-        uEl.innerHTML = users.map(u => `<div class="rounded-2xl p-3.5 flex items-center justify-between gap-3 flex-wrap" style="background:#16221c;border:1px solid #26372f;">
-          <div class="min-w-0">
-            <div class="font-black text-sm" style="color:#ecf4ef">@${_admEsc(u.name)}</div>
-            <div class="text-[10px] font-bold mt-0.5" style="color:#8ea398">Son güncelleme: ${_admFmtTime(u.updatedAt)}</div>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap text-[11px] font-black">
-            <span class="px-2.5 py-1 rounded-xl" style="background:#112030;color:#7dd3fc">⭐ ${u.xp} XP</span>
-            <span class="px-2.5 py-1 rounded-xl" style="background:#2a1f10;color:#fcd34d">🔥 ${u.streak}</span>
-            <span class="px-2.5 py-1 rounded-xl" style="background:#132a1e;color:#86efac">📖 ${u.stories} hikâye</span>
-            <span class="px-2.5 py-1 rounded-xl" style="background:#2b161b;color:#fda4af">🔁 ${u.mistakes} yanlış</span>
-          </div>
-        </div>`).join('');
-      }
-    }
-
-    // Logs tab
-    const lEl = document.getElementById('admin-panel-logs');
-    if (lEl) {
-      if (!logs.length) {
-        lEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz yeni hareket kaydı yok. Giriş, oyun ve davet hareketleri burada canlı görünecek.</div>';
-      } else {
-        lEl.innerHTML = logs.map(l => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
-          <div class="min-w-0">
-            <span class="text-xs font-black" style="color:#6ee7b7">@${_admEsc(l.user)}</span>
-            <span class="text-xs font-black mx-1.5" style="color:#ecf4ef">• ${_admEsc(l.action)}</span>
-            ${l.detail ? `<span class="text-[11px] font-semibold" style="color:#94a89d">${_admEsc(l.detail)}</span>` : ''}
-          </div>
-          <span class="text-[10px] font-bold shrink-0" style="color:#8ea398">${_admFmtTime(l.ts)}</span>
-        </div>`).join('');
-      }
-    }
-
-    // Rooms tab
-    const rEl = document.getElementById('admin-panel-rooms');
-    if (rEl) {
-      const badgeColor = st => {
-        if (st === 'active') return 'background:#132a1e;color:#86efac;border:1px solid #25523b';
-        if (st === 'pending') return 'background:#2a1f10;color:#fcd34d;border:1px solid #593a14';
-        if (st === 'declined' || st === 'cancelled') return 'background:#2b161b;color:#fda4af;border:1px solid #6e262e';
-        return 'background:#1a2420;color:#94a89d;border:1px solid #26372f';
-      };
-      if (!allRooms.length) {
-        rEl.innerHTML = '<div class="text-xs font-bold p-4 rounded-2xl" style="background:#16221c;color:#94a89d">Henüz oda veya maç kaydı yok.</div>';
-      } else {
-        rEl.innerHTML = allRooms.slice(0, 60).map(r => `<div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:#16221c;border:1px solid #22322b;">
-          <div class="min-w-0">
-            <div class="text-xs font-black" style="color:#ecf4ef">${_admEsc(r.type)} • @${_admEsc(r.from)} → @${_admEsc(r.to)}</div>
-            <div class="text-[10px] font-bold" style="color:#94a89d">${_admEsc(r.info)} • ${_admFmtTime(r.ts)}</div>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase" style="${badgeColor(r.status)}">${_admEsc(r.status)}</span>
-        </div>`).join('');
-      }
-    }
+    renderAdminUsers();
+    renderAdminLogs();
+    renderAdminRooms();
 
     if (syncEl) syncEl.textContent = 'Güncellendi: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   } catch (e) {
@@ -16239,7 +16655,6 @@ async function refreshAdminPanel() {
   }
 }
 
-// Wrap login/logout/hmSendOnlineChallenge/accept/decline to keep admin button synced & log activity
 (function(){
   if (typeof syncAuthGate === 'function') {
     const _origSyncGateAdm = syncAuthGate;
@@ -16292,201 +16707,7 @@ async function refreshAdminPanel() {
 
 
 <script>
-/* === BULUT SENKRONİZASYON GÜÇLENDİRME & OYUN REKORLARI EŞİTLEME === */
-(function(){
-  function _readIntKey(k) {
-    try { return Math.max(0, parseInt(localStorage.getItem(k) || '0', 10) || 0); } catch (e) { return 0; }
-  }
-  function _safeJsonObj(k) {
-    try {
-      const v = JSON.parse(localStorage.getItem(k) || 'null');
-      return (v && typeof v === 'object') ? v : null;
-    } catch (e) { return null; }
-  }
-
-  // 1) buildAccountSnapshot: tüm oyun rekorlarını ve Wordle durumunu dahil et
-  if (typeof buildAccountSnapshot === 'function') {
-    const _prevBuildSnap = buildAccountSnapshot;
-    buildAccountSnapshot = function() {
-      const snap = _prevBuildSnap();
-      snap.wcBest = _readIntKey('dl_wordchain_best_v1');
-      snap.abBest = _readIntKey('dl_artikelblitz_best_v1');
-      snap.bgBest = _readIntKey('dl_boggle_best_v1');
-      snap.wordleState = _safeJsonObj('deutschlab_wordle_v1');
-      snap.updatedAt = Date.now();
-      return snap;
-    };
-  }
-
-  // 2) mergeAccountSnapshots: XP, Seri, Goethe, Kelime Türetme, Artikel Blitz, Harf Avı ve Wordle asla geriye gitmez
-  if (typeof mergeAccountSnapshots === 'function') {
-    const _prevMergeSnap = mergeAccountSnapshots;
-    mergeAccountSnapshots = function(localSnap, remoteSnap) {
-      const merged = _prevMergeSnap(localSnap, remoteSnap);
-      const l = (localSnap && typeof localSnap === 'object') ? localSnap : {};
-      const r = (remoteSnap && typeof remoteSnap === 'object') ? remoteSnap : {};
-
-      merged.wcBest = Math.max(Number(l.wcBest || 0), Number(r.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
-      merged.abBest = Math.max(Number(l.abBest || 0), Number(r.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
-      merged.bgBest = Math.max(Number(l.bgBest || 0), Number(r.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
-
-      // Wordle birleştirme: daha yüksek played/won veya aynı gün için daha ileri tahmin sayısını koru
-      const lw = (l.wordleState && typeof l.wordleState === 'object') ? l.wordleState : null;
-      const rw = (r.wordleState && typeof r.wordleState === 'object') ? r.wordleState : null;
-      if (lw && rw) {
-        const lPlayed = Number((lw.stats && lw.stats.played) || 0);
-        const rPlayed = Number((rw.stats && rw.stats.played) || 0);
-        const lWon = Number((lw.stats && lw.stats.won) || 0);
-        const rWon = Number((rw.stats && rw.stats.won) || 0);
-        const lDay = String(lw.dayKey || '');
-        const rDay = String(rw.dayKey || '');
-        const baseW = (lDay > rDay) ? lw : ((rDay > lDay) ? rw : (((lw.guesses || []).length >= (rw.guesses || []).length) ? lw : rw));
-        merged.wordleState = {
-          ...baseW,
-          stats: {
-            ...(rw.stats || {}),
-            ...(lw.stats || {}),
-            played: Math.max(lPlayed, rPlayed),
-            won: Math.max(lWon, rWon),
-            streak: Math.max(Number((lw.stats && lw.stats.streak) || 0), Number((rw.stats && rw.stats.streak) || 0)),
-            maxStreak: Math.max(Number((lw.stats && lw.stats.maxStreak) || 0), Number((rw.stats && rw.stats.maxStreak) || 0))
-          }
-        };
-      } else {
-        merged.wordleState = lw || rw || null;
-      }
-
-      return merged;
-    };
-  }
-
-  // 3) applyAccountSnapshot: oyun rekorlarını ve rozetlerini geri yükle
-  if (typeof applyAccountSnapshot === 'function') {
-    const _prevApplySnap = applyAccountSnapshot;
-    applyAccountSnapshot = function(data) {
-      _prevApplySnap(data);
-      if (!data || typeof data !== 'object') return;
-      try {
-        if (Number(data.wcBest || 0) > 0) {
-          const val = Math.max(Number(data.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
-          localStorage.setItem('dl_wordchain_best_v1', String(val));
-          if (typeof wcState !== 'undefined' && wcState) wcState.best = val;
-          const b = document.getElementById('home-wordchain-badge');
-          if (b && val > 0) b.textContent = `Rekor: ${val}`;
-        }
-        if (Number(data.abBest || 0) > 0) {
-          const val = Math.max(Number(data.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
-          localStorage.setItem('dl_artikelblitz_best_v1', String(val));
-          if (typeof abState !== 'undefined' && abState) abState.best = val;
-          const b = document.getElementById('home-artikelblitz-badge');
-          if (b && val > 0) b.textContent = `Rekor: ${val}`;
-        }
-        if (Number(data.bgBest || 0) > 0) {
-          const val = Math.max(Number(data.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
-          localStorage.setItem('dl_boggle_best_v1', String(val));
-          if (typeof bgState !== 'undefined' && bgState) bgState.best = val;
-        }
-        if (data.wordleState && typeof data.wordleState === 'object') {
-          localStorage.setItem('deutschlab_wordle_v1', JSON.stringify(data.wordleState));
-          if (typeof _wdState !== 'undefined') _wdState = data.wordleState;
-        }
-      } catch (e) {}
-    };
-  }
-
-  // 4) saveStats, saveMistakes ve saveWordleState çağrıldığında bulut eşitlemeyi TETİKLE!
-  if (typeof saveStats === 'function') {
-    const _origSaveStatsSync = saveStats;
-    saveStats = function() {
-      _origSaveStatsSync.apply(this, arguments);
-      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
-      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
-    };
-  }
-
-  if (typeof saveMistakes === 'function') {
-    const _origSaveMistakesSync = saveMistakes;
-    saveMistakes = function() {
-      _origSaveMistakesSync.apply(this, arguments);
-      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
-      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
-    };
-  }
-
-  if (typeof saveWordleState === 'function') {
-    const _origSaveWordleSync = saveWordleState;
-    saveWordleState = function() {
-      _origSaveWordleSync.apply(this, arguments);
-      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
-      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
-    };
-  }
-
-  // 5) saveCurrentAccountSnapshot: _fbHasPulledOnce false ise değişikliği çöpe ATMAK yerine
-  //    güvenli birleştirme (pull -> merge -> push) çalıştır!
-  let _safeMergeRetryTimer = null;
-  if (typeof saveCurrentAccountSnapshot === 'function') {
-    const _prevSaveCur = saveCurrentAccountSnapshot;
-    saveCurrentAccountSnapshot = function() {
-      if (typeof _origSaveCurAcc === 'function') _origSaveCurAcc();
-      if (typeof activeUsername === 'undefined' || !activeUsername) return;
-      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
-      if (typeof getFirebaseDbUrl !== 'function' || !getFirebaseDbUrl()) return;
-
-      if (typeof _fbHasPulledOnce !== 'undefined' && !_fbHasPulledOnce) {
-        clearTimeout(_safeMergeRetryTimer);
-        _safeMergeRetryTimer = setTimeout(() => {
-          if (typeof fbPullUser === 'function' && activeUsername) {
-            fbPullUser(activeUsername, true);
-          }
-        }, 400);
-        return;
-      }
-
-      clearTimeout(_fbSyncTimer);
-      _fbSyncTimer = setTimeout(() => {
-        if (typeof fbPushUser === 'function') fbPushUser(activeUsername);
-      }, 300);
-    };
-  }
-
-  // 6) fbPullUser: localHasNewer kontrolüne mistakeTombs ve oyun rekorlarını ekle!
-  if (typeof fbPullUser === 'function') {
-    const _prevPullUser = fbPullUser;
-    fbPullUser = async function(user, pushAfterMerge) {
-      const ok = await _prevPullUser.apply(this, arguments);
-      if (!ok || !user || !getFirebaseDbUrl()) return ok;
-      // Güvenlik: ilk birleştirmeden sonra yerel rekorlar / çözülmüş yanlışlar buluttan daha yüksekse hemen yaz
-      try {
-        const res = await fetch(`${getFirebaseDbUrl()}/deutschlab_users/${encodeURIComponent(user)}.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return ok;
-        const remoteData = await res.json();
-        const localSnap = buildAccountSnapshot();
-        const rStats = (remoteData && remoteData.stats && typeof remoteData.stats === 'object') ? remoteData.stats : {};
-        const lTombs = Object.keys((localSnap && localSnap.mistakeTombs) || {}).length;
-        const rTombs = Object.keys((remoteData && remoteData.mistakeTombs) || {}).length;
-        const needsPush =
-          !remoteData ||
-          Number(localSnap.stats.xp || 0) > Number(rStats.xp || 0) ||
-          Number(localSnap.stats.streak || 1) > Number(rStats.streak || 1) ||
-          Number(localSnap.wcBest || 0) > Number(remoteData.wcBest || 0) ||
-          Number(localSnap.abBest || 0) > Number(remoteData.abBest || 0) ||
-          Number(localSnap.bgBest || 0) > Number(remoteData.bgBest || 0) ||
-          Number(localSnap.bestGoetheScore || -1) > Number(remoteData.bestGoetheScore || -1) ||
-          lTombs > rTombs;
-        if (needsPush && typeof fbPushUser === 'function') {
-          await fbPushUser(user);
-        }
-      } catch (e) {}
-      return ok;
-    };
-  }
-})();
-</script>
-
-
-<script>
-/* === FIREBASE HTTP 400 FIX: GEÇERSİZ ANAHTAR TEMİZLEYİCİ (., #, $, [, ], /) === */
+/* === TEK VE SAĞLAM BULUT SENKRONİZASYON MOTORU (HTTP 400 + KEEPALIVE + TIMEOUT + REKORLAR) === */
 function _fbSafeKey(rawKey) {
   let k = String(rawKey == null ? '' : rawKey).trim();
   if (!k) k = '_empty_';
@@ -16521,16 +16742,35 @@ function _fbSanitizeValue(val) {
   return null;
 }
 
-// setMistakeTomb: Firebase'de yasaklı karakter (., #, $, [, ], /) içeren anahtarları temizle
 (function(){
+  function _readIntKey(k) {
+    try { return Math.max(0, parseInt(localStorage.getItem(k) || '0', 10) || 0); } catch (e) { return 0; }
+  }
+  function _safeJsonObj(k) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      return (v && typeof v === 'object') ? v : null;
+    } catch (e) { return null; }
+  }
+  async function _fetchWithTimeout(url, opts, ms) {
+    const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const tid = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, ms || 12000) : null;
+    try {
+      const finalOpts = { ...(opts || {}) };
+      if (controller) finalOpts.signal = controller.signal;
+      return await fetch(url, finalOpts);
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  }
+
+  // 1) Tombstone anahtarlarını Firebase'e uygun temizle
   if (typeof setMistakeTomb === 'function') {
     const _origSetTomb = setMistakeTomb;
     setMistakeTomb = function(key) {
       return _origSetTomb(_fbSafeKey(key));
     };
   }
-
-  // getMistakeTombs: eski kirli anahtarları da okurken temizlenmiş anahtara normalize et
   if (typeof getMistakeTombs === 'function') {
     const _origGetTombs = getMistakeTombs;
     getMistakeTombs = function() {
@@ -16543,8 +16783,6 @@ function _fbSanitizeValue(val) {
       return clean;
     };
   }
-
-  // _mergeMistakes: hem ham hem temizlenmiş mezar taşı (tombstone) anahtarlarını eşleştir
   if (typeof _mergeMistakes === 'function') {
     const _origMergeMistakes = _mergeMistakes;
     _mergeMistakes = function(localArr, remoteArr, localTombs, remoteTombs) {
@@ -16566,49 +16804,255 @@ function _fbSanitizeValue(val) {
     };
   }
 
-  // fbPushUser: göndermeden önce TÜM nesne anahtarlarını Firebase kurallarına uygun temizle
-  // ve hata olursa Firebase'in tam sebebini ekranda göster
-  if (typeof fbPushUser === 'function') {
-    fbPushUser = async function(user, opts) {
-      const base = getFirebaseDbUrl();
-      if (!base || !user) return false;
-      try {
-        const rawSnap = buildAccountSnapshot();
-        const savedHash = safeStorageGet(AUTH_HASH_PREFIX + user);
-        if (savedHash) rawSnap.passwordHash = savedHash;
-        const cleanSnap = _fbSanitizeValue(rawSnap);
-        const fetchOpts = {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(cleanSnap)
+  // 2) Snapshot: mini oyun rekorları + Wordle dahil
+  if (typeof buildAccountSnapshot === 'function') {
+    const _prevBuildSnap = buildAccountSnapshot;
+    buildAccountSnapshot = function() {
+      const snap = _prevBuildSnap();
+      snap.wcBest = _readIntKey('dl_wordchain_best_v1');
+      snap.abBest = _readIntKey('dl_artikelblitz_best_v1');
+      snap.bgBest = _readIntKey('dl_boggle_best_v1');
+      snap.wordleState = _safeJsonObj('deutschlab_wordle_v1');
+      snap.updatedAt = Date.now();
+      return snap;
+    };
+  }
+
+  // 3) Merge: XP, Seri, Goethe, Kelime Türetme, Artikel Blitz, Harf Avı ve Wordle asla geriye gitmez
+  if (typeof mergeAccountSnapshots === 'function') {
+    const _prevMergeSnap = mergeAccountSnapshots;
+    mergeAccountSnapshots = function(localSnap, remoteSnap) {
+      const merged = _prevMergeSnap(localSnap, remoteSnap);
+      const l = (localSnap && typeof localSnap === 'object') ? localSnap : {};
+      const r = (remoteSnap && typeof remoteSnap === 'object') ? remoteSnap : {};
+
+      merged.wcBest = Math.max(Number(l.wcBest || 0), Number(r.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
+      merged.abBest = Math.max(Number(l.abBest || 0), Number(r.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
+      merged.bgBest = Math.max(Number(l.bgBest || 0), Number(r.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
+
+      const lw = (l.wordleState && typeof l.wordleState === 'object') ? l.wordleState : null;
+      const rw = (r.wordleState && typeof r.wordleState === 'object') ? r.wordleState : null;
+      if (lw && rw) {
+        const lPlayed = Number((lw.stats && lw.stats.played) || 0);
+        const rPlayed = Number((rw.stats && rw.stats.played) || 0);
+        const lWon = Number((lw.stats && lw.stats.won) || 0);
+        const rWon = Number((rw.stats && rw.stats.won) || 0);
+        const lDay = String(lw.dayKey || '');
+        const rDay = String(rw.dayKey || '');
+        const baseW = (lDay > rDay) ? lw : ((rDay > lDay) ? rw : (((lw.guesses || []).length >= (rw.guesses || []).length) ? lw : rw));
+        merged.wordleState = {
+          ...baseW,
+          stats: {
+            ...(rw.stats || {}),
+            ...(lw.stats || {}),
+            played: Math.max(lPlayed, rPlayed),
+            won: Math.max(lWon, rWon),
+            streak: Math.max(Number((lw.stats && lw.stats.streak) || 0), Number((rw.stats && rw.stats.streak) || 0)),
+            maxStreak: Math.max(Number((lw.stats && lw.stats.maxStreak) || 0), Number((rw.stats && rw.stats.maxStreak) || 0))
+          }
         };
-        if (opts && opts.keepalive) fetchOpts.keepalive = true;
-        const res = await fetch(`${base}/deutschlab_users/${encodeURIComponent(user)}.json`, fetchOpts);
-        if (!res.ok) {
-          let errDetail = '';
-          try {
-            const errJson = await res.json();
-            if (errJson && errJson.error) errDetail = ' — ' + String(errJson.error).slice(0, 80);
-          } catch (e) {}
-          const msg = (res.status === 401 || res.status === 403)
-            ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı kuralları (Rules) süresi dolmuş olabilir.`
-            : `Buluta kaydedilemedi (HTTP ${res.status})${errDetail}`;
-          _fbLastError = msg;
-          setFbStatus(msg);
-          return false;
+      } else {
+        merged.wordleState = lw || rw || null;
+      }
+      return merged;
+    };
+  }
+
+  // 4) Apply: tüm oyun rekorlarını ve rozetlerini geri yükle
+  if (typeof applyAccountSnapshot === 'function') {
+    const _prevApplySnap = applyAccountSnapshot;
+    applyAccountSnapshot = function(data) {
+      _prevApplySnap(data);
+      if (!data || typeof data !== 'object') return;
+      try {
+        if (Number(data.wcBest || 0) > 0) {
+          const val = Math.max(Number(data.wcBest || 0), _readIntKey('dl_wordchain_best_v1'));
+          localStorage.setItem('dl_wordchain_best_v1', String(val));
+          if (typeof wcState !== 'undefined' && wcState) wcState.best = val;
+          const b = document.getElementById('home-wordchain-badge');
+          if (b && val > 0) b.textContent = `Rekor: ${val}`;
         }
-        _fbLastError = '';
-        setFbStatus(`@${user} buluta kaydedildi ✓ (${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})`);
-        return true;
-      } catch (e) {
-        _fbLastError = 'Ağ hatası: Buluta ulaşılamadı.';
-        setFbStatus(_fbLastError);
+        if (Number(data.abBest || 0) > 0) {
+          const val = Math.max(Number(data.abBest || 0), _readIntKey('dl_artikelblitz_best_v1'));
+          localStorage.setItem('dl_artikelblitz_best_v1', String(val));
+          if (typeof abState !== 'undefined' && abState) abState.best = val;
+          const b = document.getElementById('home-artikelblitz-badge');
+          if (b && val > 0) b.textContent = `Rekor: ${val}`;
+        }
+        if (Number(data.bgBest || 0) > 0) {
+          const val = Math.max(Number(data.bgBest || 0), _readIntKey('dl_boggle_best_v1'));
+          localStorage.setItem('dl_boggle_best_v1', String(val));
+          if (typeof bgState !== 'undefined' && bgState) bgState.best = val;
+        }
+        if (data.wordleState && typeof data.wordleState === 'object') {
+          localStorage.setItem('deutschlab_wordle_v1', JSON.stringify(data.wordleState));
+          if (typeof _wdState !== 'undefined') _wdState = data.wordleState;
+        }
+      } catch (e) {}
+    };
+  }
+
+  // 5) Tek ve temiz fbPushUser (HTTP 400 sanitizer + 60KB keepalive sınırı + timeout + açık hata mesajı)
+  fbPushUser = async function(user, opts) {
+    const base = getFirebaseDbUrl();
+    if (!base || !user) return false;
+    try {
+      const rawSnap = buildAccountSnapshot();
+      const savedHash = safeStorageGet(AUTH_HASH_PREFIX + user);
+      if (savedHash) rawSnap.passwordHash = savedHash;
+      const cleanSnap = _fbSanitizeValue(rawSnap);
+      const bodyStr = JSON.stringify(cleanSnap);
+      const fetchOpts = {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: bodyStr
+      };
+      // Chrome/Safari keepalive 64KB üstünü sessizce iptal eder!
+      if (opts && opts.keepalive && bodyStr.length < 60000) fetchOpts.keepalive = true;
+      const res = await _fetchWithTimeout(`${base}/deutschlab_users/${encodeURIComponent(user)}.json`, fetchOpts, 12000);
+      if (!res.ok) {
+        let errDetail = '';
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.error) errDetail = ' — ' + String(errJson.error).slice(0, 100);
+        } catch (e) {}
+        const msg = (res.status === 401 || res.status === 403)
+          ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı Rules ayarını kontrol et.`
+          : `Buluta kaydedilemedi (HTTP ${res.status})${errDetail}`;
+        _fbLastError = msg;
+        setFbStatus(msg);
         return false;
       }
+      _fbLastError = '';
+      setFbStatus(`@${user} buluta kaydedildi ✓ (⭐ ${cleanSnap.stats.xp} • ${Array.isArray(cleanSnap.mistakes) ? cleanSnap.mistakes.length : 0} yanlış • Türetme: ${cleanSnap.wcBest} • Blitz: ${cleanSnap.abBest})`);
+      return true;
+    } catch (e) {
+      const reason = (e && e.name === 'AbortError') ? 'zaman aşımı' : ((e && e.message) ? String(e.message).slice(0, 60) : 'ağ hatası');
+      _fbLastError = `Buluta yazılamadı (${reason}).`;
+      setFbStatus(_fbLastError);
+      return false;
+    }
+  };
+
+  // 6) Tek ve temiz fbPullUser (timeout + takılan kilidi önler + tüm alanları karşılaştırıp push eder)
+  let _fbPullStartedAt = 0;
+  fbPullUser = async function(user, pushAfterMerge) {
+    const base = getFirebaseDbUrl();
+    if (!base || !user) return false;
+    if (_fbSyncInFlight && (Date.now() - _fbPullStartedAt) < 13000) return false;
+    _fbSyncInFlight = true;
+    _fbPullStartedAt = Date.now();
+    try {
+      setFbStatus(`@${user} bulutla eşitleniyor...`);
+      const res = await _fetchWithTimeout(`${base}/deutschlab_users/${encodeURIComponent(user)}.json?t=${Date.now()}`, { cache: 'no-store' }, 12000);
+      if (!res.ok) {
+        let errDetail = '';
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.error) errDetail = ' — ' + String(errJson.error).slice(0, 100);
+        } catch (e) {}
+        const msg = (res.status === 401 || res.status === 403)
+          ? `Firebase izin hatası (HTTP ${res.status}): Veritabanı Rules ayarını kontrol et.`
+          : `Buluttan okunamadı (HTTP ${res.status})${errDetail}`;
+        _fbLastError = msg;
+        setFbStatus(msg);
+        return false;
+      }
+      const remoteData = await res.json();
+      _fbHasPulledOnce = true;
+      _fbLastError = '';
+
+      if (remoteData && typeof remoteData === 'object') {
+        const localSnap = buildAccountSnapshot();
+        const merged = mergeAccountSnapshots(localSnap, remoteData);
+        applyAccountSnapshot(merged);
+        if (typeof _origSaveCurAcc === 'function') _origSaveCurAcc();
+        if (typeof renderAccountUI === 'function') renderAccountUI();
+
+        const rStats = (remoteData.stats && typeof remoteData.stats === 'object') ? remoteData.stats : {};
+        const lTombs = Object.keys((merged.mistakeTombs && typeof merged.mistakeTombs === 'object') ? merged.mistakeTombs : {}).length;
+        const rTombs = Object.keys((remoteData.mistakeTombs && typeof remoteData.mistakeTombs === 'object') ? remoteData.mistakeTombs : {}).length;
+        const needsPush =
+          Boolean(pushAfterMerge) ||
+          Number(merged.stats.xp || 0) > Number(rStats.xp || 0) ||
+          Number(merged.stats.streak || 1) > Number(rStats.streak || 1) ||
+          Number(merged.wcBest || 0) > Number(remoteData.wcBest || 0) ||
+          Number(merged.abBest || 0) > Number(remoteData.abBest || 0) ||
+          Number(merged.bgBest || 0) > Number(remoteData.bgBest || 0) ||
+          Number(merged.bestGoetheScore || -1) > Number(remoteData.bestGoetheScore || -1) ||
+          lTombs > rTombs ||
+          (Array.isArray(merged.mistakes) ? merged.mistakes.length : 0) !== (Array.isArray(remoteData.mistakes) ? remoteData.mistakes.length : 0) ||
+          (Array.isArray(merged.storiesDone) ? merged.storiesDone.length : 0) !== (Array.isArray(remoteData.storiesDone) ? remoteData.storiesDone.length : 0);
+
+        if (needsPush) {
+          await fbPushUser(user);
+        } else {
+          setFbStatus(`@${user} eşit ✓ (⭐ ${merged.stats.xp} • ${Array.isArray(merged.mistakes) ? merged.mistakes.length : 0} yanlış • Türetme: ${merged.wcBest} • Blitz: ${merged.abBest})`);
+        }
+        if (typeof loadLeaderboard === 'function') loadLeaderboard();
+        return true;
+      }
+
+      // Bulutta bu kullanıcı henüz yoksa yereli direkt gönder
+      if (pushAfterMerge) {
+        await fbPushUser(user);
+      }
+      return true;
+    } catch (e) {
+      const reason = (e && e.name === 'AbortError') ? 'zaman aşımı' : ((e && e.message) ? String(e.message).slice(0, 60) : 'ağ hatası');
+      _fbLastError = `Buluttan yüklenemedi (${reason}).`;
+      setFbStatus(_fbLastError);
+      return false;
+    } finally {
+      _fbSyncInFlight = false;
+    }
+  };
+
+  // 7) saveCurrentAccountSnapshot: ilk pull tamamlanmadıysa güvenli birleştirme tetikle
+  let _safeMergeRetryTimer = null;
+  saveCurrentAccountSnapshot = function() {
+    if (typeof _origSaveCurAcc === 'function') _origSaveCurAcc();
+    if (typeof activeUsername === 'undefined' || !activeUsername) return;
+    if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+    if (typeof getFirebaseDbUrl !== 'function' || !getFirebaseDbUrl()) return;
+
+    if (!_fbHasPulledOnce) {
+      clearTimeout(_safeMergeRetryTimer);
+      _safeMergeRetryTimer = setTimeout(() => {
+        if (activeUsername) fbPullUser(activeUsername, true);
+      }, 400);
+      return;
+    }
+    clearTimeout(_fbSyncTimer);
+    _fbSyncTimer = setTimeout(() => { fbPushUser(activeUsername); }, 350);
+  };
+
+  // 8) saveStats, saveMistakes ve saveWordleState çağrıldığında bulut eşitlemeyi tetikle
+  if (typeof saveStats === 'function') {
+    const _origSaveStatsSync = saveStats;
+    saveStats = function() {
+      _origSaveStatsSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      saveCurrentAccountSnapshot();
+    };
+  }
+  if (typeof saveMistakes === 'function') {
+    const _origSaveMistakesSync = saveMistakes;
+    saveMistakes = function() {
+      _origSaveMistakesSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      saveCurrentAccountSnapshot();
+    };
+  }
+  if (typeof saveWordleState === 'function') {
+    const _origSaveWordleSync = saveWordleState;
+    saveWordleState = function() {
+      _origSaveWordleSync.apply(this, arguments);
+      if (typeof _accountSwitching !== 'undefined' && _accountSwitching) return;
+      saveCurrentAccountSnapshot();
     };
   }
 })();
 </script>
-
 </body>
 </html>
