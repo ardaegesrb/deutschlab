@@ -1482,6 +1482,185 @@ body.admin-open header.sticky,
 body.admin-open #mg-global-alert {
   z-index: 2 !important;
 }
+
+/* === PRATİK KOMPAKT DÜZEN + MOBİL ÜST MENÜ CİLASI === */
+#home-panel-practice,
+#home-panel-games {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+#home-panel-practice .mode-card,
+#home-panel-games .mode-card {
+  min-height: 86px !important;
+  padding: 13px 14px !important;
+  gap: 10px !important;
+  border-radius: 16px !important;
+}
+#home-panel-practice .mode-title,
+#home-panel-games .mode-title {
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+}
+#home-panel-practice .mode-sub,
+#home-panel-games .mode-sub {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  margin-top: 3px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#home-panel-practice .mode-icon,
+#home-panel-games .mode-icon {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 12px !important;
+  font-size: 18px !important;
+}
+#home-panel-games .sm\:col-span-2 {
+  grid-column: span 1 !important;
+}
+#home-panel-games .mode-card .flex.items-center.gap-2 {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+@media (max-width: 980px) {
+  #home-panel-practice,
+  #home-panel-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Header sıkışıklığını gider: tek temiz satır, sıfır taşma */
+  header.sticky > div {
+    height: 56px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 6px !important;
+  }
+  header.sticky .w-9.h-9 {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+    border-bottom-width: 2px !important;
+  }
+  header.sticky .leading-tight .text-\[10px\] {
+    display: none !important;
+  }
+  #header-best-goethe {
+    display: none !important;
+  }
+  #tts-status-label {
+    display: none !important;
+  }
+  #admin-btn span:last-child {
+    display: none !important;
+  }
+  header.sticky .flex.items-center.gap-1\.5 {
+    gap: 4px !important;
+  }
+  #account-btn-label {
+    max-width: 58px !important;
+  }
+  #tts-rate-btn, #tts-status-btn, #admin-btn, #account-btn {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+  }
+  #sound-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Yapışkan sekme çubuğunu 56px header'ın tam altına hizala */
+  .home-seg-3 {
+    top: 56px !important;
+    padding: 4px !important;
+    gap: 4px !important;
+    border-radius: 14px !important;
+  }
+  .home-seg-btn {
+    padding: 9px 4px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Mobilde 2 sütunlu kompakt kart ızgarası (kaydırmayı %50+ azaltır!) */
+  #home-panel-practice,
+  #home-panel-exam,
+  #home-panel-review,
+  #home-panel-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .mode-card,
+  #home-panel-practice .mode-card,
+  #home-panel-games .mode-card,
+  #home-panel-exam .mode-card,
+  #home-panel-review .mode-card {
+    min-height: 78px !important;
+    padding: 10px 10px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+    flex-direction: column-reverse !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+  }
+  .mode-icon,
+  #home-panel-practice .mode-icon,
+  #home-panel-games .mode-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+  }
+  .mode-title,
+  #home-panel-practice .mode-title,
+  #home-panel-games .mode-title {
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+  }
+  .mode-sub,
+  #home-panel-practice .mode-sub,
+  #home-panel-games .mode-sub {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin-top: 2px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Yüzen alt menüyü telefonda biraz daha zarif yap */
+  #bottom-nav {
+    bottom: 8px !important;
+    padding: 5px !important;
+    border-radius: 18px !important;
+    width: calc(100% - 16px) !important;
+  }
+  #bottom-nav .bn-btn {
+    padding: 6px 2px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Çok dar telefonlarda marka yazısını gizle, sadece yeşil D rozeti kalsın */
+  header.sticky button[onclick="showView('home')"] > div.leading-tight {
+    display: none !important;
+  }
+  #tts-rate-btn {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1887,6 +2066,17 @@ body.admin-open #mg-global-alert {
         </div>
         <span class="mode-icon">⚡</span>
       </button>
+
+      <button onclick="showView('hoersprint')" class="mode-card mode-emerald">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="mode-title">Hör-Sprint</span>
+            <span id="home-hoersprint-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#122E1E] border border-[#1F5C38] text-emerald-300">Dinle &amp; Diz</span>
+          </div>
+          <div class="mode-sub">Cümleyi dinle, kelimeleri doğru sıraya diz • Hören</div>
+        </div>
+        <span class="mode-icon">🎧</span>
+      </button>
     </div>
   <!-- HIZLI ALMANCA → TÜRKÇE ÇEVİRİ & FİİL ANALİZİ -->
 <div class="htr-card space-y-2.5">
@@ -1955,6 +2145,16 @@ body.admin-open #mg-global-alert {
 <button onclick="clearAllMistakes()" id="btn-clear-mistakes" class="px-3 py-2 rounded-xl bg-[#2E1618] border border-[#61272C] text-red-300 font-extrabold text-xs hover:bg-[#3B1C1F]">
 Temizle
 </button>
+</div>
+<div id="mistake-analytics-box" class="hidden rounded-2xl p-4 space-y-3" style="background:#151f1a;border:1px solid #26372f;">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div>
+      <div class="text-xs sm:text-sm font-black" style="color:#ecf4ef">📊 Hata Analizi</div>
+      <div class="text-[10px] font-bold" style="color:#94a89d">En çok zorlandığın konular otomatik sıralanır</div>
+    </div>
+    <button type="button" id="weak-topic-btn" onclick="startWeakestMistakeMode()" class="px-3 py-1.5 rounded-xl text-[11px] font-black" style="background:#2e9e60;color:#fff;">🎯 En Zayıf Konudan 10 Soru</button>
+  </div>
+  <div id="mistake-analytics-bars" class="space-y-2"></div>
 </div>
 <div id="mistakes-action-bar" class="hidden">
 <button onclick="startMistakeReview()" class="btn-3d btn-orange w-full py-3.5 rounded-2xl font-black text-base uppercase tracking-wide flex items-center justify-center gap-2">
@@ -2956,6 +3156,84 @@ Ana Sayfa
 
     <div class="flex justify-center">
       <button type="button" onclick="hmStopToIntro()" class="px-3 py-1.5 rounded-xl bg-[#1A2230] border border-[#2C374C] text-gray-300 font-bold text-[11px]">Lobiye Dön</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- YENİ MİNİ OYUN: HÖR-SPRINT (DİNLE & SIRALA) -->
+<section id="view-hoersprint" class="hidden space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <button type="button" onclick="hsStopToIntro(); showView('home')" class="btn-3d btn-white px-3 py-2 rounded-xl font-extrabold text-xs">← Ana Sayfa</button>
+    <h2 class="text-lg sm:text-xl font-black" style="color:#ecf4ef">🎧 Hör-Sprint</h2>
+    <span id="hs-best-pill" class="px-2.5 py-1 rounded-xl text-[11px] font-black" style="background:#132a1e;border:1px solid #25523b;color:#6ee7b7">Rekor: 0</span>
+  </div>
+
+  <!-- INTRO -->
+  <div id="hs-intro" class="rounded-3xl p-5 sm:p-6 space-y-4 text-center" style="background:#151f1a;border:1px solid #26372f;">
+    <div class="text-5xl">🎧</div>
+    <div class="space-y-1">
+      <h3 class="text-xl font-black" style="color:#ecf4ef">Dinle ve Cümleyi Diz</h3>
+      <p class="text-xs sm:text-sm font-semibold max-w-md mx-auto" style="color:#94a89d">
+        Almanca cümleyi sesli dinle, karışık kelime bloklarına dokunarak doğru sırayla kur. 3 canın var; Goethe <b>Hören</b> için birebir!
+      </p>
+    </div>
+    <div class="flex items-center justify-center gap-2 flex-wrap">
+      <button type="button" data-hslvl="all" onclick="hsSetLevel('all')" class="hs-lvl-btn px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:#2e9e60;color:#fff;">A1–A2 Tümü</button>
+      <button type="button" data-hslvl="A1" onclick="hsSetLevel('A1')" class="hs-lvl-btn px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:#1b2721;color:#a9beb3;">Sadece A1</button>
+      <button type="button" data-hslvl="A2" onclick="hsSetLevel('A2')" class="hs-lvl-btn px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:#1b2721;color:#a9beb3;">Sadece A2</button>
+    </div>
+    <button type="button" onclick="hsStartGame()" class="px-8 py-3.5 rounded-2xl text-sm font-black shadow-lg" style="background:#2e9e60;border-bottom:4px solid #1f7244;color:#fff;">🚀 Başlat</button>
+  </div>
+
+  <!-- PLAY -->
+  <div id="hs-play" class="hidden rounded-3xl p-4 sm:p-5 space-y-4" style="background:#151f1a;border:1px solid #26372f;">
+    <div class="flex items-center justify-between gap-2 text-xs font-black flex-wrap">
+      <span id="hs-hearts" class="px-2.5 py-1 rounded-xl" style="background:#2b161b;color:#fda4af">❤️❤️❤️</span>
+      <span id="hs-score" class="px-2.5 py-1 rounded-xl" style="background:#112030;color:#7dd3fc">Skor: 0</span>
+      <span id="hs-streak" class="px-2.5 py-1 rounded-xl" style="background:#2a1f10;color:#fcd34d">Seri: 0</span>
+    </div>
+
+    <div class="flex items-center justify-center gap-2 flex-wrap">
+      <button type="button" onclick="hsPlayAudio(1.0)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black" style="background:#2876b5;color:#fff;">🔊 Cümleyi Dinle</button>
+      <button type="button" onclick="hsPlayAudio(0.75)" class="px-3.5 py-2.5 rounded-2xl text-xs font-black" style="background:#1c2923;border:1px solid #2a3d34;color:#b7dfd0;">🐢 Yavaş (0.75x)</button>
+      <button type="button" onclick="hsToggleHint()" class="px-3 py-2.5 rounded-2xl text-xs font-black" style="background:#1c2923;border:1px solid #2a3d34;color:#fcd34d;">💡 TR İpucu</button>
+    </div>
+
+    <div id="hs-hint-box" class="hidden text-center text-xs font-bold px-3 py-2 rounded-xl" style="background:#1c2314;border:1px solid #3f4d20;color:#d9f99d;"></div>
+
+    <!-- Kurulan cümle alanı -->
+    <div id="hs-selected-area" class="min-h-[64px] rounded-2xl p-3 flex flex-wrap gap-2 items-center" style="background:#101713;border:1.5px dashed #2e5942;"></div>
+
+    <!-- Karışık kelime bankası -->
+    <div id="hs-bank-area" class="flex flex-wrap gap-2 justify-center"></div>
+
+    <div id="hs-feedback" class="hidden rounded-2xl px-3.5 py-2.5 text-xs font-bold text-center"></div>
+
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="hsClearSelected()" class="px-3.5 py-3 rounded-2xl text-xs font-black" style="background:#1c2923;border:1px solid #2a3d34;color:#cbd5e1;">Temizle</button>
+      <button type="button" id="hs-check-btn" onclick="hsCheckAnswer()" class="flex-1 py-3 rounded-2xl text-sm font-black" style="background:#2e9e60;border-bottom:4px solid #1f7244;color:#fff;">Kontrol Et</button>
+      <button type="button" id="hs-next-btn" onclick="hsNextRound()" class="hidden flex-1 py-3 rounded-2xl text-sm font-black" style="background:#2876b5;border-bottom:4px solid #1b507d;color:#fff;">Sonraki Cümle →</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div id="hs-summary" class="hidden rounded-3xl p-6 text-center space-y-4" style="background:#151f1a;border:1px solid #26372f;">
+    <div class="text-5xl">🏁</div>
+    <h3 class="text-xl font-black" style="color:#ecf4ef">Tur Bitti!</h3>
+    <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+      <div class="rounded-2xl p-3" style="background:#101713;border:1px solid #26372f;">
+        <div class="text-[10px] font-black uppercase" style="color:#8ea398">Skor</div>
+        <div id="hs-sum-score" class="text-2xl font-black" style="color:#7dd3fc">0</div>
+      </div>
+      <div class="rounded-2xl p-3" style="background:#101713;border:1px solid #26372f;">
+        <div class="text-[10px] font-black uppercase" style="color:#8ea398">Rekor</div>
+        <div id="hs-sum-best" class="text-2xl font-black" style="color:#6ee7b7">0</div>
+      </div>
+    </div>
+    <div class="flex items-center justify-center gap-2">
+      <button type="button" onclick="hsStartGame()" class="px-6 py-3 rounded-2xl text-sm font-black" style="background:#2e9e60;color:#fff;">🔁 Tekrar Oyna</button>
+      <button type="button" onclick="hsStopToIntro()" class="px-4 py-3 rounded-2xl text-xs font-black" style="background:#1c2923;border:1px solid #2a3d34;color:#cbd5e1;">Menü</button>
     </div>
   </div>
 </section>
@@ -5947,7 +6225,7 @@ stopGermanSpeech();
 if (typeof stopSprechenMic === 'function') stopSprechenMic();
 hideFeedbackDrawer();
 if (viewName !== 'mock-exam' && typeof stopMockTimer === 'function') stopMockTimer();
-['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay', 'wordle', 'wordchain', 'artikelblitz', 'boggle', 'hangman'].forEach(v => {
+['home', 'mistakes', 'words', 'quiz', 'stories', 'story-reader', 'goethe', 'listening', 'notes', 'srs', 'stats', 'mock-exam', 'redemittel', 'summary', 'vs', 'roleplay', 'wordle', 'wordchain', 'artikelblitz', 'boggle', 'hangman', 'hoersprint'].forEach(v => {
 const el = document.getElementById(`view-${v}`);
 if (el) el.classList.add('hidden');
 });
@@ -5958,6 +6236,7 @@ if (viewName === 'mistakes') renderMistakesList();
 if (viewName === 'stories') renderStoriesList();
 if (viewName === 'goethe') renderGoetheView();
 if (viewName === 'listening') initListeningView();
+if (viewName === 'hoersprint' && typeof initHorsprintView === 'function') initHorsprintView();
 if (typeof syncAdminButtonVisibility === 'function') syncAdminButtonVisibility();
 if (viewName === 'home' && typeof pollMiniGameRooms === 'function') { setTimeout(pollMiniGameRooms, 150); }
 if (typeof _lastMgBoggleInvites !== 'undefined' && typeof _renderHomeMiniGameBanner === 'function') { /* synced on next poll */ };
@@ -17054,5 +17333,348 @@ function _fbSanitizeValue(val) {
   }
 })();
 </script>
+
+<script>
+/* === HATA ANALİZİ (YANLIŞ YAPTIKLARIM) & HÖR-SPRINT (YENİ MİNİ OYUN) === */
+const HS_BEST_KEY = 'dl_hoersprint_best_v1';
+let _weakestMistakeMode = 'meaning';
+
+function renderMistakeAnalytics() {
+  const box = document.getElementById('mistake-analytics-box');
+  const bars = document.getElementById('mistake-analytics-bars');
+  const btn = document.getElementById('weak-topic-btn');
+  if (!box || !bars) return;
+  const list = (typeof mistakes !== 'undefined' && Array.isArray(mistakes)) ? mistakes : [];
+  if (list.length === 0) {
+    box.classList.add('hidden');
+    bars.innerHTML = '';
+    return;
+  }
+  const counts = {};
+  list.forEach(m => {
+    const k = String((m && m.mode) || 'meaning');
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  _weakestMistakeMode = sorted[0][0];
+  const labels = (typeof MODE_LABELS !== 'undefined' && MODE_LABELS) ? MODE_LABELS : {};
+  const maxVal = sorted[0][1] || 1;
+  const total = list.length;
+
+  bars.innerHTML = sorted.slice(0, 6).map(([mode, cnt], idx) => {
+    const pct = Math.round((cnt / total) * 100);
+    const barW = Math.max(8, Math.round((cnt / maxVal) * 100));
+    const col = idx === 0 ? '#f87171' : (idx === 1 ? '#fbbf24' : '#34a866');
+    const title = labels[mode] || mode;
+    return `<div class="space-y-1">
+      <div class="flex items-center justify-between text-[11px] font-bold">
+        <span style="color:#ecf4ef">${title}</span>
+        <span style="color:#94a89d">${cnt} yanlış (%${pct})</span>
+      </div>
+      <div class="h-2 rounded-full overflow-hidden" style="background:#101713;">
+        <div class="h-full rounded-full" style="width:${barW}%;background:${col};transition:width .25s ease;"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (btn) {
+    const weakTitle = labels[_weakestMistakeMode] || _weakestMistakeMode;
+    btn.textContent = `🎯 ${weakTitle} (10 Soru)`;
+  }
+  box.classList.remove('hidden');
+}
+
+function startWeakestMistakeMode() {
+  if (typeof startQuiz === 'function') {
+    startQuiz(_weakestMistakeMode || 'meaning');
+  }
+}
+
+// renderMistakesList çağrıldığında Hata Analizi otomatik güncellensin
+if (typeof renderMistakesList === 'function') {
+  const _origRenderMistakesAn = renderMistakesList;
+  renderMistakesList = function() {
+    const res = _origRenderMistakesAn.apply(this, arguments);
+    renderMistakeAnalytics();
+    return res;
+  };
+}
+
+// === HÖR-SPRINT OYUN MOTORU ===
+const hsState = {
+  level: 'all',
+  score: 0,
+  streak: 0,
+  lives: 3,
+  best: Math.max(0, parseInt(localStorage.getItem(HS_BEST_KEY) || '0', 10) || 0),
+  current: null,       // { de, tr, tokens }
+  bank: [],            // [{ id, word, used }]
+  selected: [],        // [id]
+  locked: false,
+  usedIdx: new Set()
+};
+
+function _hsEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function _hsUpdateBadges() {
+  const pill = document.getElementById('hs-best-pill');
+  const homeBadge = document.getElementById('home-hoersprint-badge');
+  if (pill) pill.textContent = `Rekor: ${hsState.best}`;
+  if (homeBadge) homeBadge.textContent = hsState.best > 0 ? `Rekor: ${hsState.best}` : 'Dinle & Diz';
+}
+
+function _hsBuildPool() {
+  const raw = (typeof words !== 'undefined' && Array.isArray(words)) ? words : [];
+  return raw.filter(w => {
+    if (!w || w.type !== 'sentence' || !w.sentence || !w.blank) return false;
+    if (hsState.level !== 'all' && w.level && w.level !== hsState.level) return false;
+    const full = String(w.sentence).replace('___', String(w.blank)).replace(/\s+/g, ' ').trim();
+    const toks = full.split(' ').filter(Boolean);
+    return toks.length >= 4 && toks.length <= 10;
+  }).map(w => {
+    const full = String(w.sentence).replace('___', String(w.blank)).replace(/\s+/g, ' ').trim();
+    const cleanForTok = full.replace(/[.!?]+$/g, '').trim();
+    return {
+      de: full,
+      tr: w.sentenceTr || w.tr || '',
+      tokens: cleanForTok.split(/\s+/).filter(Boolean)
+    };
+  });
+}
+
+function hsSetLevel(lvl) {
+  hsState.level = lvl;
+  document.querySelectorAll('.hs-lvl-btn').forEach(btn => {
+    const active = btn.getAttribute('data-hslvl') === lvl;
+    btn.style.background = active ? '#2e9e60' : '#1b2721';
+    btn.style.color = active ? '#fff' : '#a9beb3';
+  });
+}
+
+function hsShowScreen(name) {
+  ['intro', 'play', 'summary'].forEach(s => {
+    const el = document.getElementById('hs-' + s);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+}
+
+function initHorsprintView() {
+  _hsUpdateBadges();
+  hsShowScreen('intro');
+}
+
+function hsStopToIntro() {
+  if (typeof stopGermanSpeech === 'function') stopGermanSpeech();
+  _hsUpdateBadges();
+  hsShowScreen('intro');
+}
+
+function hsStartGame() {
+  hsState.score = 0;
+  hsState.streak = 0;
+  hsState.lives = 3;
+  hsState.usedIdx = new Set();
+  hsShowScreen('play');
+  hsNextRound();
+}
+
+function hsNextRound() {
+  const pool = _hsBuildPool();
+  if (!pool.length) {
+    if (typeof showToast === 'function') showToast('Bu seviyede cümle bulunamadı.');
+    return;
+  }
+  if (hsState.usedIdx.size >= pool.length) hsState.usedIdx.clear();
+  let pick = Math.floor(Math.random() * pool.length);
+  let tries = 0;
+  while (hsState.usedIdx.has(pick) && tries < 30) {
+    pick = Math.floor(Math.random() * pool.length);
+    tries++;
+  }
+  hsState.usedIdx.add(pick);
+  const item = pool[pick];
+  hsState.current = item;
+  hsState.locked = false;
+  hsState.selected = [];
+
+  const shuffled = item.tokens.map((w, i) => ({ id: i, word: w, used: false }));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  hsState.bank = shuffled;
+
+  const hintBox = document.getElementById('hs-hint-box');
+  if (hintBox) { hintBox.classList.add('hidden'); hintBox.textContent = item.tr ? `Türkçesi: ${item.tr}` : 'İpucu yok'; }
+  const fb = document.getElementById('hs-feedback');
+  if (fb) fb.classList.add('hidden');
+  document.getElementById('hs-check-btn')?.classList.remove('hidden');
+  document.getElementById('hs-next-btn')?.classList.add('hidden');
+
+  hsRenderRound();
+  hsPlayAudio(1.0);
+}
+
+function hsPlayAudio(rate) {
+  if (!hsState.current) return;
+  if (typeof speakGerman === 'function') speakGerman(hsState.current.de, rate || 1.0);
+}
+
+function hsToggleHint() {
+  const box = document.getElementById('hs-hint-box');
+  if (box) box.classList.toggle('hidden');
+}
+
+function hsRenderRound() {
+  const heartsEl = document.getElementById('hs-hearts');
+  const scoreEl = document.getElementById('hs-score');
+  const streakEl = document.getElementById('hs-streak');
+  if (heartsEl) heartsEl.textContent = '❤️'.repeat(Math.max(0, hsState.lives)) + '🖤'.repeat(Math.max(0, 3 - hsState.lives));
+  if (scoreEl) scoreEl.textContent = `Skor: ${hsState.score}`;
+  if (streakEl) streakEl.textContent = `Seri: ${hsState.streak}`;
+
+  const selEl = document.getElementById('hs-selected-area');
+  if (selEl) {
+    if (!hsState.selected.length) {
+      selEl.innerHTML = '<span class="text-xs font-bold" style="color:#8ea398">Kelimelere dokunarak cümleyi buraya kur...</span>';
+    } else {
+      selEl.innerHTML = hsState.selected.map(id => {
+        const tok = hsState.bank.find(b => b.id === id);
+        return tok ? `<button type="button" onclick="hsRemoveToken(${id})" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black" style="background:#173225;border:1px solid #2e9e60;color:#ecf4ef;">${_hsEsc(tok.word)}</button>` : '';
+      }).join('');
+    }
+  }
+
+  const bankEl = document.getElementById('hs-bank-area');
+  if (bankEl) {
+    bankEl.innerHTML = hsState.bank.map(b => {
+      return `<button type="button" ${b.used ? 'disabled' : ''} onclick="hsPickToken(${b.id})" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition"
+        style="background:${b.used ? '#111815' : '#1c2923'};border:1px solid ${b.used ? '#1c2622' : '#2a3d34'};color:${b.used ? '#475550' : '#ecf4ef'};opacity:${b.used ? '.45' : '1'};">${_hsEsc(b.word)}</button>`;
+    }).join('');
+  }
+}
+
+function hsPickToken(id) {
+  if (hsState.locked) return;
+  const tok = hsState.bank.find(b => b.id === id);
+  if (!tok || tok.used) return;
+  tok.used = true;
+  hsState.selected.push(id);
+  hsRenderRound();
+}
+
+function hsRemoveToken(id) {
+  if (hsState.locked) return;
+  const tok = hsState.bank.find(b => b.id === id);
+  if (tok) tok.used = false;
+  hsState.selected = hsState.selected.filter(x => x !== id);
+  hsRenderRound();
+}
+
+function hsClearSelected() {
+  if (hsState.locked) return;
+  hsState.bank.forEach(b => b.used = false);
+  hsState.selected = [];
+  hsRenderRound();
+}
+
+function hsCheckAnswer() {
+  if (hsState.locked || !hsState.current) return;
+  if (hsState.selected.length !== hsState.current.tokens.length) {
+    if (typeof showToast === 'function') showToast('Tüm kelimeleri sıraya yerleştir.');
+    return;
+  }
+  hsState.locked = true;
+  const userSent = hsState.selected.map(id => (hsState.bank.find(b => b.id === id) || {}).word || '').join(' ').toLowerCase();
+  const targetSent = hsState.current.tokens.join(' ').toLowerCase();
+  const ok = userSent === targetSent;
+  const fb = document.getElementById('hs-feedback');
+
+  if (ok) {
+    hsState.streak += 1;
+    const pts = 10 + Math.min(10, hsState.streak * 2);
+    hsState.score += pts;
+    if (hsState.score > hsState.best) {
+      hsState.best = hsState.score;
+      try { localStorage.setItem(HS_BEST_KEY, String(hsState.best)); } catch (e) {}
+      _hsUpdateBadges();
+    }
+    if (typeof stats !== 'undefined') {
+      stats.xp = (Number(stats.xp) || 0) + 12;
+      if (typeof saveStats === 'function') saveStats();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    }
+    if (typeof playSound === 'function') playSound('correct');
+    if (fb) {
+      fb.style.background = '#132a1e'; fb.style.border = '1px solid #2e9e60'; fb.style.color = '#86efac';
+      fb.innerHTML = `✅ Harika! +${pts} skor (+12 XP)<br><span style="color:#d6e6dd">${_hsEsc(hsState.current.de)}</span>${hsState.current.tr ? `<br><span style="color:#94a89d">${_hsEsc(hsState.current.tr)}</span>` : ''}`;
+      fb.classList.remove('hidden');
+    }
+  } else {
+    hsState.streak = 0;
+    hsState.lives -= 1;
+    if (typeof playSound === 'function') playSound('wrong');
+    if (fb) {
+      fb.style.background = '#2b161b'; fb.style.border = '1px solid #6e262e'; fb.style.color = '#fda4af';
+      fb.innerHTML = `❌ Doğrusu: <b style="color:#fff">${_hsEsc(hsState.current.de)}</b>${hsState.current.tr ? `<br><span style="color:#cbd5e1">${_hsEsc(hsState.current.tr)}</span>` : ''}`;
+      fb.classList.remove('hidden');
+    }
+  }
+
+  hsRenderRound();
+  document.getElementById('hs-check-btn')?.classList.add('hidden');
+  if (hsState.lives <= 0) {
+    setTimeout(() => {
+      document.getElementById('hs-sum-score').textContent = String(hsState.score);
+      document.getElementById('hs-sum-best').textContent = String(hsState.best);
+      hsShowScreen('summary');
+      if (typeof saveCurrentAccountSnapshot === 'function') saveCurrentAccountSnapshot();
+    }, 1100);
+  } else {
+    document.getElementById('hs-next-btn')?.classList.remove('hidden');
+  }
+}
+
+// Bulut senkronizasyonuna Hör-Sprint rekorunu da dahil et
+(function(){
+  if (typeof buildAccountSnapshot === 'function') {
+    const _pB = buildAccountSnapshot;
+    buildAccountSnapshot = function() {
+      const s = _pB();
+      s.hsBest = Math.max(0, parseInt(localStorage.getItem(HS_BEST_KEY) || '0', 10) || 0);
+      return s;
+    };
+  }
+  if (typeof mergeAccountSnapshots === 'function') {
+    const _pM = mergeAccountSnapshots;
+    mergeAccountSnapshots = function(l, r) {
+      const m = _pM(l, r);
+      m.hsBest = Math.max(
+        Number((l && l.hsBest) || 0),
+        Number((r && r.hsBest) || 0),
+        Math.max(0, parseInt(localStorage.getItem(HS_BEST_KEY) || '0', 10) || 0)
+      );
+      return m;
+    };
+  }
+  if (typeof applyAccountSnapshot === 'function') {
+    const _pA = applyAccountSnapshot;
+    applyAccountSnapshot = function(data) {
+      _pA(data);
+      const val = Number((data && data.hsBest) || 0);
+      if (val > 0) {
+        const cur = Math.max(0, parseInt(localStorage.getItem(HS_BEST_KEY) || '0', 10) || 0);
+        hsState.best = Math.max(val, cur);
+        try { localStorage.setItem(HS_BEST_KEY, String(hsState.best)); } catch (e) {}
+        _hsUpdateBadges();
+      }
+    };
+  }
+  setTimeout(_hsUpdateBadges, 350);
+})();
+</script>
+
 </body>
 </html>
